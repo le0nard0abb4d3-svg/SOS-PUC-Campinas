@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Registro de ocorrências de manutenção nos campi da PUC-Campinas.">
+  <title>Registrar ocorrência | SOS PUC-Campinas</title>
+</head>
+<body class="mobile">
+<header class="cabecalho-mobile">
+  <a href="registrar-ocorrencia.html" class="marca"><img src="../../../../assets/brasao-puc.png" alt="Brasão da PUC-Campinas" width="27" height="36"> <strong>SOS PUC-Campinas</strong></a>
+  
+  <button type="button" class="botao-menu" disabled aria-label="Abrir menu">☰</button>
+</header>
+<main class="pagina-registro">
+  
+  <h1>Registrar ocorrência</h1>
+  <p class="etapa-atual">Etapa 2 de 3 <span>Qual é o problema?</span></p>
+
+  <section class="aviso-sem-conta">
+    <h2>Sem conta? Tudo bem.</h2>
+    <p>Você recebe um protocolo para acompanhar. Entrar com RA mostra todos os seus chamados.</p>
+  </section>
+  <form id="formulario-ocorrencia" action="registrar-ocorrencia.html" method="get" class="formulario-ocorrencia">
+    <section id="onde-aconteceu" class="local-ocorrencia">
+      <h2>1 Onde aconteceu?</h2>
+      <fieldset class="campus">
+        <legend>Campus *</legend>
+        <p><input type="radio" id="campus-i" name="campus" value="campus-i" required checked> <label for="campus-i">Campus I</label> </p>
+        <p><input type="radio" id="campus-ii" name="campus" value="campus-ii" required> <label for="campus-ii">Campus II</label> </p>
+      </fieldset>
+      <p>
+        <label for="predio">Prédio ou área *</label>
+        <select id="predio" name="predio" required>
+          <option value="H15" selected>H15</option>
+        </select>
+      </p>
+      
+      <p>
+        <label for="complemento">Complemento *</label>
+        <input type="text" id="complemento" name="complemento" value="2º andar, banheiro masculino" required>
+      </p>
+      
+
+    </section>
+    <section id="qual-problema" class="problema-ocorrencia">
+      <h2>2 Qual é o problema?</h2>
+      <fieldset class="categorias">
+        <legend>Categoria *</legend>
+        <p><input type="radio" id="categoria-iluminacao" name="categoria" value="iluminacao" required> <label for="categoria-iluminacao">Iluminação</label></p>
+        <p><input type="radio" id="categoria-vazamento" name="categoria" value="vazamento" required checked> <label for="categoria-vazamento">Vazamento</label></p>
+        <p><input type="radio" id="categoria-equipamento" name="categoria" value="equipamento" required> <label for="categoria-equipamento">Equipamento</label></p>
+        <p><input type="radio" id="categoria-climatizacao" name="categoria" value="climatizacao" required> <label for="categoria-climatizacao">Climatização</label></p>
+        <p><input type="radio" id="categoria-internet" name="categoria" value="internet" required> <label for="categoria-internet">Internet</label></p>
+        <p><input type="radio" id="categoria-mobiliario" name="categoria" value="mobiliario" required> <label for="categoria-mobiliario">Mobiliário</label></p>
+      </fieldset>
+      <p><label for="descricao">Descrição *</label></p>
+      <textarea id="descricao" name="descricao" rows="4" cols="30" maxlength="500" required aria-describedby="ajuda-descricao">A torneira da segunda pia está pingando sem parar e já tem água no chão.</textarea>
+      <p id="ajuda-descricao"><small class="contador-descricao">72 / 500</small></p>
+    </section>
+    <section id="foto-envio" class="foto-envio">
+      <h2>3 Foto e envio</h2>
+      <p>Opcional</p>
+      <div class="selecao-fotos">
+        <label for="fotos">Tirar ou escolher fotos</label>
+        <input type="file" id="fotos" name="fotos" accept="image/jpeg,image/png" multiple aria-describedby="ajuda-fotos">
+        <p id="ajuda-fotos"><small>Até 3 fotos · abre a câmera</small></p>
+      </div>
+
+    </section>
+    <div class="acoes-formulario">
+      
+      <button type="submit">Registrar ocorrência →</button>
+      <p><small>Se o envio falhar, seus dados continuam aqui.</small></p>
+    </div>
+  </form>
+</main>
+<footer class="rodape">
+  <img src="../../../../assets/logo-puc.png" alt="PUC-Campinas" width="71" height="48">
+  <p><strong>SOS PUC-Campinas</strong></p>
+  <p>Projeto acadêmico · Desenvolvimento de Sistemas Web</p>
+  <nav aria-label="Navegação do rodapé">
+    <ul>
+      <li><a href="registrar-ocorrencia.html">Registrar ocorrência</a></li>
+      <li><a href="meus-chamados.html">Meus chamados</a></li>
+      <li><span>Mapa dos campi</span></li>
+    </ul>
+  </nav>
+</footer>
+</body>
+</html>
