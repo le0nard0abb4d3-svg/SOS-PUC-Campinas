@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <meta name="description" content="Acompanhe uma ocorrência dos campi da PUC-Campinas pelo número do protocolo, sem precisar de conta.">
+
+    <title>Acompanhar chamado | SOS PUC-Campinas</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=Lato:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style-padrao 2.css">
+</head>
+
+<body class="convidado">
+    <header class="topbar">
+        <nav class="navbar" aria-label="Principal">
+            <a class="marca" href="index.html">
+                <img src="referencias/identidade-visual/puc-campinas-brasao-recorte.png" alt="Brasão da PUC-Campinas">
+                <span>SOS PUC-Campinas <small>Manutenção dos campus</small></span>
+            </a>
+
+            <button type="button" class="menu-botao" aria-label="Abrir menu" aria-expanded="false">
+                <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+            </button>
+
+            <div class="menu" id="menu">
+                <a href="index.html">Início</a>
+                <a href="ocorrencia.html">Registrar ocorrência</a>
+                <a class="ativo so-convidado" href="acompanhar.html" aria-current="page">Acompanhar chamado</a>
+                <a class="so-logado" href="meus-chamados.html">Meus chamados</a>
+                <a href="mapa.html">Mapa dos campus</a>
+
+                <a class="botao azul so-convidado" href="index.html">
+                    <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg> Entrar
+                </a>
+                <a class="botao secundario so-logado" href="meus-chamados.html">
+                    <span class="avatar" aria-hidden="true">A</span> Ana
+                </a>
+            </div>
+        </nav>
+    </header>
+
+    <main class="com-formas pag-acompanhar">
+        <span class="forma claro f-pag-eco" aria-hidden="true"></span>
+        <span class="forma azul f-pag-dir" aria-hidden="true"></span>
+        <span class="forma azul f-pag-esq" aria-hidden="true"></span>
+
+        <section class="titulo-pagina">
+            <div class="container">
+                <p class="migalha">Início / Acompanhar chamado</p>
+                <h1>Acompanhar chamado</h1>
+                <p class="texto-2"><span class="so-desktop">Digite o protocolo que você recebeu ao registrar. Não precisa de conta.</span><span class="so-mobile">Digite o protocolo que você recebeu. Não precisa de conta.</span></p>
+
+                <!-- action e method só até existir o back-end; o resultado abaixo é um exemplo fixo -->
+                <form class="busca-protocolo" action="acompanhar.html" method="post">
+                    <div class="campo">
+                        <label for="protocolo">Número do protocolo <span class="obrigatorio">*</span></label>
+                        <input type="text" id="protocolo" name="protocolo" value="SOS-2026-0142" placeholder="SOS-2026-0000" required>
+                    </div>
+                    <button type="submit" class="botao">Buscar</button>
+                </form>
+            </div>
+        </section>
+
+        <section class="container resultado-grade">
+            <!-- dados públicos do chamado encontrado -->
+            <article class="card resultado">
+                <div class="resultado-topo">
+                    <p class="rotulo"><span class="so-desktop">Protocolo</span>SOS-2026-0142</p>
+                    <h2>Vazamento</h2>
+                    <span class="selo manutencao">Em manutenção</span>
+                </div>
+
+                <p class="local pequeno texto-2"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s7-6.2 7-12a7 7 0 0 0-14 0c0 5.8 7 12 7 12z"/><circle cx="12" cy="9" r="2.5"/></svg> Campus I · H15</p>
+
+                <!-- desktop: andamento em linha do tempo -->
+                <ol class="andamento">
+                    <li class="feito"><strong>Aberto</strong><span class="pequeno">12 set, 09:14</span></li>
+                    <li class="feito"><strong>Em análise</strong><span class="pequeno">12 set, 11:02</span></li>
+                    <li class="atual"><strong>Em manutenção</strong><span class="pequeno">Hoje, 08:30</span></li>
+                    <li class="ultimo"><strong>Resolvido</strong><span class="pequeno">Aguardando</span></li>
+                </ol>
+
+                <!-- celular: barra de 4 etapas + histórico do mais novo para o mais antigo -->
+                <ol class="barra-etapas barra-status" aria-hidden="true">
+                    <li class="feito"></li>
+                    <li class="feito"></li>
+                    <li class="atual"></li>
+                    <li></li>
+                </ol>
+                <ul class="historico">
+                    <li><strong>Em manutenção</strong><span class="texto-2">Hoje, 08:30</span></li>
+                    <li><strong>Em análise</strong><span class="texto-2">12 set, 11:02</span></li>
+                    <li><strong>Aberto</strong><span class="texto-2">12 set, 09:14</span></li>
+                </ul>
+
+                <p class="aviso-privacidade pequeno texto-2"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg> <span><span class="so-desktop">Descrição e fotos ficam visíveis só para quem registrou com conta e para a equipe de manutenção.</span><span class="so-mobile">Descrição e fotos: só para quem registrou com conta.</span></span></p>
+            </article>
+
+            <aside class="resultado-lateral">
+                <section class="convite-conta">
+                    <span class="icone-usuario" aria-hidden="true"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg></span>
+                    <h2><span class="so-desktop">Tenha todos os seus chamados num lugar só</span><span class="so-mobile">Todos os seus chamados num lugar só</span></h2>
+                    <p><span class="so-desktop">Com conta, você vê a lista completa, a descrição e as fotos que enviou. Dá para entrar com o RA.</span><span class="so-mobile">Crie uma conta com seu RA para ver a lista completa e as fotos.</span></p>
+                    <div class="convite-botoes">
+                        <a class="botao" href="index.html">Criar conta</a>
+                        <a class="botao sem-fundo so-desktop" href="index.html">Entrar</a>
+                    </div>
+                </section>
+
+                <section class="card nao-encontrou">
+                    <h3>Não encontrou?</h3>
+                    <p class="pequeno texto-2">Confira se digitou SOS, o ano e os 4 números. O protocolo aparece na tela de confirmação.</p>
+                </section>
+            </aside>
+        </section>
+    </main>
+
+    <footer class="rodape">
+        <div class="container rodape-inner">
+            <div>
+                <img class="rodape-logo" src="referencias/identidade-visual/puc-campinas-marca-oficial.png" alt="PUC-Campinas">
+                <p class="forte">SOS PUC-Campinas</p>
+                <small>Projeto acadêmico · Desenvolvimento de Sistemas Web</small>
+            </div>
+
+            <nav class="rodape-links" aria-label="Rodapé">
+                <a href="ocorrencia.html">Registrar ocorrência</a>
+                <a href="meus-chamados.html">Meus chamados</a>
+                <a href="mapa.html">Mapa dos campus</a>
+            </nav>
+        </div>
+    </footer>
+
+</body>
+</html>
