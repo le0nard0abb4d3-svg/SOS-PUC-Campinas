@@ -1,75 +1,214 @@
 <!DOCTYPE html>
-<html lang="pt-br">
+<html lang="pt-BR">
+
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Consulta dos chamados de manutenção registrados nos campi da PUC-Campinas.">
-  <title>Meus chamados | SOS PUC-Campinas</title>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Acompanhe o andamento das ocorrências que você registrou nos campi da PUC-Campinas.">
+    <title>Meus chamados | SOS PUC-Campinas</title>
+    <link href="https://fonts.googleapis.com/css2?family=Lato:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style-padrao 2.css">
 </head>
-<body class="mobile">
-<header class="cabecalho-mobile">
-  <a href="registrar-ocorrencia.html" class="marca"><img src="../../../../assets/brasao-puc.png" alt="Brasão da PUC-Campinas" width="27" height="36"> <strong>SOS PUC-Campinas</strong></a>
-  <button type="button" class="perfil" disabled aria-label="Perfil do usuário">Perfil</button>
-  <button type="button" class="botao-menu" disabled aria-label="Abrir menu">☰</button>
-</header>
-<main class="pagina-chamados">
 
-  <h1>Meus chamados</h1>
+<body class="logado">
+    <header class="topbar">
+        <nav class="navbar" aria-label="Principal">
+            <a class="marca" href="index.html">
+                <img src="referencias/identidade-visual/puc-campinas-brasao-recorte.png" alt="Brasão da PUC-Campinas">
+                <span>SOS PUC-Campinas <small>Manutenção dos campus</small></span>
+            </a>
 
-  <div class="controles-chamados">
-    <div class="filtros" role="group" aria-label="Filtrar chamados por status">
-      <button type="button" disabled>Todos</button>
-      <button type="button" disabled>Abertos</button>
-      <button type="button" disabled>Em andamento</button>
-      <button type="button" disabled>Resolvidos</button>
-    </div>
+            <button type="button" class="menu-botao" aria-label="Abrir menu" aria-expanded="false">
+                <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+            </button>
 
-  </div>
-    <article id="sos-2026-0143" class="cartao-chamado">
-      <p class="status">Aberto</p>
-      <h2>Vazamento no banheiro masculino</h2>
-      <p>Campus I · H15 · 2º andar</p>
-      <p class="atualizado">Hoje, 10:42</p>
-      <p class="protocolo">SOS-2026-0143</p>
-      <button type="button" disabled aria-label="Ver chamado SOS-2026-0143">→</button>
-    </article>
-    <article id="sos-2026-0142" class="cartao-chamado">
-      <p class="status">Em manutenção</p>
-      <h2>Ar-condicionado sem gelar</h2>
-      <p>Campus I · H13 · sala 204</p>
-      <p class="atualizado">Hoje, 08:30</p>
-      <p class="protocolo">SOS-2026-0142</p>
-      <button type="button" disabled aria-label="Ver chamado SOS-2026-0142">→</button>
-    </article>
-    <article id="sos-2026-0127" class="cartao-chamado">
-      <p class="status">Em análise</p>
-      <h2>Projetor não liga</h2>
-      <p>Campus II · Bloco C · sala 12</p>
-      <p class="atualizado">Ontem, 16:05</p>
-      <p class="protocolo">SOS-2026-0127</p>
-      <button type="button" disabled aria-label="Ver chamado SOS-2026-0127">→</button>
-    </article>
-    <article id="sos-2026-0098" class="cartao-chamado">
-      <p class="status">Resolvido</p>
-      <h2>Lâmpadas queimadas no corredor</h2>
-      <p>Campus I · Biblioteca I</p>
-      <p class="atualizado">22 set</p>
-      <p class="protocolo">SOS-2026-0098</p>
-      <button type="button" disabled aria-label="Ver chamado SOS-2026-0098">→</button>
-    </article>
-<p><a href="registrar-ocorrencia.html" class="nova-ocorrencia">Nova ocorrência →</a></p>
-</main>
-<footer class="rodape">
-  <img src="../../../../assets/logo-puc.png" alt="PUC-Campinas" width="71" height="48">
-  <p><strong>SOS PUC-Campinas</strong></p>
-  <p>Projeto acadêmico · Desenvolvimento de Sistemas Web</p>
-  <nav aria-label="Navegação do rodapé">
-    <ul>
-      <li><a href="registrar-ocorrencia.html">Registrar ocorrência</a></li>
-      <li><a href="meus-chamados.html">Meus chamados</a></li>
-      <li><span>Mapa dos campi</span></li>
-    </ul>
-  </nav>
-</footer>
+            <div class="menu" id="menu">
+                <a href="index.html">Início</a>
+                <a href="ocorrencia.html">Registrar ocorrência</a>
+                <a class="so-convidado" href="acompanhar.html">Acompanhar chamado</a>
+                <a class="ativo so-logado" href="meus-chamados.html" aria-current="page">Meus chamados</a>
+                <a href="mapa.html">Mapa dos campus</a>
+
+                <a class="botao azul so-convidado" href="index.html">
+                    <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg> Entrar
+                </a>
+                <a class="botao secundario so-logado" href="meus-chamados.html">
+                    <span class="avatar" aria-hidden="true">A</span> Ana
+                </a>
+            </div>
+        </nav>
+    </header>
+
+    <main class="com-formas pag-chamados">
+        <span class="forma claro f-pag-eco" aria-hidden="true"></span>
+        <span class="forma azul f-pag-dir" aria-hidden="true"></span>
+        <span class="forma azul f-pag-esq" aria-hidden="true"></span>
+
+        <section class="titulo-pagina">
+            <div class="container titulo-linha">
+                <div>
+                    <p class="migalha">Início / Meus chamados</p>
+                    <h1>Meus chamados</h1>
+                    <p class="texto-2 so-desktop">Acompanhe o andamento das ocorrências que você registrou.</p>
+                </div>
+                <a class="botao so-desktop" href="ocorrencia.html">Nova ocorrência <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+            </div>
+        </section>
+
+        <section class="container secao-chamados">
+            <div class="barra-filtros">
+                <nav class="filtros" aria-label="Filtrar chamados por status">
+                    <a class="filtro ativo" href="meus-chamados.html" aria-current="true">Todos <span class="num">5</span></a>
+                    <a class="filtro" href="meus-chamados.html">Abertos <span class="num">1</span></a>
+                    <a class="filtro" href="meus-chamados.html">Em andamento <span class="num">2</span></a>
+                    <a class="filtro" href="meus-chamados.html">Resolvidos <span class="num">1</span></a>
+                </nav>
+
+                <form class="busca so-desktop" action="meus-chamados.html" method="get">
+                    <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg>
+                    <input type="search" name="busca" placeholder="Buscar por protocolo ou local" aria-label="Buscar por protocolo ou local">
+                </form>
+            </div>
+
+            <ul class="lista-chamados">
+                <li>
+                    <div class="linha topo">
+                        <span class="selo aberto">Aberto</span>
+                        <a class="seta" href="acompanhar.html?protocolo=SOS-2026-0143" aria-label="Ver chamado SOS-2026-0143"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></a>
+                    </div>
+                    <h3>Vazamento no banheiro masculino</h3>
+                    <div class="linha meta texto-2">
+                        <span>Campus I · H15 · 2º andar</span>
+                        <span>Hoje, 10:42</span>
+                    </div>
+                    <p class="protocolo">SOS-2026-0143</p>
+                </li>
+                <li>
+                    <div class="linha topo">
+                        <span class="selo manutencao">Em manutenção</span>
+                        <a class="seta" href="acompanhar.html?protocolo=SOS-2026-0142" aria-label="Ver chamado SOS-2026-0142"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></a>
+                    </div>
+                    <h3>Ar-condicionado sem gelar</h3>
+                    <div class="linha meta texto-2">
+                        <span>Campus I · H13 · sala 204</span>
+                        <span>Hoje, 08:30</span>
+                    </div>
+                    <p class="protocolo">SOS-2026-0142</p>
+                </li>
+                <li>
+                    <div class="linha topo">
+                        <span class="selo analise">Em análise</span>
+                        <a class="seta" href="acompanhar.html?protocolo=SOS-2026-0127" aria-label="Ver chamado SOS-2026-0127"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></a>
+                    </div>
+                    <h3>Projetor não liga</h3>
+                    <div class="linha meta texto-2">
+                        <span>Campus II · Bloco C · sala 12</span>
+                        <span>Ontem, 16:05</span>
+                    </div>
+                    <p class="protocolo">SOS-2026-0127</p>
+                </li>
+                <li>
+                    <div class="linha topo">
+                        <span class="selo resolvido">Resolvido</span>
+                        <a class="seta" href="acompanhar.html?protocolo=SOS-2026-0098" aria-label="Ver chamado SOS-2026-0098"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></a>
+                    </div>
+                    <h3>Lâmpadas queimadas no corredor</h3>
+                    <div class="linha meta texto-2">
+                        <span>Campus I · Biblioteca I</span>
+                        <span>22 set</span>
+                    </div>
+                    <p class="protocolo">SOS-2026-0098</p>
+                </li>
+            </ul>
+            
+            <article class="card vidro cartao-chamado so-convidado">
+                
+                <div class="tabela-wrap">
+                    <table aria-label="Ocorrências registradas">
+                        <colgroup>
+                            <col class="c-protocolo">
+                            <col>
+                            <col class="c-categoria">
+                            <col class="c-status">
+                            <col class="c-data">
+                            <col class="c-seta">
+                        </colgroup>
+                        <thead>
+                            <tr>
+                                <th scope="col">Protocolo</th>
+                                <th scope="col">Problema</th>
+                                <th scope="col">Categoria</th>
+                                <th scope="col">Status</th>
+                                <th scope="col">Atualizado</th>
+                                <th scope="col"></th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                        <tr id="sos-2026-0143">
+                            <td class="protocolo">SOS-2026-0143</td>
+                            <td><strong>Vazamento no banheiro masculino</strong><small class="pequeno texto-2">Campus I · H15 · 2º andar</small></td>
+                            <td>Vazamento</td>
+                            <td><span class="selo aberto">Aberto</span></td>
+                            <td class="pequeno texto-2">Hoje, 10:42</td>
+                            <td><a class="seta" href="acompanhar.html?protocolo=SOS-2026-0143" aria-label="Ver chamado SOS-2026-0143"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></a></td>
+                        </tr>
+                        <tr id="sos-2026-0142">
+                            <td class="protocolo">SOS-2026-0142</td>
+                            <td><strong>Ar-condicionado sem gelar</strong><small class="pequeno texto-2">Campus I · H13 · sala 204</small></td>
+                            <td>Climatização</td>
+                            <td><span class="selo manutencao">Em manutenção</span></td>
+                            <td class="pequeno texto-2">Hoje, 08:30</td>
+                            <td><a class="seta" href="acompanhar.html?protocolo=SOS-2026-0142" aria-label="Ver chamado SOS-2026-0142"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></a></td>
+                        </tr>
+                        <tr id="sos-2026-0127">
+                            <td class="protocolo">SOS-2026-0127</td>
+                            <td><strong>Projetor não liga</strong><small class="pequeno texto-2">Campus II · Bloco C · sala 12</small></td>
+                            <td>Equipamento</td>
+                            <td><span class="selo analise">Em análise</span></td>
+                            <td class="pequeno texto-2">Ontem, 16:05</td>
+                            <td><a class="seta" href="acompanhar.html?protocolo=SOS-2026-0127" aria-label="Ver chamado SOS-2026-0127"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></a></td>
+                        </tr>
+                        <tr id="sos-2026-0098">
+                            <td class="protocolo">SOS-2026-0098</td>
+                            <td><strong>Lâmpadas queimadas no corredor</strong><small class="pequeno texto-2">Campus I · Biblioteca I</small></td>
+                            <td>Iluminação</td>
+                            <td><span class="selo resolvido">Resolvido</span></td>
+                            <td class="pequeno texto-2">22 set, 14:10</td>
+                            <td><a class="seta" href="acompanhar.html?protocolo=SOS-2026-0098" aria-label="Ver chamado SOS-2026-0098"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></a></td>
+                        </tr>
+                        <tr id="sos-2026-0151" class="ultimo">
+                            <td class="protocolo">SOS-2026-0151</td>
+                            <td><strong>Luz do corredor piscando</strong><small class="pequeno texto-2">Duplicado de SOS-2026-0150 · acompanhe por lá</small></td>
+                            <td>Iluminação</td>
+                            <td><span class="selo duplicado">Duplicado</span></td>
+                            <td class="pequeno texto-2">Hoje, 11:05</td>
+                            <td><a class="seta" href="acompanhar.html?protocolo=SOS-2026-0151" aria-label="Ver chamado SOS-2026-0151"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></a></td>
+                        </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </article>
+
+            <p class="pequeno texto-2 total so-desktop">Mostrando 5 de 5 chamados.</p>
+
+            <a class="botao cheio so-mobile" href="ocorrencia.html">Nova ocorrência <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+        </section>
+    </main>
+
+    <footer class="rodape">
+        <div class="container rodape-inner">
+            <div>
+                <img class="rodape-logo" src="referencias/identidade-visual/puc-campinas-marca-oficial.png" alt="PUC-Campinas">
+                <p class="forte">SOS PUC-Campinas</p>
+                <small>Projeto acadêmico · Desenvolvimento de Sistemas Web</small>
+            </div>
+
+            <nav class="rodape-links" aria-label="Rodapé">
+                <a href="ocorrencia.html">Registrar ocorrência</a>
+                <a href="acompanhar-chamados.html">Acompanhar chamados</a>
+                <a href="mapa.html">Mapa dos campus</a>
+            </nav>
+        </div>
+    </footer>
 </body>
 </html>
