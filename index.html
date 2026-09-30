@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>SOS PUC-Campinas</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <header>
+        <h1>SOS PUC-Campinas</h1>
+
+        <nav>
+            <a style="color:white; text-decoration: none; padding: 12px;" href="index.html">Inicio</a>
+            <a style="color:white; text-decoration: none; padding: 12px;" href="ocorrencia.html">Ocorrência</a>
+            <button type="button" onclick="abrirLogin()">Login</button>
+        </nav>
+    </header>
+
+    <div class="login-modal" id="loginModal">
+    <div class="login-caixa">
+
+    <button type="button" class="fechar-login" onclick="fecharLogin()">×</button>
+
+    <h2>Login</h2>
+
+    <label for="email">E-mail</label>
+    <input type="email" id="email">
+
+    <label for="senha">Senha</label>
+    <input type="password" id="senha">
+
+    <button type="button" class="botao-entrar">Entrar</button>
+
+</div>
+</div>
+
+    <main>
+        <section>
+            <h2>Encontrou algum problema no campus?</h2>
+
+            <p>Registre o problema e acompanhe o andamento da solicitação</p>
+
+            <a href="ocorrencia.html">Registrar um problema</a>
+        </section>
+            
+        <section>
+            <h2>O que você pode registrar?</h2>
+
+            <ul>
+                <li>Lâmpadas queimadas</li>
+                <li>Vazamentos</li>
+                <li>Equipamentos danificados</li>
+                <li>Problemas de climatização</li>
+                <li>Problemas de internet</li>
+                <li>Mobiliário quebrado</li>
+            </ul>
+        </section>
+
+        <section class="mapas">
+
+            <h2>Mapas dos Campus</h2>
+
+            <div class="container-mapas">
+
+                <div class="card-mapa">
+                    <h3>Campus 1</h3>
+                    <img src="imagens/mapa-pucc-1.jpg" alt="Mapa do Campus 1 PUCC">
+                </div>
+
+            <div class="card-mapa">
+                <h3>Campus 2</h3>
+                <img src="imagens/mapa-pucc-2.jpg" alt="Mapa do Campus 2 PUCC">
+            </div>
+
+         </div>
+
+        </section>
+
+    </main>
+
+    <footer>
+        <p>SOS PUC-Campinas</p>
+    </footer>
+
+    <script>
+        function abrirLogin() { document.getElementById("loginModal").style.display = "flex";}
+
+        function fecharLogin() {document.getElementById("loginModal").style.display = "none";}
+    </script>
+
+</body>
+</html>

@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Página de Ocorrências SOS PUC-Campinas</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <header>
+        <h1>Precisando relatar um problema?</h1>
+    </header>
+
+    <main>
+
+
+
+        <form>
+            <label for="campus">Qual é o seu campus?</label>
+                <select id="campus" name="campus">
+                    <option value="Campus1">Campus 1</option>
+                    <option value="Campus2">Campus 2</option>
+                </select>
+                <select id="predio" name="predio">
+                    <option value="H00">H00</option>
+                    <option value="H01">H01</option>
+                    <option value="H02">H02</option>
+                    <option value="H03">H03</option>
+                    <option value="H04">H04</option>
+                    <option value="H05">H05</option>
+                    <option value="H06">H06</option>
+                    <option value="H07">H07</option>
+                    <option value="H08">H08</option>
+                    <option value="H09">H09</option>
+                    <option value="H11">H11</option>
+                    <option value="H12">H12</option>
+                    <option value="H13">H13</option>
+                    <option value="H14">H14</option>
+                    <option value="H15">H15</option>
+                    <option value="ADM I">Adm I</option>
+                    <option value="ADM II">Adm II</option>
+                    <option value="Adm III">Adm III</option>
+                    <option value="Capela">Capela</option>
+                    <option value="Manacas">Manacás</option>
+                    <option value="CAA">CAA</option>
+                    <option value="Mescla">Mescla</option>
+                    <option value="Pr. Alimentacao">Pr. Alimentação</option>
+                    <option value="Biblioteca I">Biblioteca I</option>
+                    <option value="Biblioteca II">Biblioteca II</option>
+                    <option value="CT-A">CT-A</option>
+                    <option value="CT-B">CT-B</option>
+                    <option value="CT-C">CT-C</option>
+                    <option value="Auditorio I">Auditório I</option>
+                    <option value="Auditorio II">Auditório II</option>
+                    <option value="Ag. Bancaria">Ag. Bancária</option>
+                    <option value="Reitoria">Reitoria</option>
+                    <option value="NAS">NAS</option>
+                    <option value="Vitalita">Vitalitá</option>
+                    <option value="DMT">DMT</option>
+                    <option value="Achados e perdidos">Acha. e perd.</option>
+                    <option value="Quadras cobertas">Quadras cob.</option>
+                    <option value="Complexo esportivo">Complex. Esport.</option>
+                    <option value="Audiotiro Agnelo">Auditório Agnelo</option>
+                    <option value="HUB Gastronomia">HUB Gastro.</option>
+                    <option value="Museu universitario">Museu Univer.</option>
+                    <option value="Bloco A">Bloco A</option>
+                    <option value="Bloco B">Bloco B</option>
+                    <option value="Bloco C">Bloco C</option>
+                    <option value="Bloco D">Bloco D</option>
+                    <option value="Bloco E">Bloco E</option>
+                    <option value="Bloco F">Bloco F</option>
+                    <option value="Bloco G">Bloco G</option>
+                </select>
+            <label for="local">Qual é a sala ou local do problema?</label>
+                  <input type="text" id="local" name="local" placeholder="Ex: Sala 302, banheiro, corredor...">
+                <br>
+
+            <label for="descricao">Descrição do problema</label>
+                 <textarea id="descricao" name="descricao" maxlength="500" placeholder="Descreva o problema com o máximo de detalhes possível..."></textarea>
+                <br>
+            
+            <label for="foto">Adicione uma foto:</label>
+                <input type="file" id="foto" name="foto" accept="image/*">
+                <br>
+
+            <label for="ocorrencia">Qual tipo de problema deseja relatar?</label>
+                <select id="ocorrencia" name="ocorrencia">
+                    <option value="lampadas queimadas">Lâmpadas queimadas</option>
+                    <option value="vazamentos">Vazamentos</option>
+                    <option value="equipamentos danificados">Equipamentos danificados</option>
+                    <option value="problemas de climatizacao">Problemas de climatização</option>
+                    <option value="problemas de internet">Problemas de internet</option>
+                    <option value="mobiliario quebrado">Mobiliário quebrado</option>
+                </select>
+
+            <input type="submit" value="Enviar">
+
+        </form>
+
+    </main>
+</body>
+</html>
