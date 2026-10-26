@@ -7,7 +7,8 @@
     <meta name="description" content="Acompanhe o andamento das ocorrências que você registrou nos campi da PUC-Campinas.">
     <title>Meus chamados | SOS PUC-Campinas</title>
     <link href="https://fonts.googleapis.com/css2?family=Lato:wght@400;700&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="style-padrao 2.css">
+    <link rel="stylesheet" href="style.css">
+    <script src="js/script.js" defer></script>
 </head>
 
 <body class="logado">
@@ -18,7 +19,7 @@
                 <span>SOS PUC-Campinas <small>Manutenção dos campus</small></span>
             </a>
 
-            <button type="button" class="menu-botao" aria-label="Abrir menu" aria-expanded="false">
+            <button type="button" class="menu-botao" aria-controls="menu" aria-label="Abrir menu" aria-expanded="false">
                 <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
             </button>
 
@@ -27,7 +28,7 @@
                 <a href="ocorrencia.html">Registrar ocorrência</a>
                 <a class="so-convidado" href="acompanhar.html">Acompanhar chamado</a>
                 <a class="ativo so-logado" href="meus-chamados.html" aria-current="page">Meus chamados</a>
-                <a href="mapa.html">Mapa dos campus</a>
+                <a href="index.html#mapas">Mapa dos campus</a>
 
                 <a class="botao azul so-convidado" href="index.html">
                     <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg> Entrar
@@ -205,8 +206,8 @@
 
             <nav class="rodape-links" aria-label="Rodapé">
                 <a href="ocorrencia.html">Registrar ocorrência</a>
-                <a href="acompanhar-chamados.html">Acompanhar chamados</a>
-                <a href="mapa.html">Mapa dos campus</a>
+                <a href="acompanhar.html">Acompanhar chamados</a>
+                <a href="index.html#mapas">Mapa dos campus</a>
             </nav>
         </div>
     </footer>

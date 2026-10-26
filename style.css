@@ -77,6 +77,19 @@ p { margin: 0 0 var(--espaco-4); }
 .menu a:hover { color: var(--azul-700); text-decoration: none; }
 .menu a.ativo { color: var(--azul-900); font-weight: 700; border-bottom-color: var(--dourado); } /* aria-current="page" */
 
+.ico { width: 1.5rem; height: 1.5rem; fill: none; stroke: currentColor; stroke-width: 2; }
+.menu-botao {
+    display: inline-flex; align-items: center; justify-content: center;
+    min-width: 2.75rem; min-height: 2.75rem; cursor: pointer;
+    border: 1px solid var(--borda-forte); border-radius: var(--raio-campo);
+    background: var(--superficie); color: var(--azul-900);
+}
+
+@media (max-width: 959px) {
+    .navbar:has(.menu-botao) .menu { display: none; width: 100%; flex-direction: column; align-items: stretch; }
+    .navbar:has(.menu-botao) .menu.menu-aberto { display: flex; }
+}
+
 /* 6. BOTÕES: .botao (+ .secundario contorno · .azul claro · .cheio 100%) */
 .botao {
     display: inline-flex; align-items: center; justify-content: center; gap: var(--espaco-2);
@@ -196,6 +209,7 @@ tbody tr:hover { background: var(--azul-50); }
 
 /* 17. DESKTOP (>= 960px) */
 @media (min-width: 960px) {
+    .menu-botao { display: none; }
     h1 { font-size: 2.5rem; }
     .container { width: min(100% - 8rem, var(--largura)); }
     .navbar { flex-direction: row; justify-content: space-between; align-items: center; width: min(100% - 4rem, var(--largura)); margin-inline: auto; padding-inline: 0; }

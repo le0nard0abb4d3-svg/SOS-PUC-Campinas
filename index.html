@@ -10,6 +10,7 @@
 
     <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="style.css">
+    <script src="js/script.js" defer></script>
 </head>
 
 <body>
@@ -17,8 +18,10 @@
         <h1>SOS PUC-Campinas</h1>
 
         <nav>
-            <a style="color:white; text-decoration: none; padding: 12px;" href="index.html">Inicio</a>
-            <a style="color:white; text-decoration: none; padding: 12px;" href="ocorrencia.html">Ocorrência</a>
+            <a style="color:white; text-decoration: none; padding: 12px;" href="index.html" aria-current="page">Início</a>
+            <a style="color:white; text-decoration: none; padding: 12px;" href="ocorrencia.html">Registrar ocorrência</a>
+            <a style="color:white; text-decoration: none; padding: 12px;" href="meus-chamados.html">Meus chamados</a>
+            <a style="color:white; text-decoration: none; padding: 12px;" href="acompanhar.html">Acompanhar chamado</a>
             <button type="button" onclick="abrirLogin()">Login</button>
         </nav>
     </header>
@@ -63,7 +66,7 @@
             </ul>
         </section>
 
-        <section class="mapas">
+        <section class="mapas" id="mapas">
 
             <h2>Mapas dos Campus</h2>
 

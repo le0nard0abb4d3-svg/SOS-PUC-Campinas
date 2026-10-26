@@ -11,7 +11,7 @@
     <title>Registrar ocorrência | SOS PUC-Campinas</title>
 
     <link href="https://fonts.googleapis.com/css2?family=Lato:wght@400;700&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="style-padrao 2.css">
+    <link rel="stylesheet" href="style.css">
 </head>
 
 <body class="convidado">
@@ -22,7 +22,7 @@
                 <span>SOS PUC-Campinas <small>Manutenção dos campus</small></span>
             </a>
 
-            <button type="button" class="menu-botao" aria-label="Abrir menu" aria-expanded="false">
+            <button type="button" class="menu-botao" aria-controls="menu" aria-label="Abrir menu" aria-expanded="false">
                 <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
             </button>
 
@@ -31,7 +31,7 @@
                 <a class="ativo" href="ocorrencia.html" aria-current="page">Registrar ocorrência</a>
                 <a class="so-convidado" href="acompanhar.html">Acompanhar chamado</a>
                 <a class="so-logado" href="meus-chamados.html">Meus chamados</a>
-                <a href="mapa.html">Mapa dos campus</a>
+                <a href="index.html#mapas">Mapa dos campus</a>
 
                 <a class="botao azul so-convidado" href="index.html">
                     <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg> Entrar
@@ -140,12 +140,12 @@
                                         <li>
                                             <p><strong>Vazamento</strong><small class="rotulo">SOS-2026-0142</small></p>
                                             <span class="selo manutencao">Em manutenção</span>
-                                            <a class="pequeno forte" href="meus-chamados.html#sos-2026-0142">Acompanhar →</a>
+                                            <a class="pequeno forte" href="acompanhar.html?protocolo=SOS-2026-0142">Acompanhar →</a>
                                         </li>
                                         <li>
                                             <p><strong>Iluminação</strong><small class="rotulo">SOS-2026-0150</small></p>
                                             <span class="selo aberto">Aberto</span>
-                                            <a class="pequeno forte" href="meus-chamados.html#sos-2026-0150">Acompanhar →</a>
+                                            <a class="pequeno forte" href="acompanhar.html?protocolo=SOS-2026-0150">Acompanhar →</a>
                                         </li>
                                     </ul>
                                 </section>
@@ -266,7 +266,7 @@
             <nav class="rodape-links" aria-label="Rodapé">
                 <a href="ocorrencia.html">Registrar ocorrência</a>
                 <a href="meus-chamados.html">Meus chamados</a>
-                <a href="mapa.html">Mapa dos campus</a>
+                <a href="index.html#mapas">Mapa dos campus</a>
             </nav>
         </div>
     </footer>
