@@ -122,11 +122,82 @@ document.addEventListener('DOMContentLoaded', function () {
             });
         });
 
+        function gerarProtocolo(ocorrencias) {
+            let maiorNumero = 0;
+
+            // Usa o maior número já salvo para continuar a sequência após recarregar.
+            for (const ocorrencia of ocorrencias) {
+                const partes = /^SOS-2026-(\d{4,})$/.exec(ocorrencia.protocolo);
+                if (partes) {
+                    const numero = Number(partes[1]);
+                    if (numero > maiorNumero) {
+                        maiorNumero = numero;
+                    }
+                }
+            }
+
+            return 'SOS-2026-' + String(maiorNumero + 1).padStart(4, '0');
+        }
+
+        function salvarOcorrencia() {
+            let protocolo;
+
+            // Ler e gravar pode falhar se o armazenamento estiver bloqueado ou cheio.
+            try {
+                const dadosSalvos = localStorage.getItem('ocorrencias');
+                const ocorrencias = dadosSalvos === null ? [] : JSON.parse(dadosSalvos);
+
+                // Não substitui dados existentes caso estejam em um formato inesperado.
+                if (!Array.isArray(ocorrencias) || ocorrencias.some(function (item) {
+                    return !item || typeof item.protocolo !== 'string';
+                })) {
+                    throw new Error('Dados de ocorrências inválidos.');
+                }
+
+                protocolo = gerarProtocolo(ocorrencias);
+
+                const novaOcorrencia = {
+                    protocolo: protocolo,
+                    campus: formulario.querySelector('[name="campus"]:checked').value,
+                    predio: predio.value,
+                    complemento: complemento.value.trim(),
+                    categoria: formulario.querySelector('[name="categoria"]:checked').value,
+                    descricao: descricao.value.trim(),
+                    data: new Date().toISOString(),
+                    status: 'Aberto'
+                };
+
+                ocorrencias.push(novaOcorrencia);
+                // JSON transforma a lista em texto para guardar no localStorage.
+                localStorage.setItem('ocorrencias', JSON.stringify(ocorrencias));
+            } catch (erro) {
+                window.alert('Não foi possível salvar a ocorrência neste navegador. Seus campos foram mantidos. Tente novamente.');
+                return;
+            }
+
+            window.alert('Ocorrência registrada com sucesso! Protocolo: ' + protocolo);
+            limparFormulario();
+        }
+
+        function limparFormulario() {
+            formulario.reset();
+            // reset() restaura os exemplos preenchidos no HTML; removemos esses valores.
+            formulario.querySelectorAll('[name="campus"], [name="categoria"]').forEach(function (opcao) {
+                opcao.checked = false;
+            });
+            predio.selectedIndex = -1;
+            complemento.value = '';
+            descricao.value = '';
+            fotos.value = '';
+            atualizarContador();
+            document.querySelector('#passo-1').checked = true;
+            formulario.querySelector('[name="campus"]').focus();
+        }
+
         formulario.addEventListener('submit', function (evento) {
-            // Nesta etapa do projeto, apenas validamos, sem enviar ou salvar dados.
             evento.preventDefault();
             if (validarLocal() && validarProblema() && validarFotos()) {
-                window.alert('Formulário validado. Nenhuma ocorrência foi salva ou enviada.');
+                salvarOcorrencia();
             }
         });
     }
