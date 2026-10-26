@@ -1,4 +1,8 @@
-Menu para dispositivos móveis
+// JavaScript inicial 
+
+document.addEventListener('DOMContentLoaded', function () {
+
+    // Menu para dispositivos móveis
     const botaoMenu = document.querySelector('.menu-botao');
     const menu = document.querySelector('#menu');
 
@@ -14,7 +18,7 @@ Menu para dispositivos móveis
     }
 
 
-     Contador de caracteres da descrição
+    // Contador de caracteres da descrição
     const descricao = document.querySelector('#descricao');
     const contador = document.querySelector('.contador');
 
@@ -30,7 +34,7 @@ Menu para dispositivos móveis
     }
 
 
-     Validação das fotos
+    // Validação das fotos
     const fotos = document.querySelector('#fotos');
 
     if (fotos) {
