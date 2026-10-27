@@ -6,12 +6,13 @@
 
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <meta name="description" content="Mapa dos campus da PUC-Campinas: visualização 3D e consulta dos chamados por prédio e status.">
+    <meta name="description" content="Mapa dos campus da PUC-Campinas: localização e consulta dos chamados por prédio e status.">
 
     <title>Mapa dos campus | SOS PUC-Campinas</title>
 
     <link href="https://fonts.googleapis.com/css2?family=Lato:wght@400;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="../styles/variables.css">
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="">
     <link rel="stylesheet" href="../styles/main.css">
 </head>
 
@@ -77,16 +78,13 @@
                 <button type="button" class="filtro" id="filtro-resolvidos" aria-pressed="false">Resolvidos</button>
             </nav>
 
-            <section class="card painel-mapa-3d" aria-labelledby="titulo-mapa-3d">
-                <h2 id="titulo-mapa-3d">Explore o campus em 3D</h2>
-                <p>Alterne entre Campus I e Campus II nas abas acima. O esquema abaixo permite consultar os chamados de cada prédio.</p>
-                <div class="controles-mapa-3d">
-                    <button type="button" class="botao azul" id="abrir-mapa-3d" aria-controls="mapa-google" aria-expanded="false">Ver campus em 3D</button>
-                    <button type="button" class="botao secundario" id="fechar-mapa-3d" aria-controls="mapa-google" hidden>Fechar visualização 3D</button>
-                </div>
-                <p id="mensagem-mapa-3d" role="status">O mapa ilustrativo e os chamados estão disponíveis abaixo.</p>
-                <div id="mapa-google" class="mapa-google" hidden></div>
-                <p class="texto-2">A imagem 3D depende da cobertura do Google e da conexão com a internet. A visualização representa o campus; os chamados por prédio estão no mapa ilustrativo.</p>
+            <section class="card painel-mapa-geografico" aria-labelledby="titulo-mapa-geografico">
+                <h2 id="titulo-mapa-geografico">Localização dos campus</h2>
+                <p>Explore o mapa e alterne entre Campus I e Campus II nas abas acima.</p>
+                <button type="button" class="botao secundario" id="centralizar-mapa">Centralizar campus</button>
+                <p id="mensagem-mapa" role="status">Carregando o mapa. Os chamados por prédio estão no esquema abaixo.</p>
+                <div id="mapa-geografico" class="mapa-geografico" role="region" aria-label="Mapa interativo dos campus da PUC-Campinas"></div>
+                <p class="texto-2">Os marcadores indicam a localização aproximada dos campus. Para consultar os chamados de cada prédio, use o esquema ilustrativo abaixo.</p>
             </section>
 
             <div class="grade-mapa">
@@ -133,8 +131,8 @@
     <script src="../scripts/dados.js"></script>
     <script src="../scripts/script.js"></script>
     <script src="../scripts/mapa.js"></script>
-    <script src="../scripts/config-mapas.js"></script>
-    <script src="../scripts/mapa-google.js"></script>
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
+    <script src="../scripts/mapa-geografico.js"></script>
 </body>
 
 </html>
