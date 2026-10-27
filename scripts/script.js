@@ -301,6 +301,7 @@ document.addEventListener('DOMContentLoaded', function () {
             opcaoInicial.value = '';
             opcaoInicial.textContent = campus ? 'Selecione o prédio' : 'Selecione o campus primeiro';
             predio.appendChild(opcaoInicial);
+            mostrarDuplicatas();
 
             if (!campus) {
                 return;
@@ -320,6 +321,68 @@ document.addEventListener('DOMContentLoaded', function () {
                 carregarPredios(opcao.value);
             });
         });
+
+        // [3] Aviso de duplicata: lista os chamados ativos já abertos no prédio escolhido.
+        // Cada item é montado com createElement e textContent, como na Aula 13.
+        const aviso = formulario.querySelector('.aviso-duplicata');
+        const tituloAviso = aviso.querySelector('.aviso-titulo');
+        const listaAviso = aviso.querySelector('ul');
+        const classesAtivos = { 'Aberto': 'aberto', 'Em análise': 'analise', 'Em manutenção': 'manutencao' };
+
+        function criarItemAviso(ocorrencia) {
+            const item = document.createElement('li');
+
+            const texto = document.createElement('p');
+            const categoria = document.createElement('strong');
+            categoria.textContent = nomesLegiveis[ocorrencia.categoria] || ocorrencia.categoria;
+            const protocolo = document.createElement('small');
+            protocolo.className = 'rotulo';
+            protocolo.textContent = ocorrencia.protocolo;
+            texto.appendChild(categoria);
+            texto.appendChild(protocolo);
+
+            const selo = document.createElement('span');
+            selo.className = 'selo ' + classesAtivos[ocorrencia.status];
+            selo.textContent = ocorrencia.status;
+
+            const link = document.createElement('a');
+            link.className = 'pequeno forte';
+            link.setAttribute('href', 'acompanhar.html?protocolo=' + encodeURIComponent(ocorrencia.protocolo));
+            link.textContent = 'Acompanhar →';
+
+            item.appendChild(texto);
+            item.appendChild(selo);
+            item.appendChild(link);
+            return item;
+        }
+
+        function mostrarDuplicatas() {
+            let ocorrencias = [];
+            let ativos = 0;
+            listaAviso.innerHTML = '';
+
+            // fora das aulas: try/catch evita erro quando o navegador bloqueia o armazenamento
+            try {
+                ocorrencias = JSON.parse(localStorage.getItem('ocorrencias')) || [];
+            } catch (erro) {
+                ocorrencias = [];
+            }
+
+            if (predio.value !== '' && Array.isArray(ocorrencias)) {
+                ocorrencias.forEach(function (ocorrencia) {
+                    if (ocorrencia && ocorrencia.predio === predio.value && classesAtivos[ocorrencia.status]) {
+                        listaAviso.appendChild(criarItemAviso(ocorrencia));
+                        ativos++;
+                    }
+                });
+            }
+
+            const nome = predio.options[predio.selectedIndex].textContent;
+            tituloAviso.textContent = ativos === 1 ? 'Já existe 1 chamado ativo no ' + nome : 'Já existem ' + ativos + ' chamados ativos no ' + nome;
+            aviso.classList.toggle('oculto', ativos === 0);
+        }
+
+        predio.addEventListener('change', mostrarDuplicatas);
 
         // Mostra só o painel da etapa e marca as etapas anteriores como feitas.
         function irParaEtapa(numero) {
