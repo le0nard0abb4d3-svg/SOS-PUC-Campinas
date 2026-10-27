@@ -291,6 +291,36 @@ document.addEventListener('DOMContentLoaded', function () {
         // Assim podemos abrir a etapa do campo antes de colocar o foco nele.
         formulario.noValidate = true;
 
+        // [1] Prédios do campus escolhido: mesmo padrão do "select dependente" da Aula 13.
+        // Os dados vêm de prediosPorCampus (dados.js).
+        function carregarPredios(campus) {
+            predio.innerHTML = '';
+            predio.disabled = !campus;
+
+            const opcaoInicial = document.createElement('option');
+            opcaoInicial.value = '';
+            opcaoInicial.textContent = campus ? 'Selecione o prédio' : 'Selecione o campus primeiro';
+            predio.appendChild(opcaoInicial);
+
+            if (!campus) {
+                return;
+            }
+
+            prediosPorCampus[campus].forEach(function (item) {
+                const opcao = document.createElement('option');
+                opcao.value = item.valor;
+                opcao.textContent = item.nome;
+                predio.appendChild(opcao);
+            });
+        }
+
+        // [2] Quando o campus muda (change), a lista de prédios é refeita.
+        formulario.querySelectorAll('[name="campus"]').forEach(function (opcao) {
+            opcao.addEventListener('change', function () {
+                carregarPredios(opcao.value);
+            });
+        });
+
         // Mostra só o painel da etapa e marca as etapas anteriores como feitas.
         function irParaEtapa(numero) {
             etapaAtual = numero;
@@ -457,14 +487,7 @@ document.addEventListener('DOMContentLoaded', function () {
 
         function limparFormulario() {
             formulario.reset();
-            // reset() restaura os exemplos preenchidos no HTML; removemos esses valores.
-            formulario.querySelectorAll('[name="campus"], [name="categoria"]').forEach(function (opcao) {
-                opcao.checked = false;
-            });
-            predio.selectedIndex = -1;
-            complemento.value = '';
-            descricao.value = '';
-            fotos.value = '';
+            carregarPredios('');
             atualizarContador();
             irParaEtapa(1);
             formulario.querySelector('[name="campus"]').focus();
