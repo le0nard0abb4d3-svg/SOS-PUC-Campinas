@@ -242,6 +242,38 @@
         </section>
     </main>
 
+    <!-- janela de confirmação: aparece depois de registrar (o script.js troca a classe oculto) -->
+    <section class="confirmacao oculto" id="confirmacao" role="dialog" aria-modal="true" aria-labelledby="confirmacao-titulo">
+        <article class="card vidro cartao-confirmacao">
+            <span class="icone-ok" aria-hidden="true"><svg class="ico" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span>
+            <h2 id="confirmacao-titulo" tabindex="-1">Ocorrência registrada</h2>
+            <p class="texto-2">A equipe de manutenção já pode ver seu chamado. Guarde o protocolo.</p>
+
+            <p class="caixa-protocolo">
+                <span class="rotulo">Protocolo</span>
+                <strong id="confirmacao-protocolo"></strong>
+            </p>
+
+            <p class="alerta aviso pequeno">Sem conta, é só com este número que você acompanha. Anote ou tire um print.</p>
+
+            <dl class="detalhes">
+                <dt>Local</dt>
+                <dd id="confirmacao-local"></dd>
+                <dt>Categoria</dt>
+                <dd id="confirmacao-categoria"></dd>
+                <dt>Status</dt>
+                <dd><span class="selo aberto">Aberto</span></dd>
+                <dt>Enviado em</dt>
+                <dd id="confirmacao-data"></dd>
+            </dl>
+
+            <p class="acoes-confirmacao">
+                <button type="button" class="botao secundario" id="confirmacao-outra">Registrar outra</button>
+                <a class="botao" id="confirmacao-acompanhar" href="acompanhar.html">Acompanhar chamado</a>
+            </p>
+        </article>
+    </section>
+
     <footer class="rodape">
         <div class="container rodape-inner">
             <div>

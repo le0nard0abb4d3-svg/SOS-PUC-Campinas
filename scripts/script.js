@@ -545,8 +545,39 @@ document.addEventListener('DOMContentLoaded', function () {
             return 'SOS-2026-' + String(maiorNumero + 1).padStart(4, '0');
         }
 
+        // Janela de confirmação: o texto entra com textContent e a janela aparece ao remover a classe oculto.
+        const confirmacao = document.querySelector('#confirmacao');
+
+        function mostrarConfirmacao(ocorrencia) {
+            const data = new Date(ocorrencia.data);
+
+            document.querySelector('#confirmacao-protocolo').textContent = ocorrencia.protocolo;
+            document.querySelector('#confirmacao-local').textContent = nomesLegiveis[ocorrencia.campus] + ' · ' + nomesLegiveis[ocorrencia.predio] + ' · ' + ocorrencia.complemento;
+            document.querySelector('#confirmacao-categoria').textContent = nomesLegiveis[ocorrencia.categoria];
+            document.querySelector('#confirmacao-data').textContent = data.toLocaleString('pt-BR', {
+                day: '2-digit', month: '2-digit', year: 'numeric', hour: '2-digit', minute: '2-digit'
+            });
+            document.querySelector('#confirmacao-acompanhar').setAttribute('href', 'acompanhar.html?protocolo=' + encodeURIComponent(ocorrencia.protocolo));
+
+            confirmacao.classList.remove('oculto');
+            document.querySelector('#confirmacao-titulo').focus();
+        }
+
+        function fecharConfirmacao() {
+            confirmacao.classList.add('oculto');
+            formulario.querySelector('[name="campus"]').focus();
+        }
+
+        document.querySelector('#confirmacao-outra').addEventListener('click', fecharConfirmacao);
+        document.addEventListener('keydown', function (evento) {
+            if (evento.key === 'Escape' && !confirmacao.classList.contains('oculto')) {
+                fecharConfirmacao();
+            }
+        });
+
         function salvarOcorrencia() {
             let protocolo;
+            let novaOcorrencia;
 
             // Ler e gravar pode falhar se o armazenamento estiver bloqueado ou cheio.
             try {
@@ -562,7 +593,7 @@ document.addEventListener('DOMContentLoaded', function () {
 
                 protocolo = gerarProtocolo(ocorrencias);
 
-                const novaOcorrencia = {
+                novaOcorrencia = {
                     protocolo: protocolo,
                     campus: formulario.querySelector('[name="campus"]:checked').value,
                     predio: predio.value,
@@ -581,8 +612,8 @@ document.addEventListener('DOMContentLoaded', function () {
                 return;
             }
 
-            window.alert('Ocorrência registrada com sucesso! Protocolo: ' + protocolo);
             limparFormulario();
+            mostrarConfirmacao(novaOcorrencia);
         }
 
         function limparFormulario() {

@@ -479,6 +479,23 @@ tbody tr:hover { background: var(--azul-50); }
 .item-botao:hover, .item-mapa.ativo .item-botao { background: var(--azul-50); }
 .vazio-mapa { padding: var(--espaco-6); color: var(--texto-2); }
 
+/* Janela de confirmação (ocorrencia.html): fundo azul escuro desfocado + cartão de vidro */
+.confirmacao { position: fixed; inset: 0; z-index: 10; display: flex; align-items: center; justify-content: center; padding: var(--espaco-4); background: rgba(0, 32, 86, .45); overflow-y: auto; -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); }
+.confirmacao.oculto { display: none; }
+.cartao-confirmacao { width: 100%; max-width: 30rem; margin-block: auto; text-align: center; }
+.cartao-confirmacao h2 { margin: var(--espaco-4) 0 var(--espaco-2); font-size: 1.5rem; }
+.cartao-confirmacao h2:focus { outline: none; } /* o título recebe o foco só para o leitor de tela anunciar a janela */
+.icone-ok { display: inline-flex; align-items: center; justify-content: center; width: 3.5rem; height: 3.5rem; border-radius: 50%; background: var(--resolvido-bg); color: var(--resolvido); }
+.icone-ok .ico { width: 1.75rem; height: 1.75rem; }
+.caixa-protocolo { display: flex; flex-direction: column; gap: var(--espaco-1); margin: var(--espaco-6) 0 var(--espaco-4); padding: var(--espaco-4); border-radius: var(--raio-campo); background: var(--azul-50); }
+.caixa-protocolo .rotulo { text-transform: uppercase; letter-spacing: .05em; }
+.caixa-protocolo strong { font-size: 1.5rem; color: var(--azul-700); }
+.cartao-confirmacao .alerta { text-align: left; }
+.cartao-confirmacao .detalhes { display: grid; grid-template-columns: auto 1fr; margin: var(--espaco-4) 0; text-align: left; }
+.cartao-confirmacao .detalhes dt, .cartao-confirmacao .detalhes dd { margin: 0; padding: var(--espaco-3) 0; border-bottom: 1px solid var(--borda); }
+.cartao-confirmacao .detalhes dd { padding-left: var(--espaco-4); text-align: right; }
+.acoes-confirmacao { display: flex; flex-wrap: wrap; justify-content: center; gap: var(--espaco-3); margin: var(--espaco-6) 0 0; }
+
 /* 16. FOCO VISÍVEL */
 :focus-visible { outline: 3px solid var(--foco); outline-offset: 2px; }
 
