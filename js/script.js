@@ -28,6 +28,157 @@ document.addEventListener('DOMContentLoaded', function () {
         });
     }
 
+    const paginaChamados = document.querySelector('.secao-chamados');
+
+    // Este bloco só é executado na página Meus chamados.
+    if (paginaChamados) {
+        const lista = paginaChamados.querySelector('.lista-chamados');
+        const tabela = paginaChamados.querySelector('tbody');
+        const modeloCard = lista.querySelector('li').cloneNode(true);
+        const modeloLinha = tabela.querySelector('tr').cloneNode(true);
+        const filtros = paginaChamados.querySelectorAll('.filtro');
+        const busca = paginaChamados.querySelector('[name="busca"]');
+        const total = paginaChamados.querySelector('.total');
+        const grupos = ['todos', 'abertos', 'andamento', 'resolvidos'];
+        const nomes = {
+            'campus-i': 'Campus I', 'campus-ii': 'Campus II',
+            'bloco-a': 'Bloco A', 'bloco-c': 'Bloco C', 'biblioteca-i': 'Biblioteca I',
+            iluminacao: 'Iluminação', vazamento: 'Vazamento', equipamento: 'Equipamento',
+            climatizacao: 'Climatização', internet: 'Internet', mobiliario: 'Mobiliário'
+        };
+        const mensagem = document.createElement('p');
+        mensagem.className = 'pequeno texto-2';
+        mensagem.setAttribute('role', 'status');
+        lista.before(mensagem);
+        let ocorrencias = [];
+        let filtroAtual = 'todos';
+        let erroLeitura = false;
+
+        function normalizar(texto) {
+            // Permite pesquisar "predio" mesmo quando o texto contém "prédio".
+            return String(texto || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().trim();
+        }
+
+        function nomeLegivel(valor) {
+            return nomes[valor] || valor || '';
+        }
+
+        function grupoStatus(status) {
+            const nome = normalizar(status);
+            if (nome === 'aberto') return 'abertos';
+            if (nome === 'resolvido') return 'resolvidos';
+            if (nome === 'em andamento' || nome === 'em analise' || nome === 'em manutencao') return 'andamento';
+            return 'outros';
+        }
+
+        function preencherChamado(ocorrencia) {
+            const card = modeloCard.cloneNode(true);
+            const linha = modeloLinha.cloneNode(true);
+            linha.removeAttribute('id');
+            const local = [nomeLegivel(ocorrencia.campus), nomeLegivel(ocorrencia.predio), ocorrencia.complemento].filter(Boolean).join(' · ');
+            const categoria = nomeLegivel(ocorrencia.categoria);
+            const data = new Date(ocorrencia.data);
+            const dataFormatada = Number.isNaN(data.getTime()) ? 'Data não informada' : data.toLocaleString('pt-BR', {
+                day: '2-digit', month: '2-digit', year: 'numeric', hour: '2-digit', minute: '2-digit'
+            });
+            const classesStatus = {
+                aberto: 'aberto', 'em andamento': 'manutencao', 'em manutencao': 'manutencao',
+                'em analise': 'analise', resolvido: 'resolvido', duplicado: 'duplicado'
+            };
+
+            // textContent exibe os dados como texto, sem interpretar HTML digitado.
+            card.querySelector('h3').textContent = categoria;
+            card.querySelector('.meta span:first-child').textContent = local;
+            card.querySelector('.meta span:last-child').textContent = dataFormatada;
+            card.querySelector('.protocolo').textContent = ocorrencia.protocolo;
+            const celulas = linha.querySelectorAll('td');
+            celulas[0].textContent = ocorrencia.protocolo;
+            celulas[1].querySelector('strong').textContent = ocorrencia.descricao;
+            celulas[1].querySelector('small').textContent = local;
+            celulas[2].textContent = categoria;
+            celulas[4].textContent = dataFormatada;
+
+            for (const elemento of [card, linha]) {
+                const selo = elemento.querySelector('.selo');
+                selo.textContent = ocorrencia.status;
+                selo.className = 'selo ' + (classesStatus[normalizar(ocorrencia.status)] || 'invalido');
+                const link = elemento.querySelector('.seta');
+                link.setAttribute('href', 'acompanhar.html?protocolo=' + encodeURIComponent(ocorrencia.protocolo));
+                link.setAttribute('aria-label', 'Ver chamado ' + ocorrencia.protocolo);
+            }
+            lista.appendChild(card);
+            tabela.appendChild(linha);
+        }
+
+        function atualizarChamados() {
+            const termo = normalizar(busca.value);
+            const encontrados = ocorrencias.filter(function (ocorrencia) {
+                const texto = [ocorrencia.protocolo, nomeLegivel(ocorrencia.campus), nomeLegivel(ocorrencia.predio), ocorrencia.complemento].join(' ');
+                return normalizar(texto).includes(termo);
+            });
+
+            filtros.forEach(function (filtro, indice) {
+                const grupo = grupos[indice];
+                const quantidade = encontrados.filter(function (ocorrencia) {
+                    return grupo === 'todos' || grupoStatus(ocorrencia.status) === grupo;
+                }).length;
+                filtro.querySelector('.num').textContent = quantidade;
+                filtro.classList.toggle('ativo', grupo === filtroAtual);
+                if (grupo === filtroAtual) filtro.setAttribute('aria-current', 'true');
+                else filtro.removeAttribute('aria-current');
+            });
+
+            const exibidos = encontrados.filter(function (ocorrencia) {
+                return filtroAtual === 'todos' || grupoStatus(ocorrencia.status) === filtroAtual;
+            });
+            lista.replaceChildren();
+            tabela.replaceChildren();
+            exibidos.forEach(preencherChamado);
+            total.textContent = 'Mostrando ' + exibidos.length + ' de ' + ocorrencias.length + ' chamados.';
+            mensagem.hidden = exibidos.length > 0;
+            if (erroLeitura) mensagem.textContent = 'Não foi possível carregar os chamados salvos neste navegador.';
+            else if (ocorrencias.length === 0) mensagem.textContent = 'Nenhum chamado foi registrado.';
+            else mensagem.textContent = 'Nenhum chamado encontrado para os filtros ou a pesquisa.';
+        }
+
+        function carregarChamados() {
+            try {
+                const dados = localStorage.getItem('ocorrencias');
+                const salvos = dados === null ? [] : JSON.parse(dados);
+                if (!Array.isArray(salvos) || salvos.some(function (item) {
+                    return !item || typeof item.protocolo !== 'string';
+                })) {
+                    throw new Error('Dados de ocorrências inválidos.');
+                }
+                ocorrencias = salvos;
+                erroLeitura = false;
+            } catch (erro) {
+                ocorrencias = [];
+                erroLeitura = true;
+            }
+            atualizarChamados();
+        }
+
+        filtros.forEach(function (filtro, indice) {
+            filtro.addEventListener('click', function (evento) {
+                evento.preventDefault();
+                filtroAtual = grupos[indice];
+                atualizarChamados();
+            });
+        });
+        busca.addEventListener('input', atualizarChamados);
+        paginaChamados.querySelector('.busca').addEventListener('submit', function (evento) {
+            evento.preventDefault();
+            atualizarChamados();
+        });
+        // Atualiza ao voltar à página ou quando outra aba altera o armazenamento.
+        window.addEventListener('pageshow', carregarChamados);
+        window.addEventListener('storage', function (evento) {
+            if (evento.key === 'ocorrencias' || evento.key === null) carregarChamados();
+        });
+        carregarChamados();
+    }
+
     const formulario = document.querySelector('#formulario-ocorrencia');
 
     // Este arquivo também é usado em páginas que não têm o formulário.

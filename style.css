@@ -174,6 +174,56 @@ tbody tr:hover { background: var(--azul-50); }
 .filtro:hover { border-color: var(--azul-700); }
 .filtro.ativo { background: var(--azul-700); border-color: var(--azul-700); color: #fff; }
 
+/* Meus chamados: ajustes restritos a esta página para preservar as demais. */
+.meus-chamados .so-desktop, .meus-chamados.logado .so-convidado { display: none; }
+.meus-chamados .marca img { flex-shrink: 0; object-fit: contain; }
+.rodape-logo { width: 11rem; height: auto; padding: var(--espaco-2); background: var(--superficie); border-radius: var(--raio-campo); margin-bottom: var(--espaco-4); }
+.pag-chamados { position: relative; overflow-x: hidden; }
+.pag-chamados > section { position: relative; z-index: 1; }
+.pag-chamados .titulo-pagina { padding-block: var(--espaco-6); }
+.pag-chamados .migalha { margin-bottom: var(--espaco-2); font-size: .875rem; color: var(--texto-2); }
+.secao-chamados { padding-bottom: var(--espaco-6); }
+.secao-chamados .barra-filtros { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--espaco-4); margin-bottom: var(--espaco-6); }
+.secao-chamados .filtro { display: inline-flex; align-items: center; gap: var(--espaco-2); }
+.secao-chamados .num { font-weight: 700; }
+.secao-chamados .busca { align-items: center; gap: var(--espaco-2); flex: 0 1 20rem; }
+.secao-chamados .busca .ico { flex-shrink: 0; }
+.secao-chamados .busca input { min-width: 0; }
+.secao-chamados .lista-chamados { margin-bottom: var(--espaco-6); }
+.secao-chamados .lista-chamados .topo { justify-content: space-between; margin-bottom: var(--espaco-3); }
+.secao-chamados .lista-chamados h3 { overflow-wrap: anywhere; }
+.secao-chamados .meta { align-items: flex-start; flex-direction: column; gap: var(--espaco-1); font-size: .875rem; overflow-wrap: anywhere; }
+.secao-chamados .lista-chamados .protocolo { margin: var(--espaco-3) 0 0; font-size: .875rem; font-weight: 700; }
+.secao-chamados .seta { display: inline-flex; align-items: center; justify-content: center; min-width: 2.75rem; min-height: 2.75rem; }
+.secao-chamados .cartao-chamado { padding: 0; overflow: hidden; }
+.secao-chamados table { min-width: 58rem; table-layout: fixed; font-size: .875rem; }
+.secao-chamados .c-protocolo { width: 9.5rem; }
+.secao-chamados .c-categoria { width: 8rem; }
+.secao-chamados .c-status { width: 9rem; }
+.secao-chamados .c-data { width: 9rem; }
+.secao-chamados .c-seta { width: 3.5rem; }
+.secao-chamados th, .secao-chamados td { padding: var(--espaco-4); vertical-align: top; line-height: 1.5; }
+.secao-chamados td { overflow-wrap: anywhere; }
+.secao-chamados td strong { display: block; margin-bottom: var(--espaco-2); }
+.secao-chamados td small { display: block; }
+.secao-chamados td.protocolo { white-space: nowrap; font-weight: 700; }
+.secao-chamados .selo { white-space: nowrap; }
+.secao-chamados .selo::before { flex-shrink: 0; }
+.secao-chamados td:last-child { padding: var(--espaco-2) 0; }
+.secao-chamados tbody tr:last-child td { border-bottom: 0; }
+.secao-chamados .total { margin-top: var(--espaco-4); }
+
+@media (min-width: 960px) {
+    .meus-chamados .so-mobile { display: none; }
+    .meus-chamados .so-desktop { display: block; }
+    .meus-chamados .botao.so-desktop { display: inline-flex; }
+    .meus-chamados .busca.so-desktop { display: flex; }
+    .meus-chamados .navbar { flex-wrap: wrap; }
+    .meus-chamados .rodape-inner { display: flex; align-items: center; justify-content: space-between; gap: var(--espaco-6); }
+    .pag-chamados .titulo-linha { display: flex; align-items: center; justify-content: space-between; gap: var(--espaco-6); }
+    .pag-chamados .titulo-linha p:last-child { margin-bottom: 0; }
+}
+
 /* 12. ANDAMENTO: <ol class="andamento"><li class="feito|atual">...</li></ol> */
 .andamento li { position: relative; margin-left: .6875rem; padding: 0 0 var(--espaco-6) var(--espaco-8); border-left: 2px solid var(--borda); color: var(--texto-2); }
 .andamento li:last-child { padding-bottom: 0; border-left-color: transparent; }
