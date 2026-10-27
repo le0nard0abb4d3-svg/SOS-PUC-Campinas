@@ -46,6 +46,18 @@ ABERTO → EM ANÁLISE → EM MANUTENÇÃO → RESOLVIDO
 - [x] Mapa ilustrativo dos campus I e II, com chamados por prédio, filtro de status e lista lateral (Campus II com layout provisório)
 - [ ] Alteração de status pela equipe de manutenção
 
+## Referências
+
+Material da disciplina Desenvolvimento de Sistemas Web, fornecido pelo professor:
+
+- Aula 02: Ciclo de vida de projetos e metodologias de desenvolvimento
+- Aula 03: Implementação: protótipo
+- Aula 04: Estruturação do repositório de projeto (Git/GitHub)
+- Aulas 05 a 08: HTML, SEO, semântica, listas, tabelas e formulários
+- Aulas 09 e 10: introdução ao CSS e layout CSS
+- Aulas 11 a 13: JavaScript, DOM e eventos
+- Aula 14: JavaScript Storage
+
 ## Integrantes
 
 - Leonardo Henrique Lobo Abbade
@@ -72,7 +84,3 @@ Execute por HTTP, por exemplo com Live Server, para enviar o Referer exigido pel
 O código usa funções, objetos, condicionais, `querySelector`, `createElement`, `textContent`, `appendChild` e `addEventListener`, como nas aulas 11–13. Os métodos `L.map`, `L.tileLayer`, `L.marker`, `setView`, `bindPopup` e `.on` pertencem à biblioteca externa e ficam isolados em `scripts/mapa-geografico.js`. O layout responsivo usa CSS conforme a aula 10.
 
 Para conferir: alternar as abas, usar zoom e arraste, clicar nos marcadores, centralizar novamente, aplicar filtros e selecionar um prédio. Conferir também a página no celular e sem conexão. A integração anterior do Google foi removida.
-
-Referências:
-- https://leafletjs.com/examples/quick-start/
-- https://operations.osmfoundation.org/policies/tiles/
