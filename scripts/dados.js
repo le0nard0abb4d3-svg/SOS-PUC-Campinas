@@ -52,7 +52,7 @@ const ocorrenciasExemplo = [
 
 // [4] Grava os exemplos só se ainda não existe nada salvo no navegador
 function semearOcorrencias() {
-    // fora das aulas: try/catch evita erro quando o navegador bloqueia o armazenamento
+    // try/catch evita erro quando o navegador bloqueia o armazenamento
     try {
         if (localStorage.getItem('ocorrencias') === null) {
             localStorage.setItem('ocorrencias', JSON.stringify(ocorrenciasExemplo));

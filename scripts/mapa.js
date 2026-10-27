@@ -27,7 +27,7 @@ document.addEventListener('DOMContentLoaded', function () {
     function lerChamados() {
         let ocorrencias = [];
 
-        // fora das aulas: try/catch evita erro quando o navegador bloqueia o armazenamento
+        // try/catch evita erro quando o navegador bloqueia o armazenamento
         try {
             ocorrencias = JSON.parse(localStorage.getItem('ocorrencias')) || [];
         } catch (erro) {
@@ -47,7 +47,7 @@ document.addEventListener('DOMContentLoaded', function () {
         return quantidade === 1 ? '1 chamado' : quantidade + ' chamados';
     }
 
-    // fora das aulas: toLocaleDateString formata a data como dia/mês
+    // toLocaleDateString formata a data como dia/mês
     function formatarDia(texto) {
         const data = new Date(texto);
         return Number.isNaN(data.getTime()) ? '' : data.toLocaleDateString('pt-BR', { day: '2-digit', month: '2-digit' });

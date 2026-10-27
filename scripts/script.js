@@ -364,7 +364,7 @@ document.addEventListener('DOMContentLoaded', function () {
             let ativos = 0;
             listaAviso.innerHTML = '';
 
-            // fora das aulas: try/catch evita erro quando o navegador bloqueia o armazenamento
+            // try/catch evita erro quando o navegador bloqueia o armazenamento
             try {
                 ocorrencias = JSON.parse(localStorage.getItem('ocorrencias')) || [];
             } catch (erro) {
