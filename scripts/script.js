@@ -270,8 +270,8 @@ document.addEventListener('DOMContentLoaded', function () {
             const exibidos = encontrados.filter(function (ocorrencia) {
                 return filtroAtual === 'todos' || grupoStatus(ocorrencia.status) === filtroAtual;
             });
-            lista.replaceChildren();
-            tabela.replaceChildren();
+            lista.innerHTML = ''; // limpa a lista antes de montar (sem texto do usuário)
+            tabela.innerHTML = '';
             exibidos.forEach(preencherChamado);
             total.textContent = 'Mostrando ' + exibidos.length + ' de ' + ocorrencias.length + ' chamados.';
             mensagem.hidden = exibidos.length > 0;
@@ -455,7 +455,7 @@ document.addEventListener('DOMContentLoaded', function () {
             const indice = etapas.indexOf(ocorrencia.status);
             const passos = indice >= 0 ? etapas.slice(0, indice + 1) : ['Aberto', ocorrencia.status];
             const lista = document.querySelector('#chamado-andamento');
-            lista.replaceChildren();
+            lista.innerHTML = ''; // limpa a lista antes de montar (sem texto do usuário)
 
             for (let i = passos.length - 1; i >= 0; i--) {
                 const item = document.createElement('li');
