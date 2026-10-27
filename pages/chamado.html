@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <meta name="description" content="Veja todos os dados de um chamado de manutenção dos campus da PUC-Campinas: descrição, local, andamento e protocolo.">
+
+    <title>Detalhe do chamado | SOS PUC-Campinas</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=Lato:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../styles/variables.css">
+    <link rel="stylesheet" href="../styles/main.css">
+    <script src="../scripts/dados.js" defer></script>
+    <script src="../scripts/script.js" defer></script>
+</head>
+
+<body class="logado area-restrita">
+    <header class="topbar">
+        <nav class="navbar" aria-label="Principal">
+            <a class="marca" href="../index.html">
+                <img src="../assets/imagens/puc-campinas-brasao.png" alt="Logotipo da PUC-Campinas">
+                <span>SOS PUC-Campinas <small>Manutenção dos campus</small></span>
+            </a>
+
+            <button type="button" class="menu-botao" aria-controls="menu" aria-label="Abrir menu" aria-expanded="false">
+                <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+            </button>
+
+            <ul class="menu" id="menu">
+                <li><a class="menu-link" href="../index.html">Início</a></li>
+                <li><a class="menu-link" href="ocorrencia.html">Registrar ocorrência</a></li>
+                <li class="so-convidado"><a class="menu-link" href="acompanhar.html">Acompanhar chamado</a></li>
+                <li class="so-logado"><a class="menu-link ativo" href="meus-chamados.html" aria-current="page">Meus chamados</a></li>
+                <li><a class="menu-link" href="mapa.html">Mapa dos campus</a></li>
+
+                <li class="so-convidado">
+                    <a class="botao azul" href="entrar.html">
+                        <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg> Entrar
+                    </a>
+                </li>
+                <li class="so-logado">
+                    <a class="botao secundario" href="meus-chamados.html">
+                        <span class="avatar usuario-inicial" aria-hidden="true">A</span> <span class="usuario-nome">Ana</span>
+                    </a>
+                </li>
+                <li class="so-logado">
+                    <button type="button" class="botao sem-fundo sair">Sair</button>
+                </li>
+            </ul>
+        </nav>
+    </header>
+
+    <main class="pag-chamado">
+        <!-- Chamado não encontrado: o JavaScript troca esta mensagem pelo detalhe (classe oculto). -->
+        <section id="chamado-erro" class="container erro-chamado">
+            <h1>Chamado não encontrado</h1>
+            <p id="chamado-erro-texto" class="texto-2" role="status">Informe um protocolo válido para ver o chamado.</p>
+            <a class="botao" href="meus-chamados.html">Voltar para meus chamados</a>
+        </section>
+
+        <div id="chamado-detalhe" class="oculto">
+            <section class="cabecalho-pagina">
+                <div class="container">
+                    <p class="migalha"><a href="meus-chamados.html">Meus chamados</a> / <span id="chamado-migalha"></span></p>
+                    <div class="titulo-chamado">
+                        <h1 id="chamado-titulo"></h1>
+                        <span class="selo" id="chamado-status"></span>
+                    </div>
+                    <p class="texto-2">Protocolo <span id="chamado-protocolo"></span> · aberto em <span id="chamado-aberto"></span></p>
+                </div>
+            </section>
+
+            <section class="container pagina conteudo-chamado">
+                <div class="pagina-principal">
+                    <article class="card">
+                        <h2>Descrição</h2>
+                        <p id="chamado-descricao"></p>
+                        <div class="caixa-foto">
+                            <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg>
+                            <span id="chamado-foto"></span>
+                        </div>
+                    </article>
+
+                    <article class="card">
+                        <h2>Andamento</h2>
+                        <ol class="andamento andamento-detalhe" id="chamado-andamento"></ol>
+                    </article>
+                </div>
+
+                <aside class="pagina-lateral">
+                    <section class="card">
+                        <h2>Detalhes</h2>
+                        <dl class="detalhes">
+                            <dt>Local</dt>
+                            <dd id="chamado-local"></dd>
+                            <dt>Categoria</dt>
+                            <dd id="chamado-categoria"></dd>
+                            <dt>Aberto em</dt>
+                            <dd id="chamado-data"></dd>
+                        </dl>
+                    </section>
+                    <a class="botao secundario cheio" href="meus-chamados.html">Voltar para meus chamados</a>
+                </aside>
+            </section>
+        </div>
+    </main>
+
+    <footer class="rodape">
+        <div class="container rodape-inner">
+            <div>
+                <img class="rodape-logo" src="../assets/imagens/puc-campinas-brasao.png" alt="PUC-Campinas">
+                <p class="forte">SOS PUC-Campinas</p>
+                <small>Projeto acadêmico · Desenvolvimento de Sistemas Web</small>
+            </div>
+
+            <nav class="rodape-links" aria-label="Rodapé">
+                <a href="ocorrencia.html">Registrar ocorrência</a>
+                <a href="meus-chamados.html">Meus chamados</a>
+                <a href="mapa.html">Mapa dos campus</a>
+            </nav>
+        </div>
+    </footer>
+
+</body>
+</html>

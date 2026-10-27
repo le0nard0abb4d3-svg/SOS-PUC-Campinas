@@ -242,7 +242,7 @@ document.addEventListener('DOMContentLoaded', function () {
                 selo.textContent = ocorrencia.status;
                 selo.className = 'selo ' + (classesStatus[normalizar(ocorrencia.status)] || 'invalido');
                 const link = elemento.querySelector('.seta');
-                link.setAttribute('href', 'acompanhar.html?protocolo=' + encodeURIComponent(ocorrencia.protocolo));
+                link.setAttribute('href', 'chamado.html?protocolo=' + encodeURIComponent(ocorrencia.protocolo));
                 link.setAttribute('aria-label', 'Ver chamado ' + ocorrencia.protocolo);
             }
             lista.appendChild(card);
@@ -418,6 +418,99 @@ document.addEventListener('DOMContentLoaded', function () {
             }
             window.location.href = 'meus-chamados.html';
         });
+    }
+
+    const paginaDetalhe = document.querySelector('#chamado-detalhe');
+
+    // Este bloco só é executado na página de detalhe do chamado.
+    if (paginaDetalhe) {
+        const erroDetalhe = document.querySelector('#chamado-erro');
+        const etapas = ['Aberto', 'Em análise', 'Em manutenção', 'Resolvido'];
+        const classesStatus = {
+            'Aberto': 'aberto', 'Em análise': 'analise', 'Em manutenção': 'manutencao',
+            'Em andamento': 'manutencao', 'Resolvido': 'resolvido', 'Duplicado': 'duplicado'
+        };
+
+        function mostrarErroDetalhe(texto) {
+            document.querySelector('#chamado-erro-texto').textContent = texto;
+            paginaDetalhe.classList.add('oculto');
+            erroDetalhe.classList.remove('oculto');
+        }
+
+        // [1] Procura o protocolo da URL (?protocolo=...) na lista "ocorrencias".
+        function buscarOcorrencia(protocolo) {
+            try {
+                const lista = JSON.parse(localStorage.getItem('ocorrencias')) || [];
+                return lista.find(function (item) {
+                    return item && typeof item.protocolo === 'string' && item.protocolo.toUpperCase() === protocolo;
+                });
+            } catch (erro) {
+                return undefined;
+            }
+        }
+
+        // [2] Andamento: do mais novo para o mais antigo, só com as etapas que o status já alcançou.
+        // Os chamados não guardam histórico com datas, então só "Aberto" mostra a data de registro.
+        function montarAndamento(ocorrencia, dataFormatada) {
+            const indice = etapas.indexOf(ocorrencia.status);
+            const passos = indice >= 0 ? etapas.slice(0, indice + 1) : ['Aberto', ocorrencia.status];
+            const lista = document.querySelector('#chamado-andamento');
+            lista.replaceChildren();
+
+            for (let i = passos.length - 1; i >= 0; i--) {
+                const item = document.createElement('li');
+                const titulo = document.createElement('strong');
+                const detalhe = document.createElement('span');
+                const atual = i === passos.length - 1 && ocorrencia.status !== 'Resolvido';
+                item.className = atual ? 'atual' : 'feito';
+                titulo.textContent = passos[i];
+                detalhe.className = 'pequeno';
+                if (i === 0) detalhe.textContent = 'Registrado em ' + dataFormatada;
+                else if (atual) detalhe.textContent = 'Status atual';
+                item.appendChild(titulo);
+                item.appendChild(detalhe);
+                lista.appendChild(item);
+            }
+        }
+
+        const protocolo = (new URLSearchParams(window.location.search).get('protocolo') || '').trim().toUpperCase();
+        const ocorrencia = protocolo === '' ? undefined : buscarOcorrencia(protocolo);
+
+        if (!ocorrencia) {
+            mostrarErroDetalhe('Chamado não encontrado. Confira o protocolo ou volte para a lista.');
+        } else {
+            // [3] Preenche a tela: tudo entra com textContent.
+            const data = new Date(ocorrencia.data);
+            const dataValida = !Number.isNaN(data.getTime());
+            const dataFormatada = dataValida ? data.toLocaleString('pt-BR', {
+                day: '2-digit', month: '2-digit', year: 'numeric', hour: '2-digit', minute: '2-digit'
+            }) : 'Data não informada';
+            const categoria = nomesLegiveis[ocorrencia.categoria] || ocorrencia.categoria;
+            const selo = document.querySelector('#chamado-status');
+
+            document.title = ocorrencia.protocolo + ' | SOS PUC-Campinas';
+            document.querySelector('#chamado-migalha').textContent = ocorrencia.protocolo;
+            document.querySelector('#chamado-titulo').textContent = categoria;
+            selo.textContent = ocorrencia.status;
+            selo.className = 'selo ' + (classesStatus[ocorrencia.status] || 'invalido');
+            document.querySelector('#chamado-protocolo').textContent = ocorrencia.protocolo;
+            document.querySelector('#chamado-aberto').textContent = dataValida ? data.toLocaleDateString('pt-BR', {
+                day: '2-digit', month: 'short', year: 'numeric'
+            }) : 'data não informada';
+            document.querySelector('#chamado-descricao').textContent = ocorrencia.descricao;
+            // As fotos ainda não são guardadas no navegador: só o texto de exemplo do Figma.
+            document.querySelector('#chamado-foto').textContent = ocorrencia.foto ? 'Foto enviada' : 'Sem foto';
+            document.querySelector('#chamado-local').textContent = [
+                nomesLegiveis[ocorrencia.campus] || ocorrencia.campus,
+                nomesLegiveis[ocorrencia.predio] || ocorrencia.predio,
+                ocorrencia.complemento
+            ].filter(Boolean).join(' · ');
+            document.querySelector('#chamado-categoria').textContent = categoria;
+            document.querySelector('#chamado-data').textContent = dataFormatada;
+            montarAndamento(ocorrencia, dataFormatada);
+            paginaDetalhe.classList.remove('oculto');
+            erroDetalhe.classList.add('oculto');
+        }
     }
 
     const formulario = document.querySelector('#formulario-ocorrencia');
