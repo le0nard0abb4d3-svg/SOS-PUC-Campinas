@@ -124,8 +124,11 @@ input[type="radio"], input[type="checkbox"] { width: auto; accent-color: var(--a
 /* 8. CARDS: .card (+ .vidro sobre forma azul · .categoria sobre fundo azul) */
 .card { padding: var(--espaco-4); background: var(--superficie); border: 1px solid var(--borda); border-radius: var(--raio-card); box-shadow: var(--sombra); }
 .card h2, .card h3 { margin-top: 0; }
-.card.vidro { background: var(--vidro); border-color: rgba(255, 255, 255, .7); box-shadow: 0 12px 32px rgba(0, 32, 86, .1); }
-.card.categoria { display: flex; align-items: center; gap: var(--espaco-3); background: rgba(255, 255, 255, .08); border-color: rgba(255, 255, 255, .3); color: #fff; box-shadow: none; }
+/* vidro (glassmorphism): fundo branco translúcido + desfoque do que está atrás + borda clara + sombra suave.
+   Só aparece sobre fundo com cor (a .forma azul); sobre branco o cartão parece comum.
+   fora das aulas: backdrop-filter (o -webkit- é para o Safari) */
+.card.vidro { background: var(--vidro); border-color: var(--vidro-borda); box-shadow: 0 12px 32px rgba(0, 32, 86, .1); -webkit-backdrop-filter: blur(24px); backdrop-filter: blur(24px); }
+.card.categoria { display: flex; align-items: center; gap: var(--espaco-3); background: rgba(255, 255, 255, .08); border-color: var(--vidro-borda); color: #fff; box-shadow: none; -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px); }
 .card.categoria:hover { background: rgba(255, 255, 255, .16); text-decoration: none; }
 
 /* pares rótulo/valor: <dl class="detalhes"><dt>Local</dt><dd>H13</dd></dl> */

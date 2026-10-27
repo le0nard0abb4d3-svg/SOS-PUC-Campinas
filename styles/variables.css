@@ -18,7 +18,7 @@
     --espaco-6: 1.5rem; --espaco-8: 2rem; --espaco-12: 3rem;
     --raio-campo: 8px; --raio-card: 12px; --raio-pilula: 999px;
     --sombra: 0 6px 18px rgba(0, 0, 0, .04);
-    --vidro: rgba(255, 255, 255, .72);
+    --vidro: rgba(255, 255, 255, .72); --vidro-borda: rgba(255, 255, 255, .3);
     --foco: rgba(42, 98, 201, .3);
     --fonte: "Lato", system-ui, "Segoe UI", Helvetica, Arial, sans-serif;
     --largura: 1280px;
