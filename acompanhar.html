@@ -55,48 +55,33 @@
                 <h1>Acompanhar chamado</h1>
                 <p class="texto-2"><span class="so-desktop">Digite o protocolo que você recebeu ao registrar. Não precisa de conta.</span><span class="so-mobile">Digite o protocolo que você recebeu. Não precisa de conta.</span></p>
 
-                <!-- action e method só até existir o back-end; o resultado abaixo é um exemplo fixo -->
+                <!-- A busca é feita pelo JavaScript, sem enviar o formulário. -->
                 <form class="busca-protocolo" action="acompanhar.html" method="post">
                     <div class="campo">
                         <label for="protocolo">Número do protocolo <span class="obrigatorio">*</span></label>
-                        <input type="text" id="protocolo" name="protocolo" value="SOS-2026-0142" placeholder="SOS-2026-0000" required>
+                        <input type="text" id="protocolo" name="protocolo" placeholder="SOS-2026-0000" required aria-describedby="mensagem-busca">
                     </div>
                     <button type="submit" class="botao">Buscar</button>
                 </form>
+                <p id="mensagem-busca" class="ajuda" role="status" hidden></p>
             </div>
         </section>
 
         <section class="container resultado-grade">
             <!-- dados públicos do chamado encontrado -->
-            <article class="card resultado">
+            <article class="card resultado" hidden>
                 <div class="resultado-topo">
-                    <p class="rotulo"><span class="so-desktop">Protocolo</span>SOS-2026-0142</p>
-                    <h2>Vazamento</h2>
-                    <span class="selo manutencao">Em manutenção</span>
+                    <p class="rotulo">Protocolo <span id="resultado-protocolo"></span></p>
+                    <h2 id="resultado-categoria"></h2>
+                    <span class="selo" id="resultado-status"></span>
                 </div>
 
-                <p class="local pequeno texto-2"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s7-6.2 7-12a7 7 0 0 0-14 0c0 5.8 7 12 7 12z"/><circle cx="12" cy="9" r="2.5"/></svg> Campus I · H15</p>
+                <p class="local pequeno texto-2"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s7-6.2 7-12a7 7 0 0 0-14 0c0 5.8 7 12 7 12z"/><circle cx="12" cy="9" r="2.5"/></svg> <span id="resultado-local"></span></p>
 
-                <!-- desktop: andamento em linha do tempo -->
+                <!-- Exibe apenas o status salvo, sem inventar um histórico. -->
                 <ol class="andamento">
-                    <li class="feito"><strong>Aberto</strong><span class="pequeno">12 set, 09:14</span></li>
-                    <li class="feito"><strong>Em análise</strong><span class="pequeno">12 set, 11:02</span></li>
-                    <li class="atual"><strong>Em manutenção</strong><span class="pequeno">Hoje, 08:30</span></li>
-                    <li class="ultimo"><strong>Resolvido</strong><span class="pequeno">Aguardando</span></li>
+                    <li class="atual"><strong id="resultado-status-atual"></strong><span class="pequeno">Registrado em <time id="resultado-data"></time></span></li>
                 </ol>
-
-                <!-- celular: barra de 4 etapas + histórico do mais novo para o mais antigo -->
-                <ol class="barra-etapas barra-status" aria-hidden="true">
-                    <li class="feito"></li>
-                    <li class="feito"></li>
-                    <li class="atual"></li>
-                    <li></li>
-                </ol>
-                <ul class="historico">
-                    <li><strong>Em manutenção</strong><span class="texto-2">Hoje, 08:30</span></li>
-                    <li><strong>Em análise</strong><span class="texto-2">12 set, 11:02</span></li>
-                    <li><strong>Aberto</strong><span class="texto-2">12 set, 09:14</span></li>
-                </ul>
 
                 <p class="aviso-privacidade pequeno texto-2"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg> <span><span class="so-desktop">Descrição e fotos ficam visíveis só para quem registrou com conta e para a equipe de manutenção.</span><span class="so-mobile">Descrição e fotos: só para quem registrou com conta.</span></span></p>
             </article>

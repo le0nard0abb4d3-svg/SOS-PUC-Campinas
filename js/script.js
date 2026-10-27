@@ -28,6 +28,109 @@ document.addEventListener('DOMContentLoaded', function () {
         });
     }
 
+    const buscaProtocolo = document.querySelector('.busca-protocolo');
+
+    // Busca pública: só executa na página Acompanhar chamado.
+    if (buscaProtocolo) {
+        const campoProtocolo = buscaProtocolo.querySelector('#protocolo');
+        const resultado = document.querySelector('.resultado');
+        const mensagemBusca = document.querySelector('#mensagem-busca');
+        const nomesBusca = {
+            'campus-i': 'Campus I', 'campus-ii': 'Campus II',
+            'bloco-a': 'Bloco A', 'bloco-c': 'Bloco C', 'biblioteca-i': 'Biblioteca I',
+            iluminacao: 'Iluminação', vazamento: 'Vazamento', equipamento: 'Equipamento',
+            climatizacao: 'Climatização', internet: 'Internet', mobiliario: 'Mobiliário'
+        };
+        buscaProtocolo.noValidate = true;
+
+        function mostrarMensagemBusca(texto) {
+            resultado.hidden = true;
+            mensagemBusca.textContent = texto;
+            mensagemBusca.hidden = false;
+        }
+
+        function exibirOcorrencia(ocorrencia) {
+            // Usa texto para impedir que os dados salvos sejam interpretados como HTML.
+            document.querySelector('#resultado-protocolo').textContent = ocorrencia.protocolo;
+            document.querySelector('#resultado-categoria').textContent = nomesBusca[ocorrencia.categoria] || ocorrencia.categoria;
+            document.querySelector('#resultado-local').textContent = [
+                nomesBusca[ocorrencia.campus] || ocorrencia.campus,
+                nomesBusca[ocorrencia.predio] || ocorrencia.predio
+            ].filter(Boolean).join(' · ');
+
+            const selo = document.querySelector('#resultado-status');
+            const classesStatus = {
+                'Aberto': 'aberto', 'Em análise': 'analise', 'Em manutenção': 'manutencao',
+                'Em andamento': 'manutencao', 'Resolvido': 'resolvido', 'Duplicado': 'duplicado'
+            };
+            selo.textContent = ocorrencia.status;
+            selo.className = 'selo ' + (classesStatus[ocorrencia.status] || 'invalido');
+            document.querySelector('#resultado-status-atual').textContent = ocorrencia.status;
+
+            const data = new Date(ocorrencia.data);
+            const dataResultado = document.querySelector('#resultado-data');
+            if (Number.isNaN(data.getTime())) {
+                dataResultado.textContent = 'Data não informada';
+                dataResultado.removeAttribute('datetime');
+            } else {
+                dataResultado.textContent = data.toLocaleString('pt-BR', {
+                    day: '2-digit', month: '2-digit', year: 'numeric', hour: '2-digit', minute: '2-digit'
+                });
+                dataResultado.dateTime = data.toISOString();
+            }
+            mensagemBusca.hidden = true;
+            resultado.hidden = false;
+        }
+
+        function buscarProtocolo() {
+            const protocolo = campoProtocolo.value.trim().toUpperCase();
+            campoProtocolo.value = protocolo;
+            campoProtocolo.removeAttribute('aria-invalid');
+
+            if (protocolo === '') {
+                mostrarMensagemBusca('Informe o número do protocolo.');
+                campoProtocolo.setAttribute('aria-invalid', 'true');
+                campoProtocolo.focus();
+                return;
+            }
+
+            let ocorrencias;
+            try {
+                const dados = localStorage.getItem('ocorrencias');
+                ocorrencias = dados === null ? [] : JSON.parse(dados);
+                if (!Array.isArray(ocorrencias) || ocorrencias.some(function (item) {
+                    return !item || typeof item.protocolo !== 'string';
+                })) {
+                    throw new Error('Dados de ocorrências inválidos.');
+                }
+            } catch (erro) {
+                mostrarMensagemBusca('Não foi possível consultar os chamados salvos neste navegador. Tente novamente.');
+                return;
+            }
+
+            const encontrada = ocorrencias.find(function (ocorrencia) {
+                return ocorrencia.protocolo.trim().toUpperCase() === protocolo;
+            });
+            if (encontrada) {
+                exibirOcorrencia(encontrada);
+            } else {
+                mostrarMensagemBusca('Chamado não encontrado. Confira o número do protocolo.');
+            }
+        }
+
+        buscaProtocolo.addEventListener('submit', function (evento) {
+            evento.preventDefault();
+            buscarProtocolo();
+        });
+
+        // Os links de Meus chamados já enviam o protocolo pela URL.
+        const parametros = new URLSearchParams(window.location.search);
+        if (parametros.has('protocolo')) {
+            campoProtocolo.value = parametros.get('protocolo');
+            buscarProtocolo();
+        }
+    }
+
     const paginaChamados = document.querySelector('.secao-chamados');
 
     // Este bloco só é executado na página Meus chamados.
