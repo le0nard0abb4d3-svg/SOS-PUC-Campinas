@@ -1,10 +1,10 @@
 # SOS PUC-Campinas
 
-Sistema web para registro, acompanhamento e gerenciamento de problemas de infraestrutura e serviços nos campi da PUC-Campinas.
+Sistema web para registro, acompanhamento e gerenciamento de problemas de infraestrutura e serviços nos campus da PUC-Campinas.
 
 ## Sobre o projeto
 
-O **SOS PUC-Campinas** é um sistema desenvolvido para facilitar a comunicação de problemas encontrados dentro dos campi da universidade.
+O **SOS PUC-Campinas** é um sistema desenvolvido para facilitar a comunicação de problemas encontrados dentro dos campus da universidade.
 
 Atualmente, problemas como lâmpadas queimadas, vazamentos, equipamentos danificados, problemas de climatização, mobiliário quebrado e falhas de internet podem ser comunicados de maneira informal, dificultando o acompanhamento e o gerenciamento dessas ocorrências.
 
@@ -18,7 +18,7 @@ Desenvolver uma plataforma web capaz de:
 * Identificar a localização das ocorrências;
 * Permitir o envio de fotos dos problemas;
 * Permitir que usuários acompanhem seus chamados;
-* Exibir ocorrências em um mapa dos campi;
+* Exibir ocorrências em um mapa dos campus;
 * Permitir que responsáveis pela manutenção gerenciem os chamados;
 * Controlar diferentes níveis de acesso ao sistema.
 
