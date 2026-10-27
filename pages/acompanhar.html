@@ -29,20 +29,24 @@
                 <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
             </button>
 
-            <div class="menu" id="menu">
-                <a href="../index.html">Início</a>
-                <a href="ocorrencia.html">Registrar ocorrência</a>
-                <a class="ativo so-convidado" href="acompanhar.html" aria-current="page">Acompanhar chamado</a>
-                <a class="so-logado" href="meus-chamados.html">Meus chamados</a>
-                <a href="../index.html#mapas">Mapa dos campus</a>
+            <ul class="menu" id="menu">
+                <li><a href="../index.html">Início</a></li>
+                <li><a href="ocorrencia.html">Registrar ocorrência</a></li>
+                <li class="so-convidado"><a class="ativo" href="acompanhar.html" aria-current="page">Acompanhar chamado</a></li>
+                <li class="so-logado"><a href="meus-chamados.html">Meus chamados</a></li>
+                <li><a href="../index.html#mapas">Mapa dos campus</a></li>
 
-                <a class="botao azul so-convidado" href="../index.html">
-                    <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg> Entrar
-                </a>
-                <a class="botao secundario so-logado" href="meus-chamados.html">
-                    <span class="avatar" aria-hidden="true">A</span> Ana
-                </a>
-            </div>
+                <li class="so-convidado">
+                    <a class="botao azul" href="../index.html">
+                        <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg> Entrar
+                    </a>
+                </li>
+                <li class="so-logado">
+                    <a class="botao secundario" href="meus-chamados.html">
+                        <span class="avatar" aria-hidden="true">A</span> Ana
+                    </a>
+                </li>
+            </ul>
         </nav>
     </header>
 
@@ -72,11 +76,11 @@
         <section class="container resultado-grade">
             <!-- dados públicos do chamado encontrado -->
             <article class="card resultado" hidden>
-                <div class="resultado-topo">
+                <header class="resultado-topo">
                     <p class="rotulo">Protocolo <span id="resultado-protocolo"></span></p>
                     <h2 id="resultado-categoria"></h2>
                     <span class="selo" id="resultado-status"></span>
-                </div>
+                </header>
 
                 <p class="local pequeno texto-2"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s7-6.2 7-12a7 7 0 0 0-14 0c0 5.8 7 12 7 12z"/><circle cx="12" cy="9" r="2.5"/></svg> <span id="resultado-local"></span></p>
 

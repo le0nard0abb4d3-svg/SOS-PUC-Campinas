@@ -55,6 +55,8 @@ p { margin: 0 0 var(--espaco-4); }
 .marca img { height: 2.5rem; width: auto; }
 .marca small { display: block; font-size: .75rem; font-weight: 400; color: var(--texto-2); }
 .menu { display: flex; flex-wrap: wrap; align-items: center; gap: var(--espaco-1) var(--espaco-4); }
+.menu li { display: flex; }
+.menu li > a { flex: 1; } /* o link ocupa o item inteiro: toda a linha é clicável no celular */
 .menu a:not(.botao) { padding: var(--espaco-2) 0; color: var(--texto-2); border-bottom: 2px solid transparent; }
 .menu a:not(.botao):hover { color: var(--azul-700); text-decoration: none; }
 .menu a.ativo { color: var(--azul-900); font-weight: 700; border-bottom-color: var(--dourado); } /* aria-current="page" */
@@ -180,7 +182,7 @@ tbody tr:hover { background: var(--azul-50); }
 .secao-chamados .lista-chamados { margin-bottom: var(--espaco-6); }
 .secao-chamados .lista-chamados .topo { justify-content: space-between; margin-bottom: var(--espaco-3); }
 .secao-chamados .lista-chamados h3 { overflow-wrap: anywhere; }
-.secao-chamados .meta { align-items: flex-start; flex-direction: column; gap: var(--espaco-1); font-size: .875rem; overflow-wrap: anywhere; }
+.secao-chamados .meta { margin: 0; align-items: flex-start; flex-direction: column; gap: var(--espaco-1); font-size: .875rem; overflow-wrap: anywhere; }
 .secao-chamados .lista-chamados .protocolo { margin: var(--espaco-3) 0 0; font-size: .875rem; font-weight: 700; }
 .secao-chamados .seta { display: inline-flex; align-items: center; justify-content: center; min-width: 2.75rem; min-height: 2.75rem; }
 .secao-chamados .cartao-chamado { padding: 0; overflow: hidden; }
@@ -329,8 +331,8 @@ tbody tr:hover { background: var(--azul-50); }
 .selecao-fotos input { position: absolute; inset: 0; width: 100%; height: 100%; padding: 0; border: 0; opacity: 0; cursor: pointer; }
 .icone-envio { color: var(--azul-700); }
 .icone-envio svg { width: 1.5rem; height: 1.5rem; fill: none; stroke: currentColor; stroke-width: 2; }
-.foto-exemplo { align-items: center; gap: var(--espaco-3); margin-top: var(--espaco-4); padding: var(--espaco-3); border: 1px solid var(--borda); border-radius: var(--raio-card); }
-.foto-exemplo div { flex: 1; }
+.foto-exemplo { align-items: center; gap: var(--espaco-3); margin: var(--espaco-4) 0 0; padding: var(--espaco-3); border: 1px solid var(--borda); border-radius: var(--raio-card); }
+.foto-exemplo figcaption { flex: 1; }
 .foto-exemplo p { margin: 0; color: var(--texto-2); }
 .miniatura { display: inline-flex; flex-shrink: 0; align-items: center; justify-content: center; width: 3rem; height: 3rem; border-radius: var(--raio-campo); background: var(--azul-100); color: var(--azul-700); }
 
