@@ -16,10 +16,14 @@
     --erro: #b42318;       --erro-bg: #fdecec;
     --espaco-1: .25rem; --espaco-2: .5rem; --espaco-3: .75rem; --espaco-4: 1rem;
     --espaco-6: 1.5rem; --espaco-8: 2rem; --espaco-12: 3rem;
-    --raio-campo: 8px; --raio-card: 12px; --raio-pilula: 999px;
-    --sombra: 0 6px 18px rgba(0, 0, 0, .04);
-    --vidro: rgba(255, 255, 255, .72); --vidro-borda: rgba(255, 255, 255, .3);
-    --foco: rgba(42, 98, 201, .3);
+    --raio-campo: 8px; --raio-card: 12px; --raio-grande: 16px; --raio-pilula: 999px;
+    --sombra-vidro: 0 12px 32px -6px rgba(0, 33, 87, .08), 0 1px 2px rgba(0, 33, 87, .06);
+    --sombra-flutuante: 0 8px 24px -4px rgba(0, 33, 87, .1);
+    --sombra-leve: 0 1px 3px rgba(0, 33, 87, .08);
+    --vidro: rgba(255, 255, 255, .72); --vidro-borda: rgba(255, 255, 255, .3); --vidro-borda-forte: rgba(255, 255, 255, .7);
+    --vidro-categoria: rgba(255, 255, 255, .08);
+    --mapa-fundo: #ecf1ec;
+    --foco: rgba(42, 98, 201, .45);
     --fonte: "Lato", system-ui, "Segoe UI", Helvetica, Arial, sans-serif;
     --largura: 1280px;
 }
