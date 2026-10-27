@@ -4,11 +4,15 @@
 // [1] Prédios de cada campus (mesmo modelo do exemplo "cidadesPorUF" da Aula 13)
 const prediosPorCampus = {
     'campus-i': [
+        { valor: 'H03', nome: 'H03' },
+        { valor: 'H11', nome: 'H11' },
         { valor: 'H13', nome: 'H13' },
         { valor: 'H15', nome: 'H15' },
         { valor: 'CT', nome: 'CT' },
         { valor: 'biblioteca-i', nome: 'Biblioteca I' },
-        { valor: 'reitoria', nome: 'Reitoria' }
+        { valor: 'reitoria', nome: 'Reitoria' },
+        { valor: 'praca-alimentacao', nome: 'Pr. Alimentação' },
+        { valor: 'quadras', nome: 'Quadras' }
     ],
     'campus-ii': [
         { valor: 'bloco-a', nome: 'Bloco A' },
