@@ -108,20 +108,23 @@
                                 </label>
                             </div>
                         </fieldset>
+                        <p class="erro-campo" id="erro-campus" aria-live="polite"></p>
 
                         <div class="campos">
                             <div class="campo">
                                 <label for="predio">Prédio ou área <span class="obrigatorio">*</span></label>
-                                <select id="predio" name="predio" required disabled aria-describedby="ajuda-predio">
+                                <select id="predio" name="predio" required disabled aria-describedby="ajuda-predio erro-predio">
                                     <option value="">Selecione o campus primeiro</option>
                                 </select>
                                 <p class="ajuda" id="ajuda-predio">Escolha o prédio do campus selecionado.</p>
+                                <p class="erro-campo" id="erro-predio" aria-live="polite"></p>
                             </div>
 
                             <div class="campo">
                                 <label for="complemento">Complemento <span class="obrigatorio">*</span></label>
-                                <input type="text" id="complemento" name="complemento" required aria-describedby="ajuda-complemento">
+                                <input type="text" id="complemento" name="complemento" required aria-describedby="ajuda-complemento erro-complemento">
                                 <p class="ajuda" id="ajuda-complemento">Sala, andar ou ponto de referência.</p>
+                                <p class="erro-campo" id="erro-complemento" aria-live="polite"></p>
                             </div>
                         </div>
 
@@ -176,11 +179,13 @@
                         </label>
                             </div>
                         </fieldset>
+                        <p class="erro-campo" id="erro-categoria" aria-live="polite"></p>
 
                         <div class="campo">
                             <label for="descricao">Descrição <span class="obrigatorio">*</span></label>
-                            <textarea id="descricao" name="descricao" rows="4" maxlength="500" placeholder="Descreva o problema e desde quando acontece." required></textarea>
+                            <textarea id="descricao" name="descricao" rows="4" maxlength="500" placeholder="Descreva o problema e desde quando acontece." required aria-describedby="ajuda-descricao erro-descricao"></textarea>
                             <p class="ajuda linha-ajuda" id="ajuda-descricao"><span class="so-desktop">Conte o que viu e desde quando.</span><span class="contador">0 / 500</span></p>
+                            <p class="erro-campo" id="erro-descricao" aria-live="polite"></p>
                         </div>
 
                         <div class="passo-nav">
@@ -201,8 +206,9 @@
                                 <label for="fotos"><span class="so-mobile">Tirar ou escolher fotos</span><span class="so-desktop">Escolha até 3 fotos ou arraste até aqui</span></label>
                                 <p class="pequeno texto-2" id="ajuda-fotos"><span class="so-mobile">Até 3 fotos · abre a câmera</span><span class="so-desktop">JPG ou PNG · no máximo 3 fotos</span></p>
                             </div>
-                            <input type="file" id="fotos" name="fotos" accept="image/jpeg,image/png" multiple aria-describedby="ajuda-fotos">
+                            <input type="file" id="fotos" name="fotos" accept="image/jpeg,image/png" multiple aria-describedby="ajuda-fotos erro-fotos">
                         </div>
+                        <p class="erro-campo" id="erro-fotos" aria-live="polite"></p>
 
                         <!-- desktop: exemplo de foto já escolhida (fixo até existir o JavaScript) -->
                         <figure class="foto-exemplo so-desktop">

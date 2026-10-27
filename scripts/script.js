@@ -409,12 +409,28 @@ document.addEventListener('DOMContentLoaded', function () {
             });
         }
 
+        // [4] Erros na tela (Aula 13, Exemplo 3): a mensagem vai para o elemento de erro do campo
+        // e o campo recebe aria-invalid, que o CSS usa para a borda vermelha.
+        function limparErros() {
+            formulario.querySelectorAll('.erro-campo').forEach(function (erro) {
+                erro.textContent = '';
+            });
+            formulario.querySelectorAll('[aria-invalid]').forEach(function (campo) {
+                campo.removeAttribute('aria-invalid');
+            });
+        }
+
         function mostrarErro(mensagem, campo, etapa) {
+            limparErros();
             irParaEtapa(etapa);
-            window.alert(mensagem);
+            formulario.querySelector('#erro-' + campo.name).textContent = mensagem;
+            campo.setAttribute('aria-invalid', 'true');
             campo.focus();
             return false;
         }
+
+        // O erro some assim que a pessoa mexe em algum campo.
+        formulario.addEventListener('input', limparErros);
 
         function atualizarContador() {
             descricao.value = descricao.value.slice(0, 500);
@@ -551,6 +567,7 @@ document.addEventListener('DOMContentLoaded', function () {
         function limparFormulario() {
             formulario.reset();
             carregarPredios('');
+            limparErros();
             atualizarContador();
             irParaEtapa(1);
             formulario.querySelector('[name="campus"]').focus();
