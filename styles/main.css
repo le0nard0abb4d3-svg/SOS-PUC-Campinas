@@ -50,7 +50,7 @@ p { margin: 0 0 var(--espaco-4); }
 
 /* 5. CABEÇALHO E MENU */
 .topbar { background: var(--superficie); border-bottom: 1px solid var(--borda); }
-.navbar { display: flex; flex-direction: column; align-items: flex-start; gap: var(--espaco-3); padding: var(--espaco-3) var(--espaco-4); }
+.navbar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--espaco-3); padding: var(--espaco-3) var(--espaco-4); } /* celular: logo e botão do menu na mesma linha */
 .marca { display: flex; align-items: center; gap: var(--espaco-3); color: var(--azul-900); font-weight: 700; }
 .marca img { height: 2.5rem; width: auto; }
 .marca small { display: block; font-size: .75rem; font-weight: 400; color: var(--texto-2); }
@@ -167,7 +167,7 @@ tbody tr:hover { background: var(--azul-50); }
 /* Meus chamados: ajustes restritos a esta página para preservar as demais. */
 .meus-chamados .so-desktop, .meus-chamados.logado .so-convidado { display: none; }
 .meus-chamados .marca img { flex-shrink: 0; object-fit: contain; }
-.rodape-logo { width: 11rem; height: auto; padding: var(--espaco-2); background: var(--superficie); border-radius: var(--raio-campo); margin-bottom: var(--espaco-4); }
+.rodape-logo { width: 7rem; height: auto; padding: var(--espaco-2); background: var(--superficie); border-radius: var(--raio-campo); margin-bottom: var(--espaco-4); }
 .pag-chamados { position: relative; overflow-x: hidden; }
 .pag-chamados > section { position: relative; z-index: 1; }
 .pag-chamados .titulo-pagina { padding-block: var(--espaco-6); }
@@ -374,6 +374,7 @@ tbody tr:hover { background: var(--azul-50); }
     .opcoes { grid-template-columns: repeat(3, 1fr); }
     .campos { grid-template-columns: 1fr 1fr; }
     .card { padding: var(--espaco-6); }
+    .rodape-logo { width: 8rem; }
     .rodape-links { flex-direction: row; gap: var(--espaco-4); margin-top: 0; }
     .rodape-inner { display: flex; align-items: center; justify-content: space-between; gap: var(--espaco-6); }
     /* formas das páginas internas (desktop 1440px) */
