@@ -6,97 +6,246 @@
 
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <title>SOS PUC-Campinas</title>
+    <meta name="description" content="Registre problemas de infraestrutura nos campus da PUC-Campinas e acompanhe cada etapa até a solução.">
 
-    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;700&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="style.css">
-    <script src="js/script.js" defer></script>
+    <title>SOS PUC-Campinas | Manutenção dos campus</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=Lato:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles/variables.css">
+    <link rel="stylesheet" href="styles/main.css">
 </head>
 
-<body>
-    <header>
-        <h1>SOS PUC-Campinas</h1>
+<body class="convidado">
+    <header class="topbar">
+        <nav class="navbar" aria-label="Principal">
+            <a class="marca" href="index.html">
+                <img src="assets/imagens/puc-campinas-brasao.png" alt="Logotipo da PUC-Campinas">
+                <span>SOS PUC-Campinas <small>Manutenção dos campus</small></span>
+            </a>
 
-        <nav>
-            <a style="color:white; text-decoration: none; padding: 12px;" href="index.html" aria-current="page">Início</a>
-            <a style="color:white; text-decoration: none; padding: 12px;" href="ocorrencia.html">Registrar ocorrência</a>
-            <a style="color:white; text-decoration: none; padding: 12px;" href="meus-chamados.html">Meus chamados</a>
-            <a style="color:white; text-decoration: none; padding: 12px;" href="acompanhar.html">Acompanhar chamado</a>
-            <button type="button" onclick="abrirLogin()">Login</button>
+            <button type="button" class="menu-botao" aria-controls="menu" aria-label="Abrir menu" aria-expanded="false">
+                <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+            </button>
+
+            <ul class="menu" id="menu">
+                <li><a class="menu-link ativo" href="index.html" aria-current="page">Início</a></li>
+                <li><a class="menu-link" href="pages/ocorrencia.html">Registrar ocorrência</a></li>
+                <li class="so-convidado"><a class="menu-link" href="pages/acompanhar.html">Acompanhar chamado</a></li>
+                <li class="so-logado"><a class="menu-link" href="pages/meus-chamados.html">Meus chamados</a></li>
+                <li><a class="menu-link" href="pages/mapa.html">Mapa dos campus</a></li>
+
+                <li class="so-convidado">
+                    <a class="botao azul" href="index.html">
+                        <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg> Entrar
+                    </a>
+                </li>
+                <li class="so-logado">
+                    <a class="botao secundario" href="pages/meus-chamados.html">
+                        <span class="avatar" aria-hidden="true">A</span> Ana
+                    </a>
+                </li>
+            </ul>
         </nav>
     </header>
 
-    <div class="login-modal" id="loginModal">
-    <div class="login-caixa">
+    <main class="com-formas pag-inicio">
+        <span class="forma claro f-ini-eco" aria-hidden="true"></span>
+        <span class="forma azul f-ini-lateral" aria-hidden="true"></span>
+        <span class="forma azul f-ini-respiro so-desktop" aria-hidden="true"></span>
 
-    <button type="button" class="fechar-login" onclick="fecharLogin()">×</button>
+        <section class="container hero">
+            <div class="hero-texto">
+                <p class="sobretitulo">Campus I e Campus II</p>
+                <h1>Encontrou um problema no campus?</h1>
+                <p class="texto-2">Registre com local e foto. A equipe de manutenção recebe o chamado e você acompanha cada etapa até a solução.</p>
 
-    <h2>Login</h2>
-
-    <label for="email">E-mail</label>
-    <input type="email" id="email">
-
-    <label for="senha">Senha</label>
-    <input type="password" id="senha">
-
-    <button type="button" class="botao-entrar">Entrar</button>
-
-</div>
-</div>
-
-    <main>
-        <section>
-            <h2>Encontrou algum problema no campus?</h2>
-
-            <p>Registre o problema e acompanhe o andamento da solicitação</p>
-
-            <a href="ocorrencia.html">Registrar um problema</a>
-        </section>
-            
-        <section>
-            <h2>O que você pode registrar?</h2>
-
-            <ul>
-                <li>Lâmpadas queimadas</li>
-                <li>Vazamentos</li>
-                <li>Equipamentos danificados</li>
-                <li>Problemas de climatização</li>
-                <li>Problemas de internet</li>
-                <li>Mobiliário quebrado</li>
-            </ul>
-        </section>
-
-        <section class="mapas" id="mapas">
-
-            <h2>Mapas dos Campus</h2>
-
-            <div class="container-mapas">
-
-                <div class="card-mapa">
-                    <h3>Campus 1</h3>
-                    <img src="imagens/mapa-pucc-1.jpg" alt="Mapa do Campus 1 PUCC">
+                <div class="acoes-hero">
+                    <a class="botao" href="pages/ocorrencia.html">Registrar ocorrência <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+                    <a class="botao secundario" href="pages/acompanhar.html">Acompanhar por protocolo <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
                 </div>
 
-            <div class="card-mapa">
-                <h3>Campus 2</h3>
-                <img src="imagens/mapa-pucc-2.jpg" alt="Mapa do Campus 2 PUCC">
+                <p class="pequeno texto-2 sem-conta"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg> Não precisa de conta: você recebe um protocolo para acompanhar.</p>
             </div>
 
-         </div>
+            <!-- exemplo ilustrativo de chamado: cartão de vidro sobre a forma azul -->
+            <article class="card vidro cartao-hero" aria-label="Exemplo de chamado em andamento">
+                <p class="sobretitulo">Acontecendo agora no campus</p>
 
+                <header class="topo-cartao">
+                    <p class="rotulo">Protocolo SOS-2026-0142</p>
+                    <span class="selo manutencao">Em manutenção</span>
+                </header>
+
+                <h2>Vazamento</h2>
+
+                <p class="local pequeno texto-2"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s7-6.2 7-12a7 7 0 0 0-14 0c0 5.8 7 12 7 12z"/><circle cx="12" cy="9" r="2.5"/></svg> Campus I · H15</p>
+
+                <ol class="andamento so-desktop">
+                    <li class="feito"><strong>Aberto</strong><span class="pequeno">18 out, 10:30</span></li>
+                    <li class="feito"><strong>Em análise</strong><span class="pequeno">18 out, 14:10</span></li>
+                    <li class="atual"><strong>Em manutenção</strong><span class="pequeno">19 out, 08:30</span></li>
+                    <li><strong>Resolvido</strong><span class="pequeno">Aguardando</span></li>
+                </ol>
+
+                <div class="progresso so-mobile" aria-hidden="true">
+                    <span class="feito"></span><span class="feito"></span><span class="atual"></span><span></span>
+                </div>
+                <p class="pequeno so-mobile">Etapa 3 de 4 · Em manutenção</p>
+
+                <p class="rodape-cartao pequeno texto-2">
+                    <span>Dados públicos: categoria, prédio e status</span>
+                    <a class="forte" href="pages/mapa.html">Ver no mapa →</a>
+                </p>
+            </article>
         </section>
 
+        <section class="container como-funciona">
+            <p class="sobretitulo">Como funciona</p>
+            <h2>Três passos, do aviso à solução</h2>
+
+            <ol class="passos">
+                <li class="card passo">
+                    <header class="passo-topo">
+                        <span class="icone-passo" aria-hidden="true"><svg class="ico" viewBox="0 0 24 24"><path d="M12 21s7-6.2 7-12a7 7 0 0 0-14 0c0 5.8 7 12 7 12z"/><circle cx="12" cy="9" r="2.5"/></svg></span>
+                        <span class="passo-num" aria-hidden="true">01</span>
+                    </header>
+                    <h3>Informe o local</h3>
+                    <p class="texto-2">Campus, prédio e um ponto de referência, como sala, corredor ou banheiro.</p>
+                </li>
+                <li class="card passo">
+                    <header class="passo-topo">
+                        <span class="icone-passo" aria-hidden="true"><svg class="ico" viewBox="0 0 24 24"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg></span>
+                        <span class="passo-num" aria-hidden="true">02</span>
+                    </header>
+                    <h3>Descreva e fotografe</h3>
+                    <p class="texto-2">Escolha a categoria, conte o que viu e, se puder, anexe uma foto.</p>
+                </li>
+                <li class="card passo">
+                    <header class="passo-topo">
+                        <span class="icone-passo" aria-hidden="true"><svg class="ico" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span>
+                        <span class="passo-num" aria-hidden="true">03</span>
+                    </header>
+                    <h3>Acompanhe o status</h3>
+                    <p class="texto-2">Veja quando o chamado passa por análise, manutenção e solução.</p>
+                </li>
+            </ol>
+        </section>
+
+        <!-- faixa azul: os cartões de vidro das categorias só aparecem sobre fundo com cor -->
+        <section class="categorias">
+            <div class="container">
+                <header class="cabecalho-secao">
+                    <hgroup>
+                    <p class="sobretitulo">O que registrar</p>
+                    <h2>Problemas de infraestrutura e serviços</h2>
+                    </hgroup>
+                    <p class="dica">Clique numa categoria para começar já com ela escolhida.</p>
+                </header>
+
+                <ul class="grade-categorias">
+                    <li>
+                        <a class="card categoria" href="pages/ocorrencia.html?categoria=iluminacao">
+                            <span class="icone" aria-hidden="true"><svg class="ico" viewBox="0 0 24 24"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-4 10.5c.8.8 1 1.5 1 2.5h6c0-1 .2-1.7 1-2.5A6 6 0 0 0 12 3z"/></svg></span>
+                            <span><strong>Iluminação</strong><small>Lâmpada queimada, luminária piscando</small></span>
+                            <svg class="ico seta" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+                        </a>
+                    </li>
+                    <li>
+                        <a class="card categoria" href="pages/ocorrencia.html?categoria=vazamento">
+                            <span class="icone" aria-hidden="true"><svg class="ico" viewBox="0 0 24 24"><path d="M12 3s6 6.5 6 11a6 6 0 0 1-12 0c0-4.5 6-11 6-11z"/></svg></span>
+                            <span><strong>Vazamento</strong><small>Torneira, cano, infiltração, goteira</small></span>
+                            <svg class="ico seta" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+                        </a>
+                    </li>
+                    <li>
+                        <a class="card categoria" href="pages/ocorrencia.html?categoria=equipamento">
+                            <span class="icone" aria-hidden="true"><svg class="ico" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/></svg></span>
+                            <span><strong>Equipamento</strong><small>Projetor, computador, tomada</small></span>
+                            <svg class="ico seta" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+                        </a>
+                    </li>
+                    <li>
+                        <a class="card categoria" href="pages/ocorrencia.html?categoria=climatizacao">
+                            <span class="icone" aria-hidden="true"><svg class="ico" viewBox="0 0 24 24"><path d="M12 2v20M4 7l16 10M20 7L4 17"/></svg></span>
+                            <span><strong>Climatização</strong><small>Ar-condicionado, ventilador</small></span>
+                            <svg class="ico seta" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+                        </a>
+                    </li>
+                    <li>
+                        <a class="card categoria" href="pages/ocorrencia.html?categoria=internet">
+                            <span class="icone" aria-hidden="true"><svg class="ico" viewBox="0 0 24 24"><path d="M2 9a15 15 0 0 1 20 0M5 12.5a10 10 0 0 1 14 0M8.5 16a5 5 0 0 1 7 0"/><circle cx="12" cy="19.5" r="1"/></svg></span>
+                            <span><strong>Internet</strong><small>Wi-Fi fora do ar ou instável</small></span>
+                            <svg class="ico seta" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+                        </a>
+                    </li>
+                    <li>
+                        <a class="card categoria" href="pages/ocorrencia.html?categoria=mobiliario">
+                            <span class="icone" aria-hidden="true"><svg class="ico" viewBox="0 0 24 24"><path d="M5 11V8a3 3 0 0 1 3-3h8a3 3 0 0 1 3 3v3M3 13a2 2 0 0 1 4 0v3h10v-3a2 2 0 0 1 4 0v5H3z"/></svg></span>
+                            <span><strong>Mobiliário</strong><small>Cadeira, mesa ou porta quebrada</small></span>
+                            <svg class="ico seta" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+                        </a>
+                    </li>
+                </ul>
+            </div>
+        </section>
+
+        <section class="secao-mapas" id="mapas">
+        <span class="forma azul f-ini-rodape so-desktop" aria-hidden="true"></span>
+        <div class="container">
+            <p class="sobretitulo">Mapas</p>
+            <h2>Mapas dos campus</h2>
+            <p class="texto-2">Veja os chamados de cada prédio antes de registrar. Talvez alguém já tenha avisado.</p>
+
+            <ul class="container-mapas">
+                <li class="card card-campus">
+                    <figure class="imagem-mapa">
+                        <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4L3 6.5v13L9 17l6 3 6-2.5v-13L15 7zM9 4v13M15 7v13"/></svg>
+                        <figcaption>Imagem do mapa do Campus I</figcaption>
+                    </figure>
+                    <footer class="rodape-campus">
+                        <header>
+                            <h3>Campus I</h3>
+                            <p class="texto-2">Prédios H00 a H15, CT, bibliotecas</p>
+                        </header>
+                        <a class="botao secundario" href="pages/mapa.html">Ver chamados no mapa →</a>
+                    </footer>
+                </li>
+                <li class="card card-campus">
+                    <figure class="imagem-mapa">
+                        <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4L3 6.5v13L9 17l6 3 6-2.5v-13L15 7zM9 4v13M15 7v13"/></svg>
+                        <figcaption>Imagem do mapa do Campus II</figcaption>
+                    </figure>
+                    <footer class="rodape-campus">
+                        <header>
+                            <h3>Campus II</h3>
+                            <p class="texto-2">Blocos A a G e áreas externas</p>
+                        </header>
+                        <a class="botao secundario" href="pages/mapa.html">Ver chamados no mapa →</a>
+                    </footer>
+                </li>
+            </ul>
+        </div>
+        </section>
     </main>
 
-    <footer>
-        <p>SOS PUC-Campinas</p>
+    <footer class="rodape">
+        <div class="container rodape-inner">
+            <div>
+                <img class="rodape-logo" src="assets/imagens/puc-campinas-brasao.png" alt="PUC-Campinas">
+                <p class="forte">SOS PUC-Campinas</p>
+                <small>Projeto acadêmico · Desenvolvimento de Sistemas Web</small>
+            </div>
+
+            <nav class="rodape-links" aria-label="Rodapé">
+                <a href="pages/ocorrencia.html">Registrar ocorrência</a>
+                <a href="pages/meus-chamados.html">Meus chamados</a>
+                <a href="pages/mapa.html">Mapa dos campus</a>
+            </nav>
+        </div>
     </footer>
 
-    <script>
-        function abrirLogin() { document.getElementById("loginModal").style.display = "flex";}
-
-        function fecharLogin() {document.getElementById("loginModal").style.display = "none";}
-    </script>
-
+    <script src="scripts/dados.js"></script>
+    <script src="scripts/script.js"></script>
 </body>
+
 </html>

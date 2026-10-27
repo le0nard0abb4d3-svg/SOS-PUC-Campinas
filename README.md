@@ -1,120 +1,56 @@
 # SOS PUC-Campinas
 
-Sistema web para registro, acompanhamento e gerenciamento de problemas de infraestrutura e serviços nos campi da PUC-Campinas.
+Aplicação web (front-end) para registrar, acompanhar e consultar problemas de infraestrutura e serviços nos campus da PUC-Campinas.
 
-## Sobre o projeto
+## Descrição
 
-O **SOS PUC-Campinas** é um sistema desenvolvido para facilitar a comunicação de problemas encontrados dentro dos campi da universidade.
+Lâmpadas queimadas, vazamentos, equipamentos danificados, falhas de climatização, mobiliário quebrado e problemas de internet hoje são comunicados de maneira informal, o que dificulta o acompanhamento. O **SOS PUC-Campinas** centraliza essas solicitações: o usuário registra o problema, recebe um protocolo e acompanha o andamento do chamado.
 
-Atualmente, problemas como lâmpadas queimadas, vazamentos, equipamentos danificados, problemas de climatização, mobiliário quebrado e falhas de internet podem ser comunicados de maneira informal, dificultando o acompanhamento e o gerenciamento dessas ocorrências.
+Público-alvo: alunos, professores e funcionários dos campus. Setor da sociedade: Terceiro Setor / comunidade acadêmica.
 
-A proposta do projeto é centralizar essas solicitações em uma plataforma web, permitindo que os usuários registrem problemas e acompanhem seu andamento, enquanto a equipe responsável pela manutenção poderá visualizar e gerenciar os chamados.
+## Tecnologias Utilizadas
 
-## Objetivo
+- HTML5 (semântico), CSS3 (Flexbox, Grid, variáveis CSS, mobile-first) e JavaScript puro
+- `localStorage` para guardar os chamados no navegador
+- Sem back-end e sem banco de dados: o escopo desta disciplina é 100% front-end
+- Visual Studio Code, Git e GitHub
 
-Desenvolver uma plataforma web capaz de:
+## Estrutura do Projeto
 
-* Registrar problemas de infraestrutura e serviços;
-* Identificar a localização das ocorrências;
-* Permitir o envio de fotos dos problemas;
-* Permitir que usuários acompanhem seus chamados;
-* Exibir ocorrências em um mapa dos campi;
-* Permitir que responsáveis pela manutenção gerenciem os chamados;
-* Controlar diferentes níveis de acesso ao sistema.
+```
+index.html          Página inicial
+pages/              Telas: ocorrencia.html, meus-chamados.html, acompanhar.html, mapa.html
+styles/             variables.css (cores, fontes, espaçamento) e main.css (estilos)
+scripts/            dados.js (prédios e chamados de exemplo), script.js (menu, formulário, chamados e filtros), mapa.js (mapa dos campus)
+assets/imagens/     Brasão e imagens
+docs/prototipo/     Prints do protótipo do Figma
+```
 
-## Usuários do sistema
+Para executar, abra `index.html` no navegador (ou use a extensão Live Server do VS Code).
 
-O sistema terá diferentes tipos de usuários:
+## Protótipo
 
-### Usuário comum
+Figma: https://www.figma.com/design/AaQVupQJKUrSJAZQpKPavu/Puc-Campinas
 
-Pode:
+## Status dos chamados
 
-* Criar uma conta;
-* Fazer login;
-* Registrar problemas;
-* Adicionar descrição, categoria, localização e foto;
-* Visualizar seus chamados;
-* Acompanhar o status das solicitações;
-* Consultar ocorrências no mapa.
+ABERTO → EM ANÁLISE → EM MANUTENÇÃO → RESOLVIDO
 
-### Equipe de manutenção
+## Funcionalidades do MVP
 
-Pode:
+- [x] Registrar chamado em 3 etapas (campus e local, problema, foto e envio) com validação e protocolo `SOS-AAAA-NNNN`
+- [x] Meus chamados: lista com filtro por status e busca
+- [x] Acompanhar chamado por protocolo (busca e linha do tempo)
+- [ ] Envio de foto (parcial: o arquivo é validado, mas não aparece em prévia)
+- [ ] Login e cadastro simulados
+- [x] Mapa ilustrativo dos campus I e II, com chamados por prédio, filtro de status e lista lateral (Campus II com layout provisório)
+- [ ] Alteração de status pela equipe de manutenção
 
-* Visualizar chamados;
-* Consultar informações das ocorrências;
-* Alterar o status dos chamados;
-* Acompanhar problemas por localização;
-* Gerenciar as solicitações recebidas.
+## Integrantes
 
-##  Funcionalidades do MVP
+- leo abbade
+- PedroTamas
 
-* [ ] Cadastro de usuários
-* [ ] Login
-* [ ] Autenticação de usuários
-* [ ] Diferenciação entre usuário comum e manutenção
-* [ ] Criação de chamados
-* [ ] Seleção de categoria
-* [ ] Seleção de campus e localização
-* [ ] Adição de descrição
-* [ ] Envio de foto
-* [ ] Visualização dos chamados do usuário
-* [ ] Atualização do status dos chamados
-* [ ] Painel administrativo
-* [ ] Mapa interativo do Campus I
-* [ ] Mapa interativo do Campus II
-* [ ] Banco de dados
+## Status do Projeto
 
-## Tecnologias
-
-As tecnologias previstas para o desenvolvimento são:
-
-### Front-end
-
-* HTML
-* CSS
-* JavaScript
-
-### Back-end
-
-* Java
-* Spring Boot
-
-### Banco de dados
-
-* MySQL
-
-### Ferramentas
-
-* Visual Studio Code
-* Git
-* GitHub
-* MySQL Workbench
-* Maven
-
-##  Status dos chamados
-
-Inicialmente, os chamados poderão utilizar os seguintes estados:
-
-ABERTO
-   ↓
-EM ANÁLISE
-   ↓
-EM MANUTENÇÃO
-   ↓
-RESOLVIDO
-
-
-##  Localização
-
-O sistema deverá permitir identificar em qual campus e local o problema foi registrado.
-
-O MVP terá suporte aos:
-
-* Campus I
-* Campus II
-
-Posteriormente, as informações de localização serão utilizadas para exibir as ocorrências no mapa interativo.
-
-
+Em desenvolvimento — 3ª entrega (front-end funcional).

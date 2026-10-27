@@ -4,18 +4,20 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="Acompanhe o andamento das ocorrências que você registrou nos campi da PUC-Campinas.">
+    <meta name="description" content="Acompanhe o andamento das ocorrências que você registrou nos campus da PUC-Campinas.">
     <title>Meus chamados | SOS PUC-Campinas</title>
     <link href="https://fonts.googleapis.com/css2?family=Lato:wght@400;700&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="style.css">
-    <script src="js/script.js" defer></script>
+    <link rel="stylesheet" href="../styles/variables.css">
+    <link rel="stylesheet" href="../styles/main.css">
+    <script src="../scripts/dados.js" defer></script>
+    <script src="../scripts/script.js" defer></script>
 </head>
 
 <body class="logado meus-chamados">
     <header class="topbar">
         <nav class="navbar" aria-label="Principal">
-            <a class="marca" href="index.html">
-                <img src="referencias/identidade-visual/puc-campinas-brasao.png" alt="Logotipo da PUC-Campinas">
+            <a class="marca" href="../index.html">
+                <img src="../assets/imagens/puc-campinas-brasao.png" alt="Logotipo da PUC-Campinas">
                 <span>SOS PUC-Campinas <small>Manutenção dos campus</small></span>
             </a>
 
@@ -23,20 +25,24 @@
                 <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
             </button>
 
-            <div class="menu" id="menu">
-                <a href="index.html">Início</a>
-                <a href="ocorrencia.html">Registrar ocorrência</a>
-                <a class="so-convidado" href="acompanhar.html">Acompanhar chamado</a>
-                <a class="ativo so-logado" href="meus-chamados.html" aria-current="page">Meus chamados</a>
-                <a href="index.html#mapas">Mapa dos campus</a>
+            <ul class="menu" id="menu">
+                <li><a class="menu-link" href="../index.html">Início</a></li>
+                <li><a class="menu-link" href="ocorrencia.html">Registrar ocorrência</a></li>
+                <li class="so-convidado"><a class="menu-link" href="acompanhar.html">Acompanhar chamado</a></li>
+                <li class="so-logado"><a class="menu-link ativo" href="meus-chamados.html" aria-current="page">Meus chamados</a></li>
+                <li><a class="menu-link" href="mapa.html">Mapa dos campus</a></li>
 
-                <a class="botao azul so-convidado" href="index.html">
-                    <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg> Entrar
-                </a>
-                <a class="botao secundario so-logado" href="meus-chamados.html">
-                    <span class="avatar" aria-hidden="true">A</span> Ana
-                </a>
-            </div>
+                <li class="so-convidado">
+                    <a class="botao azul" href="../index.html">
+                        <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg> Entrar
+                    </a>
+                </li>
+                <li class="so-logado">
+                    <a class="botao secundario" href="meus-chamados.html">
+                        <span class="avatar" aria-hidden="true">A</span> Ana
+                    </a>
+                </li>
+            </ul>
         </nav>
     </header>
 
@@ -47,11 +53,11 @@
 
         <section class="titulo-pagina">
             <div class="container titulo-linha">
-                <div>
+                <header>
                     <p class="migalha">Início / Meus chamados</p>
                     <h1>Meus chamados</h1>
                     <p class="texto-2 so-desktop">Acompanhe o andamento das ocorrências que você registrou.</p>
-                </div>
+                </header>
                 <a class="botao so-desktop" href="ocorrencia.html">Nova ocorrência <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
             </div>
         </section>
@@ -73,51 +79,51 @@
 
             <ul class="lista-chamados so-mobile">
                 <li>
-                    <div class="linha topo">
+                    <header class="linha topo">
                         <span class="selo aberto">Aberto</span>
                         <a class="seta" href="acompanhar.html?protocolo=SOS-2026-0143" aria-label="Ver chamado SOS-2026-0143"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></a>
-                    </div>
+                    </header>
                     <h3>Vazamento no banheiro masculino</h3>
-                    <div class="linha meta texto-2">
+                    <p class="linha meta texto-2">
                         <span>Campus I · H15 · 2º andar</span>
                         <span>Hoje, 10:42</span>
-                    </div>
+                    </p>
                     <p class="protocolo">SOS-2026-0143</p>
                 </li>
                 <li>
-                    <div class="linha topo">
+                    <header class="linha topo">
                         <span class="selo manutencao">Em manutenção</span>
                         <a class="seta" href="acompanhar.html?protocolo=SOS-2026-0142" aria-label="Ver chamado SOS-2026-0142"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></a>
-                    </div>
+                    </header>
                     <h3>Ar-condicionado sem gelar</h3>
-                    <div class="linha meta texto-2">
+                    <p class="linha meta texto-2">
                         <span>Campus I · H13 · sala 204</span>
                         <span>Hoje, 08:30</span>
-                    </div>
+                    </p>
                     <p class="protocolo">SOS-2026-0142</p>
                 </li>
                 <li>
-                    <div class="linha topo">
+                    <header class="linha topo">
                         <span class="selo analise">Em análise</span>
                         <a class="seta" href="acompanhar.html?protocolo=SOS-2026-0127" aria-label="Ver chamado SOS-2026-0127"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></a>
-                    </div>
+                    </header>
                     <h3>Projetor não liga</h3>
-                    <div class="linha meta texto-2">
+                    <p class="linha meta texto-2">
                         <span>Campus II · Bloco C · sala 12</span>
                         <span>Ontem, 16:05</span>
-                    </div>
+                    </p>
                     <p class="protocolo">SOS-2026-0127</p>
                 </li>
                 <li>
-                    <div class="linha topo">
+                    <header class="linha topo">
                         <span class="selo resolvido">Resolvido</span>
                         <a class="seta" href="acompanhar.html?protocolo=SOS-2026-0098" aria-label="Ver chamado SOS-2026-0098"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></a>
-                    </div>
+                    </header>
                     <h3>Lâmpadas queimadas no corredor</h3>
-                    <div class="linha meta texto-2">
+                    <p class="linha meta texto-2">
                         <span>Campus I · Biblioteca I</span>
                         <span>22 set</span>
-                    </div>
+                    </p>
                     <p class="protocolo">SOS-2026-0098</p>
                 </li>
             </ul>
@@ -199,7 +205,7 @@
     <footer class="rodape">
         <div class="container rodape-inner">
             <div>
-                <img class="rodape-logo" src="referencias/identidade-visual/puc-campinas-brasao.png" alt="PUC-Campinas">
+                <img class="rodape-logo" src="../assets/imagens/puc-campinas-brasao.png" alt="PUC-Campinas">
                 <p class="forte">SOS PUC-Campinas</p>
                 <small>Projeto acadêmico · Desenvolvimento de Sistemas Web</small>
             </div>
@@ -207,7 +213,7 @@
             <nav class="rodape-links" aria-label="Rodapé">
                 <a href="ocorrencia.html">Registrar ocorrência</a>
                 <a href="acompanhar.html">Acompanhar chamados</a>
-                <a href="index.html#mapas">Mapa dos campus</a>
+                <a href="mapa.html">Mapa dos campus</a>
             </nav>
         </div>
     </footer>

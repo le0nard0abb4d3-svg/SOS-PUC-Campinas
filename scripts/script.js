@@ -1,10 +1,16 @@
 document.addEventListener('DOMContentLoaded', function () {
 
+    // [0] Chamados de exemplo (dados.js): só grava se o navegador ainda não tem chamados
+    semearOcorrencias();
+
     // Menu para dispositivos móveis
     const botaoMenu = document.querySelector('.menu-botao');
     const menu = document.querySelector('#menu');
 
     if (botaoMenu && menu) {
+        // Sem JavaScript o menu fica sempre visível; com ele, o CSS pode recolher o menu no celular.
+        menu.classList.add('menu-recolhivel');
+
         function atualizarMenu(aberto) {
             botaoMenu.setAttribute('aria-expanded', String(aberto));
             botaoMenu.setAttribute('aria-label', aberto ? 'Fechar menu' : 'Abrir menu');
@@ -35,12 +41,6 @@ document.addEventListener('DOMContentLoaded', function () {
         const campoProtocolo = buscaProtocolo.querySelector('#protocolo');
         const resultado = document.querySelector('.resultado');
         const mensagemBusca = document.querySelector('#mensagem-busca');
-        const nomesBusca = {
-            'campus-i': 'Campus I', 'campus-ii': 'Campus II',
-            'bloco-a': 'Bloco A', 'bloco-c': 'Bloco C', 'biblioteca-i': 'Biblioteca I',
-            iluminacao: 'Iluminação', vazamento: 'Vazamento', equipamento: 'Equipamento',
-            climatizacao: 'Climatização', internet: 'Internet', mobiliario: 'Mobiliário'
-        };
         buscaProtocolo.noValidate = true;
 
         function mostrarMensagemBusca(texto) {
@@ -52,10 +52,10 @@ document.addEventListener('DOMContentLoaded', function () {
         function exibirOcorrencia(ocorrencia) {
             // Usa texto para impedir que os dados salvos sejam interpretados como HTML.
             document.querySelector('#resultado-protocolo').textContent = ocorrencia.protocolo;
-            document.querySelector('#resultado-categoria').textContent = nomesBusca[ocorrencia.categoria] || ocorrencia.categoria;
+            document.querySelector('#resultado-categoria').textContent = nomesLegiveis[ocorrencia.categoria] || ocorrencia.categoria;
             document.querySelector('#resultado-local').textContent = [
-                nomesBusca[ocorrencia.campus] || ocorrencia.campus,
-                nomesBusca[ocorrencia.predio] || ocorrencia.predio
+                nomesLegiveis[ocorrencia.campus] || ocorrencia.campus,
+                nomesLegiveis[ocorrencia.predio] || ocorrencia.predio
             ].filter(Boolean).join(' · ');
 
             const selo = document.querySelector('#resultado-status');
@@ -143,12 +143,6 @@ document.addEventListener('DOMContentLoaded', function () {
         const busca = paginaChamados.querySelector('[name="busca"]');
         const total = paginaChamados.querySelector('.total');
         const grupos = ['todos', 'abertos', 'andamento', 'resolvidos'];
-        const nomes = {
-            'campus-i': 'Campus I', 'campus-ii': 'Campus II',
-            'bloco-a': 'Bloco A', 'bloco-c': 'Bloco C', 'biblioteca-i': 'Biblioteca I',
-            iluminacao: 'Iluminação', vazamento: 'Vazamento', equipamento: 'Equipamento',
-            climatizacao: 'Climatização', internet: 'Internet', mobiliario: 'Mobiliário'
-        };
         const mensagem = document.createElement('p');
         mensagem.className = 'pequeno texto-2';
         mensagem.setAttribute('role', 'status');
@@ -163,7 +157,7 @@ document.addEventListener('DOMContentLoaded', function () {
         }
 
         function nomeLegivel(valor) {
-            return nomes[valor] || valor || '';
+            return nomesLegiveis[valor] || valor || '';
         }
 
         function grupoStatus(status) {
@@ -291,17 +285,173 @@ document.addEventListener('DOMContentLoaded', function () {
         const descricao = formulario.querySelector('#descricao');
         const contador = formulario.querySelector('.contador');
         const fotos = formulario.querySelector('#fotos');
+        const paineis = formulario.querySelectorAll('.painel');
+        const indicadores = document.querySelectorAll('.etapas [data-etapa], .pontos [data-etapa], .barra-etapas [data-etapa]');
+        const textosEtapa = document.querySelectorAll('.e1, .e2, .e3');
+        let etapaAtual = 1;
 
         // As mensagens abaixo substituem a validação automática do navegador.
         // Assim podemos abrir a etapa do campo antes de colocar o foco nele.
         formulario.noValidate = true;
 
+        // [1] Prédios do campus escolhido: mesmo padrão do "select dependente" da Aula 13.
+        // Os dados vêm de prediosPorCampus (dados.js).
+        function carregarPredios(campus) {
+            predio.innerHTML = '';
+            predio.disabled = !campus;
+
+            const opcaoInicial = document.createElement('option');
+            opcaoInicial.value = '';
+            opcaoInicial.textContent = campus ? 'Selecione o prédio' : 'Selecione o campus primeiro';
+            predio.appendChild(opcaoInicial);
+            mostrarDuplicatas();
+
+            if (!campus) {
+                return;
+            }
+
+            prediosPorCampus[campus].forEach(function (item) {
+                const opcao = document.createElement('option');
+                opcao.value = item.valor;
+                opcao.textContent = item.nome;
+                predio.appendChild(opcao);
+            });
+        }
+
+        // [2] Quando o campus muda (change), a lista de prédios é refeita.
+        formulario.querySelectorAll('[name="campus"]').forEach(function (opcao) {
+            opcao.addEventListener('change', function () {
+                carregarPredios(opcao.value);
+            });
+        });
+
+        // [3] Aviso de duplicata: lista os chamados ativos já abertos no prédio escolhido.
+        // Cada item é montado com createElement e textContent, como na Aula 13.
+        const aviso = formulario.querySelector('.aviso-duplicata');
+        const tituloAviso = aviso.querySelector('.aviso-titulo');
+        const listaAviso = aviso.querySelector('ul');
+        const classesAtivos = { 'Aberto': 'aberto', 'Em análise': 'analise', 'Em manutenção': 'manutencao' };
+
+        function criarItemAviso(ocorrencia) {
+            const item = document.createElement('li');
+
+            const texto = document.createElement('p');
+            const categoria = document.createElement('strong');
+            categoria.textContent = nomesLegiveis[ocorrencia.categoria] || ocorrencia.categoria;
+            const protocolo = document.createElement('small');
+            protocolo.className = 'rotulo';
+            protocolo.textContent = ocorrencia.protocolo;
+            texto.appendChild(categoria);
+            texto.appendChild(protocolo);
+
+            const selo = document.createElement('span');
+            selo.className = 'selo ' + classesAtivos[ocorrencia.status];
+            selo.textContent = ocorrencia.status;
+
+            const link = document.createElement('a');
+            link.className = 'pequeno forte';
+            link.setAttribute('href', 'acompanhar.html?protocolo=' + encodeURIComponent(ocorrencia.protocolo));
+            link.textContent = 'Acompanhar →';
+
+            item.appendChild(texto);
+            item.appendChild(selo);
+            item.appendChild(link);
+            return item;
+        }
+
+        function mostrarDuplicatas() {
+            let ocorrencias = [];
+            let ativos = 0;
+            listaAviso.innerHTML = '';
+
+            // try/catch evita erro quando o navegador bloqueia o armazenamento
+            try {
+                ocorrencias = JSON.parse(localStorage.getItem('ocorrencias')) || [];
+            } catch (erro) {
+                ocorrencias = [];
+            }
+
+            if (predio.value !== '' && Array.isArray(ocorrencias)) {
+                ocorrencias.forEach(function (ocorrencia) {
+                    if (ocorrencia && ocorrencia.predio === predio.value && classesAtivos[ocorrencia.status]) {
+                        listaAviso.appendChild(criarItemAviso(ocorrencia));
+                        ativos++;
+                    }
+                });
+            }
+
+            const nome = predio.options[predio.selectedIndex].textContent;
+            tituloAviso.textContent = ativos === 1 ? 'Já existe 1 chamado ativo no ' + nome : 'Já existem ' + ativos + ' chamados ativos no ' + nome;
+            aviso.classList.toggle('oculto', ativos === 0);
+        }
+
+        predio.addEventListener('change', mostrarDuplicatas);
+
+        // Mostra só o painel da etapa e marca as etapas anteriores como feitas.
+        function irParaEtapa(numero) {
+            etapaAtual = numero;
+
+            paineis.forEach(function (painel, indice) {
+                painel.classList.toggle('ativo', indice + 1 === numero);
+            });
+
+            indicadores.forEach(function (item) {
+                const etapa = Number(item.dataset.etapa);
+                item.classList.toggle('ativa', etapa === numero);
+                item.classList.toggle('feita', etapa < numero);
+                if (etapa === numero) {
+                    item.setAttribute('aria-current', 'step');
+                } else {
+                    item.removeAttribute('aria-current');
+                }
+            });
+
+            // Textos "Etapa 2 de 3" do celular: as classes e1, e2 e e3 dizem a qual etapa pertencem.
+            textosEtapa.forEach(function (texto) {
+                texto.classList.toggle('ativo', texto.classList.contains('e' + numero));
+            });
+        }
+
+        // [4] Erros na tela (Aula 13, Exemplo 3): a mensagem vai para o elemento de erro do campo
+        // e o campo recebe aria-invalid, que o CSS usa para a borda vermelha.
+        function limparErros() {
+            formulario.querySelectorAll('.erro-campo').forEach(function (erro) {
+                erro.textContent = '';
+            });
+            formulario.querySelectorAll('[aria-invalid]').forEach(function (campo) {
+                campo.removeAttribute('aria-invalid');
+            });
+        }
+
         function mostrarErro(mensagem, campo, etapa) {
-            document.querySelector('#passo-' + etapa).checked = true;
-            window.alert(mensagem);
+            limparErros();
+            irParaEtapa(etapa);
+            formulario.querySelector('#erro-' + campo.name).textContent = mensagem;
+            campo.setAttribute('aria-invalid', 'true');
             campo.focus();
             return false;
         }
+
+        // O erro some assim que a pessoa mexe em algum campo.
+        formulario.addEventListener('input', limparErros);
+
+        // [5] Opção marcada e opção com foco: o JavaScript liga as classes "marcada" e "com-foco"
+        // no label (Aula 12, classList). O input é filho direto do label, então parentElement chega nele.
+        function atualizarOpcoes() {
+            formulario.querySelectorAll('.opcao input').forEach(function (input) {
+                input.parentElement.classList.toggle('marcada', input.checked);
+            });
+        }
+
+        formulario.addEventListener('change', atualizarOpcoes);
+        formulario.querySelectorAll('.opcao input').forEach(function (input) {
+            input.addEventListener('focus', function () {
+                input.parentElement.classList.add('com-foco');
+            });
+            input.addEventListener('blur', function () {
+                input.parentElement.classList.remove('com-foco');
+            });
+        });
 
         function atualizarContador() {
             descricao.value = descricao.value.slice(0, 500);
@@ -361,20 +511,22 @@ document.addEventListener('DOMContentLoaded', function () {
             }
         });
 
-        // Inclui os botões Próximo, os pontos e a navegação lateral existentes.
-        document.querySelectorAll('label[for="passo-2"], label[for="passo-3"]').forEach(function (botao) {
-            botao.addEventListener('click', function (evento) {
-                const etapaAtual = Number(document.querySelector('input[name="passo"]:checked').id.slice(-1));
-                const proximaEtapa = Number(botao.htmlFor.slice(-1));
+        // Inclui os botões Próximo e Voltar, os pontos e a navegação lateral.
+        document.querySelectorAll('button[data-etapa]').forEach(function (botao) {
+            botao.addEventListener('click', function () {
+                const proximaEtapa = Number(botao.dataset.etapa);
 
                 // Voltar continua livre; avançar exige preencher as etapas anteriores.
                 if (proximaEtapa > etapaAtual) {
                     if (!validarLocal() || (proximaEtapa === 3 && !validarProblema())) {
-                        evento.preventDefault();
+                        return;
                     }
                 }
+                irParaEtapa(proximaEtapa);
             });
         });
+
+        irParaEtapa(1);
 
         function gerarProtocolo(ocorrencias) {
             let maiorNumero = 0;
@@ -393,8 +545,39 @@ document.addEventListener('DOMContentLoaded', function () {
             return 'SOS-2026-' + String(maiorNumero + 1).padStart(4, '0');
         }
 
+        // Janela de confirmação: o texto entra com textContent e a janela aparece ao remover a classe oculto.
+        const confirmacao = document.querySelector('#confirmacao');
+
+        function mostrarConfirmacao(ocorrencia) {
+            const data = new Date(ocorrencia.data);
+
+            document.querySelector('#confirmacao-protocolo').textContent = ocorrencia.protocolo;
+            document.querySelector('#confirmacao-local').textContent = nomesLegiveis[ocorrencia.campus] + ' · ' + nomesLegiveis[ocorrencia.predio] + ' · ' + ocorrencia.complemento;
+            document.querySelector('#confirmacao-categoria').textContent = nomesLegiveis[ocorrencia.categoria];
+            document.querySelector('#confirmacao-data').textContent = data.toLocaleString('pt-BR', {
+                day: '2-digit', month: '2-digit', year: 'numeric', hour: '2-digit', minute: '2-digit'
+            });
+            document.querySelector('#confirmacao-acompanhar').setAttribute('href', 'acompanhar.html?protocolo=' + encodeURIComponent(ocorrencia.protocolo));
+
+            confirmacao.classList.remove('oculto');
+            document.querySelector('#confirmacao-titulo').focus();
+        }
+
+        function fecharConfirmacao() {
+            confirmacao.classList.add('oculto');
+            formulario.querySelector('[name="campus"]').focus();
+        }
+
+        document.querySelector('#confirmacao-outra').addEventListener('click', fecharConfirmacao);
+        document.addEventListener('keydown', function (evento) {
+            if (evento.key === 'Escape' && !confirmacao.classList.contains('oculto')) {
+                fecharConfirmacao();
+            }
+        });
+
         function salvarOcorrencia() {
             let protocolo;
+            let novaOcorrencia;
 
             // Ler e gravar pode falhar se o armazenamento estiver bloqueado ou cheio.
             try {
@@ -410,7 +593,7 @@ document.addEventListener('DOMContentLoaded', function () {
 
                 protocolo = gerarProtocolo(ocorrencias);
 
-                const novaOcorrencia = {
+                novaOcorrencia = {
                     protocolo: protocolo,
                     campus: formulario.querySelector('[name="campus"]:checked').value,
                     predio: predio.value,
@@ -429,22 +612,17 @@ document.addEventListener('DOMContentLoaded', function () {
                 return;
             }
 
-            window.alert('Ocorrência registrada com sucesso! Protocolo: ' + protocolo);
             limparFormulario();
+            mostrarConfirmacao(novaOcorrencia);
         }
 
         function limparFormulario() {
             formulario.reset();
-            // reset() restaura os exemplos preenchidos no HTML; removemos esses valores.
-            formulario.querySelectorAll('[name="campus"], [name="categoria"]').forEach(function (opcao) {
-                opcao.checked = false;
-            });
-            predio.selectedIndex = -1;
-            complemento.value = '';
-            descricao.value = '';
-            fotos.value = '';
+            carregarPredios('');
+            limparErros();
+            atualizarOpcoes();
             atualizarContador();
-            document.querySelector('#passo-1').checked = true;
+            irParaEtapa(1);
             formulario.querySelector('[name="campus"]').focus();
         }
 
