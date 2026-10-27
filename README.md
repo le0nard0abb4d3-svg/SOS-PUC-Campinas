@@ -19,9 +19,9 @@ Público-alvo: alunos, professores e funcionários dos campus. Setor da sociedad
 
 ```
 index.html          Página inicial
-pages/              Telas: ocorrencia.html, meus-chamados.html, acompanhar.html
+pages/              Telas: ocorrencia.html, meus-chamados.html, acompanhar.html, mapa.html
 styles/             variables.css (cores, fontes, espaçamento) e main.css (estilos)
-scripts/            script.js (menu, formulário, chamados e filtros)
+scripts/            dados.js (prédios e chamados de exemplo), script.js (menu, formulário, chamados e filtros), mapa.js (mapa dos campus)
 assets/imagens/     Brasão e imagens
 docs/prototipo/     Prints do protótipo do Figma
 ```
@@ -40,10 +40,10 @@ ABERTO → EM ANÁLISE → EM MANUTENÇÃO → RESOLVIDO
 
 - [x] Registrar chamado em 3 etapas (campus e local, problema, foto e envio) com validação e protocolo `SOS-AAAA-NNNN`
 - [x] Meus chamados: lista com filtro por status e busca
-- [ ] Acompanhar chamado por protocolo (parcial: busca e linha do tempo em ajuste)
+- [x] Acompanhar chamado por protocolo (busca e linha do tempo)
 - [ ] Envio de foto (parcial: o arquivo é validado, mas não aparece em prévia)
 - [ ] Login e cadastro simulados
-- [ ] Mapa dos campus I e II
+- [x] Mapa ilustrativo dos campus I e II, com chamados por prédio, filtro de status e lista lateral (Campus II com layout provisório)
 - [ ] Alteração de status pela equipe de manutenção
 
 ## Integrantes
