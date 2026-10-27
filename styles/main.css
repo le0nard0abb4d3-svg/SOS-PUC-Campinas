@@ -362,6 +362,37 @@ tbody tr:hover { background: var(--azul-50); }
     .acoes-botoes { flex-direction: row; align-items: center; }
 }
 
+/* página Acompanhar: busca, resultado (card + lateral) */
+.pag-acompanhar { padding-bottom: var(--espaco-12); }
+.pag-acompanhar .titulo-pagina { padding-block: var(--espaco-6); }
+.pag-acompanhar .migalha { margin-bottom: var(--espaco-2); font-size: .875rem; color: var(--texto-2); }
+.busca-protocolo { display: flex; flex-wrap: wrap; align-items: flex-end; gap: var(--espaco-3); margin-top: var(--espaco-4); }
+.busca-protocolo .campo { flex: 1 1 16rem; margin-bottom: 0; }
+.resultado-grade { display: grid; gap: var(--espaco-4); padding-block: var(--espaco-6); }
+.resultado { padding: var(--espaco-6); }
+.resultado-topo { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--espaco-2); }
+.resultado-topo .rotulo { flex-basis: 100%; text-transform: uppercase; letter-spacing: .05em; }
+.resultado-topo h2 { margin: 0; font-size: 1.5rem; }
+.local { display: flex; align-items: center; gap: var(--espaco-2); margin: var(--espaco-4) 0; }
+.local .ico { flex-shrink: 0; width: 1rem; height: 1rem; }
+.aviso-privacidade { display: flex; align-items: flex-start; gap: var(--espaco-2); margin: var(--espaco-6) 0 0; padding: var(--espaco-3) var(--espaco-4); border-radius: var(--raio-campo); background: var(--fundo); }
+.aviso-privacidade .ico { flex-shrink: 0; width: 1rem; height: 1rem; margin-top: .125rem; }
+.resultado-lateral { display: flex; flex-direction: column; gap: var(--espaco-4); }
+.convite-conta { padding: var(--espaco-6); border-radius: var(--raio-card); background: var(--azul-50); }
+.icone-usuario { display: inline-flex; align-items: center; justify-content: center; width: 2.25rem; height: 2.25rem; margin-bottom: var(--espaco-6); border-radius: 50%; background: var(--superficie); color: var(--azul-700); }
+.icone-usuario .ico { width: 1.125rem; height: 1.125rem; }
+.convite-conta h2 { margin: 0 0 var(--espaco-2); font-size: 1.125rem; }
+.convite-conta p { margin: 0 0 var(--espaco-4); font-size: .875rem; }
+.convite-botoes { display: flex; flex-direction: column; gap: var(--espaco-2); }
+.convite-botoes .botao { width: 100%; }
+.nao-encontrou { padding: var(--espaco-4); }
+.nao-encontrou h3 { margin: 0 0 var(--espaco-2); font-size: .875rem; }
+.nao-encontrou p { margin: 0; }
+@media (min-width: 960px) {
+    .resultado-grade { grid-template-columns: minmax(0, 1fr) 25rem; align-items: start; }
+    .resultado-lateral { grid-column: 2; }
+}
+
 /* 16. FOCO VISÍVEL */
 :focus-visible { outline: 3px solid var(--foco); outline-offset: 2px; }
 
