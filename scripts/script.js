@@ -38,12 +38,6 @@ document.addEventListener('DOMContentLoaded', function () {
         const campoProtocolo = buscaProtocolo.querySelector('#protocolo');
         const resultado = document.querySelector('.resultado');
         const mensagemBusca = document.querySelector('#mensagem-busca');
-        const nomesBusca = {
-            'campus-i': 'Campus I', 'campus-ii': 'Campus II',
-            'bloco-a': 'Bloco A', 'bloco-c': 'Bloco C', 'biblioteca-i': 'Biblioteca I',
-            iluminacao: 'Iluminação', vazamento: 'Vazamento', equipamento: 'Equipamento',
-            climatizacao: 'Climatização', internet: 'Internet', mobiliario: 'Mobiliário'
-        };
         buscaProtocolo.noValidate = true;
 
         function mostrarMensagemBusca(texto) {
@@ -55,10 +49,10 @@ document.addEventListener('DOMContentLoaded', function () {
         function exibirOcorrencia(ocorrencia) {
             // Usa texto para impedir que os dados salvos sejam interpretados como HTML.
             document.querySelector('#resultado-protocolo').textContent = ocorrencia.protocolo;
-            document.querySelector('#resultado-categoria').textContent = nomesBusca[ocorrencia.categoria] || ocorrencia.categoria;
+            document.querySelector('#resultado-categoria').textContent = nomesLegiveis[ocorrencia.categoria] || ocorrencia.categoria;
             document.querySelector('#resultado-local').textContent = [
-                nomesBusca[ocorrencia.campus] || ocorrencia.campus,
-                nomesBusca[ocorrencia.predio] || ocorrencia.predio
+                nomesLegiveis[ocorrencia.campus] || ocorrencia.campus,
+                nomesLegiveis[ocorrencia.predio] || ocorrencia.predio
             ].filter(Boolean).join(' · ');
 
             const selo = document.querySelector('#resultado-status');
@@ -146,12 +140,6 @@ document.addEventListener('DOMContentLoaded', function () {
         const busca = paginaChamados.querySelector('[name="busca"]');
         const total = paginaChamados.querySelector('.total');
         const grupos = ['todos', 'abertos', 'andamento', 'resolvidos'];
-        const nomes = {
-            'campus-i': 'Campus I', 'campus-ii': 'Campus II',
-            'bloco-a': 'Bloco A', 'bloco-c': 'Bloco C', 'biblioteca-i': 'Biblioteca I',
-            iluminacao: 'Iluminação', vazamento: 'Vazamento', equipamento: 'Equipamento',
-            climatizacao: 'Climatização', internet: 'Internet', mobiliario: 'Mobiliário'
-        };
         const mensagem = document.createElement('p');
         mensagem.className = 'pequeno texto-2';
         mensagem.setAttribute('role', 'status');
@@ -166,7 +154,7 @@ document.addEventListener('DOMContentLoaded', function () {
         }
 
         function nomeLegivel(valor) {
-            return nomes[valor] || valor || '';
+            return nomesLegiveis[valor] || valor || '';
         }
 
         function grupoStatus(status) {
