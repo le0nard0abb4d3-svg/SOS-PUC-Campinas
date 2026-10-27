@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <meta name="description" content="Entre ou crie sua conta para ver seus chamados de manutenção dos campus da PUC-Campinas.">
+
+    <title>Entrar | SOS PUC-Campinas</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=Lato:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../styles/variables.css">
+    <link rel="stylesheet" href="../styles/main.css">
+    <script src="../scripts/dados.js" defer></script>
+    <script src="../scripts/script.js" defer></script>
+</head>
+
+<body class="convidado">
+    <header class="topbar">
+        <nav class="navbar" aria-label="Principal">
+            <a class="marca" href="../index.html">
+                <img src="../assets/imagens/puc-campinas-brasao.png" alt="Logotipo da PUC-Campinas">
+                <span>SOS PUC-Campinas <small>Manutenção dos campus</small></span>
+            </a>
+
+            <button type="button" class="menu-botao" aria-controls="menu" aria-label="Abrir menu" aria-expanded="false">
+                <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+            </button>
+
+            <ul class="menu" id="menu">
+                <li><a class="menu-link" href="../index.html">Início</a></li>
+                <li><a class="menu-link" href="ocorrencia.html">Registrar ocorrência</a></li>
+                <li class="so-convidado"><a class="menu-link" href="acompanhar.html">Acompanhar chamado</a></li>
+                <li class="so-logado"><a class="menu-link" href="meus-chamados.html">Meus chamados</a></li>
+                <li><a class="menu-link" href="mapa.html">Mapa dos campus</a></li>
+
+                <li class="so-convidado">
+                    <a class="botao azul" href="entrar.html">
+                        <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg> Entrar
+                    </a>
+                </li>
+                <li class="so-logado">
+                    <a class="botao secundario" href="meus-chamados.html">
+                        <span class="avatar usuario-inicial" aria-hidden="true">A</span> <span class="usuario-nome">Ana</span>
+                    </a>
+                </li>
+                <li class="so-logado">
+                    <button type="button" class="botao sem-fundo sair">Sair</button>
+                </li>
+            </ul>
+        </nav>
+    </header>
+
+    <main class="pag-entrar">
+        <section class="container">
+            <article class="card cartao-entrar">
+                <span class="traco-dourado" aria-hidden="true"></span>
+                <h1 id="titulo-entrar">Entrar</h1>
+                <p class="texto-2">Entre com seu RA ou e-mail. Sem conta, você ainda registra e acompanha pelo protocolo.</p>
+
+                <!-- Login simulado: o JavaScript confere os dados, sem enviar o formulário. -->
+                <form id="form-entrar" action="entrar.html" method="post">
+                    <div class="campo">
+                        <label for="entrar-login">RA ou e-mail <span class="obrigatorio">*</span></label>
+                        <input type="text" id="entrar-login" name="login" autocomplete="username" required aria-describedby="ajuda-login">
+                        <p id="ajuda-login" class="ajuda">Digite só os números do RA ou o e-mail cadastrado.</p>
+                    </div>
+                    <div class="campo">
+                        <label for="entrar-senha">Senha <span class="obrigatorio">*</span></label>
+                        <input type="password" id="entrar-senha" name="senha" autocomplete="current-password" required>
+                    </div>
+                    <p id="mensagem-entrar" class="erro-campo" aria-live="polite"></p>
+                    <button type="submit" class="botao cheio">Entrar</button>
+                    <p class="troca-form pequeno texto-2">Ainda não tem conta? <button type="button" id="abrir-criar" class="link-botao">Criar conta</button></p>
+                </form>
+
+                <form id="form-criar" class="oculto" action="entrar.html" method="post">
+                    <div class="campo">
+                        <label for="criar-nome">Nome <span class="obrigatorio">*</span></label>
+                        <input type="text" id="criar-nome" name="nome" autocomplete="name" required>
+                    </div>
+                    <div class="campo">
+                        <label for="criar-login">RA ou e-mail <span class="obrigatorio">*</span></label>
+                        <input type="text" id="criar-login" name="login" autocomplete="username" required>
+                    </div>
+                    <div class="campo">
+                        <label for="criar-senha">Senha <span class="obrigatorio">*</span></label>
+                        <input type="password" id="criar-senha" name="senha" autocomplete="new-password" minlength="6" required aria-describedby="ajuda-senha">
+                        <p id="ajuda-senha" class="ajuda">Mínimo de 6 caracteres.</p>
+                    </div>
+                    <p id="mensagem-criar" class="erro-campo" aria-live="polite"></p>
+                    <button type="submit" class="botao cheio">Criar conta</button>
+                    <p class="troca-form pequeno texto-2">Já tem conta? <button type="button" id="abrir-entrar" class="link-botao">Entrar</button></p>
+                </form>
+            </article>
+        </section>
+    </main>
+
+    <footer class="rodape">
+        <div class="container rodape-inner">
+            <div>
+                <img class="rodape-logo" src="../assets/imagens/puc-campinas-brasao.png" alt="PUC-Campinas">
+                <p class="forte">SOS PUC-Campinas</p>
+                <small>Projeto acadêmico · Desenvolvimento de Sistemas Web</small>
+            </div>
+
+            <nav class="rodape-links" aria-label="Rodapé">
+                <a href="ocorrencia.html">Registrar ocorrência</a>
+                <a href="meus-chamados.html">Meus chamados</a>
+                <a href="mapa.html">Mapa dos campus</a>
+            </nav>
+        </div>
+    </footer>
+
+</body>
+</html>

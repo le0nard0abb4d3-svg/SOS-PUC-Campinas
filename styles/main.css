@@ -538,6 +538,19 @@ tbody tr:hover { background: var(--azul-50); }
 .cartao-confirmacao .detalhes dd { padding-left: var(--espaco-4); text-align: right; }
 .acoes-confirmacao { display: flex; flex-wrap: wrap; justify-content: center; gap: var(--espaco-3); margin: var(--espaco-6) 0 0; }
 
+/* Entrar (entrar.html): cartão central; os dois formulários trocam com a classe oculto (script.js) */
+.oculto { display: none; }
+.menu li > button { flex: 1; } /* botão Sair ocupa o item, como os links */
+.pag-entrar { padding-block: var(--espaco-12); }
+.pag-entrar + .rodape { margin-top: 0; }
+.cartao-entrar { max-width: 27.5rem; margin-inline: auto; box-shadow: var(--sombra-vidro); }
+.traco-dourado { display: block; width: 2rem; height: 3px; margin-bottom: var(--espaco-6); border-radius: 2px; background: var(--dourado); }
+.cartao-entrar h1 { margin-bottom: var(--espaco-2); }
+.cartao-entrar form .botao { margin-top: var(--espaco-2); }
+.troca-form { margin: var(--espaco-6) 0 0; padding-top: var(--espaco-4); border-top: 1px solid var(--borda); text-align: center; }
+.link-botao { padding: 0; border: 0; background: none; color: var(--azul-700); font: inherit; font-weight: 700; cursor: pointer; }
+.link-botao:hover { text-decoration: underline; }
+
 /* 16. FOCO VISÍVEL */
 :focus-visible { outline: 3px solid var(--foco); outline-offset: 2px; }
 

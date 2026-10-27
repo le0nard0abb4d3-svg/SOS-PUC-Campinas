@@ -19,7 +19,7 @@ Público-alvo: alunos, professores e funcionários dos campus. Setor da sociedad
 
 ```
 index.html          Página inicial
-pages/              Telas: ocorrencia.html, meus-chamados.html, acompanhar.html, mapa.html
+pages/              Telas: entrar.html, ocorrencia.html, meus-chamados.html, acompanhar.html, mapa.html
 styles/             variables.css (cores, fontes, espaçamento) e main.css (estilos)
 scripts/            dados.js (prédios e chamados de exemplo), script.js (menu, formulário, chamados e filtros), mapa.js (mapa dos campus)
 assets/imagens/     Brasão e imagens
@@ -27,6 +27,8 @@ docs/prototipo/     Prints do protótipo do Figma
 ```
 
 Para executar, abra `index.html` no navegador (ou use a extensão Live Server do VS Code).
+
+Login de teste: RA `22015432` / senha `sos12345` (usuário Ana). Também é possível criar uma conta na tela Entrar. Registrar ocorrência, Acompanhar e Mapa continuam abertos sem login.
 
 ## Protótipo
 
@@ -42,7 +44,7 @@ ABERTO → EM ANÁLISE → EM MANUTENÇÃO → RESOLVIDO
 - [x] Meus chamados: lista com filtro por status e busca
 - [x] Acompanhar chamado por protocolo (busca e linha do tempo)
 - [ ] Envio de foto (parcial: o arquivo é validado, mas não aparece em prévia)
-- [ ] Login e cadastro simulados
+- [x] Login e cadastro simulados (token fixo no `localStorage`; Meus chamados exige login)
 - [x] Mapa ilustrativo dos campus I e II, com chamados por prédio, filtro de status e lista lateral (Campus II com layout provisório)
 - [ ] Alteração de status pela equipe de manutenção
 

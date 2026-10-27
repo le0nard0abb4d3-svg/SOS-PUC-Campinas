@@ -3,6 +3,48 @@ document.addEventListener('DOMContentLoaded', function () {
     // [0] Chamados de exemplo (dados.js): só grava se o navegador ainda não tem chamados
     semearOcorrencias();
 
+    // [0b] Login simulado (Aula 15): o token fixo no localStorage diz se há alguém logado.
+    // try/catch evita erro quando o navegador bloqueia o armazenamento.
+    let logado = false;
+    let nomeUsuario = '';
+    try {
+        logado = localStorage.getItem('token') === 'sos-token-simulado';
+        nomeUsuario = localStorage.getItem('usuarioLogado') || '';
+    } catch (erro) {
+        logado = false;
+    }
+
+    // Área restrita (meus-chamados e chamado): sem token, volta para a tela Entrar.
+    if (document.body.classList.contains('area-restrita') && !logado) {
+        window.location.href = 'entrar.html';
+        return;
+    }
+
+    // Cabeçalho: as classes logado/convidado mostram um dos dois botões; o nome entra com textContent.
+    document.body.classList.toggle('logado', logado);
+    document.body.classList.toggle('convidado', !logado);
+    if (logado && nomeUsuario !== '') {
+        document.querySelectorAll('.usuario-nome').forEach(function (elemento) {
+            elemento.textContent = nomeUsuario;
+        });
+        document.querySelectorAll('.usuario-inicial').forEach(function (elemento) {
+            elemento.textContent = nomeUsuario.charAt(0).toUpperCase();
+        });
+    }
+
+    // Sair apaga o token e volta para o início (o link da marca já tem o caminho certo da página).
+    document.querySelectorAll('.sair').forEach(function (botao) {
+        botao.addEventListener('click', function () {
+            try {
+                localStorage.removeItem('token');
+                localStorage.removeItem('usuarioLogado');
+            } catch (erro) {
+                console.log('Não foi possível encerrar a sessão.');
+            }
+            window.location.href = document.querySelector('.marca').getAttribute('href');
+        });
+    });
+
     // Menu para dispositivos móveis
     const botaoMenu = document.querySelector('.menu-botao');
     const menu = document.querySelector('#menu');
@@ -274,6 +316,108 @@ document.addEventListener('DOMContentLoaded', function () {
             if (evento.key === 'ocorrencias' || evento.key === null) carregarChamados();
         });
         carregarChamados();
+    }
+
+    const formularioEntrar = document.querySelector('#form-entrar');
+
+    // Este bloco só é executado na página Entrar.
+    if (formularioEntrar) {
+        const formularioCriar = document.querySelector('#form-criar');
+        const mensagemEntrar = document.querySelector('#mensagem-entrar');
+        const mensagemCriar = document.querySelector('#mensagem-criar');
+        const tituloEntrar = document.querySelector('#titulo-entrar');
+        formularioEntrar.noValidate = true;
+        formularioCriar.noValidate = true;
+
+        // Usuário de teste para a apresentação (RA 22015432, senha sos12345).
+        const usuarioDemo = { nome: 'Ana', login: '22015432', senha: 'sos12345' };
+
+        function lerUsuarios() {
+            try {
+                const lista = JSON.parse(localStorage.getItem('usuarios')) || [];
+                return Array.isArray(lista) ? lista : [];
+            } catch (erro) {
+                return [];
+            }
+        }
+
+        // RA ou e-mail: ignora espaços e maiúsculas.
+        function limpar(texto) {
+            return texto.trim().toLowerCase();
+        }
+
+        // [1] Alterna entre Entrar e Criar conta com a classe oculto (Aula 12, classList).
+        function mostrarFormulario(criar) {
+            formularioEntrar.classList.toggle('oculto', criar);
+            formularioCriar.classList.toggle('oculto', !criar);
+            mensagemEntrar.textContent = '';
+            mensagemCriar.textContent = '';
+            tituloEntrar.textContent = criar ? 'Criar conta' : 'Entrar';
+        }
+
+        document.querySelector('#abrir-criar').addEventListener('click', function () {
+            mostrarFormulario(true);
+        });
+        document.querySelector('#abrir-entrar').addEventListener('click', function () {
+            mostrarFormulario(false);
+        });
+
+        // [2] Criar conta: valida, evita login repetido e guarda o usuário na lista "usuarios".
+        formularioCriar.addEventListener('submit', function (evento) {
+            evento.preventDefault();
+            const nome = formularioCriar.querySelector('#criar-nome').value.trim();
+            const login = limpar(formularioCriar.querySelector('#criar-login').value);
+            const senha = formularioCriar.querySelector('#criar-senha').value;
+
+            if (nome === '' || login === '' || senha.length < 6) {
+                mensagemCriar.textContent = 'Preencha nome, RA ou e-mail e uma senha com pelo menos 6 caracteres.';
+                return;
+            }
+
+            const usuarios = lerUsuarios();
+            const repetido = login === usuarioDemo.login || usuarios.some(function (usuario) {
+                return usuario.login === login;
+            });
+            if (repetido) {
+                mensagemCriar.textContent = 'Já existe uma conta com esse RA ou e-mail.';
+                return;
+            }
+
+            usuarios.push({ nome: nome, login: login, senha: senha });
+            try {
+                localStorage.setItem('usuarios', JSON.stringify(usuarios));
+            } catch (erro) {
+                mensagemCriar.textContent = 'Não foi possível salvar a conta neste navegador.';
+                return;
+            }
+            formularioCriar.reset();
+            mostrarFormulario(false);
+            mensagemEntrar.textContent = 'Conta criada! Entre com seu RA ou e-mail e a senha.';
+        });
+
+        // [3] Entrar: confere RA/e-mail e senha; se der certo, grava o token fixo e o nome.
+        formularioEntrar.addEventListener('submit', function (evento) {
+            evento.preventDefault();
+            const login = limpar(formularioEntrar.querySelector('#entrar-login').value);
+            const senha = formularioEntrar.querySelector('#entrar-senha').value;
+
+            const encontrado = [usuarioDemo].concat(lerUsuarios()).find(function (usuario) {
+                return usuario.login === login && usuario.senha === senha;
+            });
+            if (!encontrado) {
+                mensagemEntrar.textContent = 'RA, e-mail ou senha incorretos. Confira e tente de novo.';
+                return;
+            }
+
+            try {
+                localStorage.setItem('token', 'sos-token-simulado');
+                localStorage.setItem('usuarioLogado', encontrado.nome);
+            } catch (erro) {
+                mensagemEntrar.textContent = 'Não foi possível entrar: o navegador bloqueou o armazenamento.';
+                return;
+            }
+            window.location.href = 'meus-chamados.html';
+        });
     }
 
     const formulario = document.querySelector('#formulario-ocorrencia');
