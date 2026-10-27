@@ -291,13 +291,42 @@ document.addEventListener('DOMContentLoaded', function () {
         const descricao = formulario.querySelector('#descricao');
         const contador = formulario.querySelector('.contador');
         const fotos = formulario.querySelector('#fotos');
+        const paineis = formulario.querySelectorAll('.painel');
+        const indicadores = document.querySelectorAll('.etapas [data-etapa], .pontos [data-etapa], .barra-etapas [data-etapa]');
+        const textosEtapa = document.querySelectorAll('.e1, .e2, .e3');
+        let etapaAtual = 1;
 
         // As mensagens abaixo substituem a validação automática do navegador.
         // Assim podemos abrir a etapa do campo antes de colocar o foco nele.
         formulario.noValidate = true;
 
+        // Mostra só o painel da etapa e marca as etapas anteriores como feitas.
+        function irParaEtapa(numero) {
+            etapaAtual = numero;
+
+            paineis.forEach(function (painel, indice) {
+                painel.classList.toggle('ativo', indice + 1 === numero);
+            });
+
+            indicadores.forEach(function (item) {
+                const etapa = Number(item.dataset.etapa);
+                item.classList.toggle('ativa', etapa === numero);
+                item.classList.toggle('feita', etapa < numero);
+                if (etapa === numero) {
+                    item.setAttribute('aria-current', 'step');
+                } else {
+                    item.removeAttribute('aria-current');
+                }
+            });
+
+            // Textos "Etapa 2 de 3" do celular: as classes e1, e2 e e3 dizem a qual etapa pertencem.
+            textosEtapa.forEach(function (texto) {
+                texto.classList.toggle('ativo', texto.classList.contains('e' + numero));
+            });
+        }
+
         function mostrarErro(mensagem, campo, etapa) {
-            document.querySelector('#passo-' + etapa).checked = true;
+            irParaEtapa(etapa);
             window.alert(mensagem);
             campo.focus();
             return false;
@@ -361,20 +390,22 @@ document.addEventListener('DOMContentLoaded', function () {
             }
         });
 
-        // Inclui os botões Próximo, os pontos e a navegação lateral existentes.
-        document.querySelectorAll('label[for="passo-2"], label[for="passo-3"]').forEach(function (botao) {
-            botao.addEventListener('click', function (evento) {
-                const etapaAtual = Number(document.querySelector('input[name="passo"]:checked').id.slice(-1));
-                const proximaEtapa = Number(botao.htmlFor.slice(-1));
+        // Inclui os botões Próximo e Voltar, os pontos e a navegação lateral.
+        document.querySelectorAll('button[data-etapa]').forEach(function (botao) {
+            botao.addEventListener('click', function () {
+                const proximaEtapa = Number(botao.dataset.etapa);
 
                 // Voltar continua livre; avançar exige preencher as etapas anteriores.
                 if (proximaEtapa > etapaAtual) {
                     if (!validarLocal() || (proximaEtapa === 3 && !validarProblema())) {
-                        evento.preventDefault();
+                        return;
                     }
                 }
+                irParaEtapa(proximaEtapa);
             });
         });
+
+        irParaEtapa(1);
 
         function gerarProtocolo(ocorrencias) {
             let maiorNumero = 0;
@@ -444,7 +475,7 @@ document.addEventListener('DOMContentLoaded', function () {
             descricao.value = '';
             fotos.value = '';
             atualizarContador();
-            document.querySelector('#passo-1').checked = true;
+            irParaEtapa(1);
             formulario.querySelector('[name="campus"]').focus();
         }
 

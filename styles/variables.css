@@ -1,0 +1,25 @@
+/* SOS PUC-Campinas — tokens do Figma "Tokens SOS" (Aula 3: cores, fontes e espaçamento ficam separados)
+   Carregar ANTES do main.css: <link rel="stylesheet" href="../styles/variables.css"> */
+
+/* 1. TOKENS */
+:root {
+    --azul-900: #002056; --azul-700: #003383; --azul-500: #2a62c9; --azul-100: #e3ebf7; --azul-50: #f1f5fb;
+    --dourado: #d4a23f; --dourado-100: #fbf1dc;
+    --fundo: #f5f7fa; --superficie: #fff; --borda: #dce3ec; --borda-forte: #b7c3d3;
+    --texto: #202a38; --texto-2: #526174;
+    --aberto: #1f4fa8;     --aberto-bg: #e3ebf7;
+    --analise: #7a5200;    --analise-bg: #fbf1dc;
+    --manutencao: #a34700; --manutencao-bg: #fce8da;
+    --resolvido: #1d6b41;  --resolvido-bg: #e1f2e8;
+    --invalido: #4a5568;   --invalido-bg: #edf0f4;
+    --duplicado: #5b3fa8;  --duplicado-bg: #efeafb;
+    --erro: #b42318;       --erro-bg: #fdecec;
+    --espaco-1: .25rem; --espaco-2: .5rem; --espaco-3: .75rem; --espaco-4: 1rem;
+    --espaco-6: 1.5rem; --espaco-8: 2rem; --espaco-12: 3rem;
+    --raio-campo: 8px; --raio-card: 12px; --raio-pilula: 999px;
+    --sombra: 0 6px 18px rgba(0, 0, 0, .04);
+    --vidro: rgba(255, 255, 255, .72);
+    --foco: rgba(42, 98, 201, .3);
+    --fonte: "Lato", system-ui, "Segoe UI", Helvetica, Arial, sans-serif;
+    --largura: 1280px;
+}
