@@ -2,3 +2,6 @@ coursefile/
 .claude/
 CLAUDE.md
 .playwright-mcp/
+
+# Documento oficial do projeto (fica fora do GitHub)
+docs/documento-oficial/

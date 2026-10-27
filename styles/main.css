@@ -203,7 +203,7 @@ tbody tr:hover { background: var(--azul-50); }
 .secao-chamados .c-seta { width: 3.5rem; }
 .secao-chamados th, .secao-chamados td { padding: 1.125rem var(--espaco-6); vertical-align: middle; line-height: 1.5; }
 .secao-chamados th { padding-block: var(--espaco-3); }
-.secao-chamados td { overflow-wrap: anywhere; }
+.secao-chamados td { overflow-wrap: break-word; }
 .secao-chamados td strong { display: block; margin-bottom: var(--espaco-2); }
 .secao-chamados td small { display: block; }
 .secao-chamados td.protocolo { white-space: nowrap; color: var(--azul-700); font-size: .875rem; font-weight: 700; }
