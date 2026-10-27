@@ -55,3 +55,24 @@ ABERTO → EM ANÁLISE → EM MANUTENÇÃO → RESOLVIDO
 ## Status do Projeto
 
 Em desenvolvimento — 3ª entrega (front-end funcional).
+
+
+## Mapa geográfico gratuito — entrega 3
+
+A página `pages/mapa.html` usa Leaflet 1.9.4 e imagens do OpenStreetMap para mostrar a localização dos campus I e II em 2D. Não exige chave, conta Google Cloud, cartão ou faturamento. O carregamento da biblioteca e das imagens requer internet.
+
+- As abas dos campus centralizam o mapa e atualizam a lista de chamados existente.
+- Há zoom, arraste, marcadores dos dois campus e um botão para centralizar novamente.
+- Os marcadores indicam centros aproximados, não a posição exata de cada prédio.
+- O esquema ilustrativo mantém a seleção de prédio, os filtros e os chamados.
+- Se a biblioteca ou as imagens falharem, há mensagem de orientação e o esquema continua utilizável.
+
+Execute por HTTP, por exemplo com Live Server, para enviar o Referer exigido pelo serviço de imagens. A atribuição OpenStreetMap permanece visível. O serviço público tem capacidade limitada e não oferece garantia de disponibilidade; não foram adicionados downloads em massa ou recursos offline.
+
+O código usa funções, objetos, condicionais, `querySelector`, `createElement`, `textContent`, `appendChild` e `addEventListener`, como nas aulas 11–13. Os métodos `L.map`, `L.tileLayer`, `L.marker`, `setView`, `bindPopup` e `.on` pertencem à biblioteca externa e ficam isolados em `scripts/mapa-geografico.js`. O layout responsivo usa CSS conforme a aula 10.
+
+Para conferir: alternar as abas, usar zoom e arraste, clicar nos marcadores, centralizar novamente, aplicar filtros e selecionar um prédio. Conferir também a página no celular e sem conexão. A integração anterior do Google foi removida.
+
+Referências:
+- https://leafletjs.com/examples/quick-start/
+- https://operations.osmfoundation.org/policies/tiles/
