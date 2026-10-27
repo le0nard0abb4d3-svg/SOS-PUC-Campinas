@@ -8,6 +8,9 @@ document.addEventListener('DOMContentLoaded', function () {
     const menu = document.querySelector('#menu');
 
     if (botaoMenu && menu) {
+        // Sem JavaScript o menu fica sempre visível; com ele, o CSS pode recolher o menu no celular.
+        menu.classList.add('menu-recolhivel');
+
         function atualizarMenu(aberto) {
             botaoMenu.setAttribute('aria-expanded', String(aberto));
             botaoMenu.setAttribute('aria-label', aberto ? 'Fechar menu' : 'Abrir menu');
@@ -432,6 +435,24 @@ document.addEventListener('DOMContentLoaded', function () {
         // O erro some assim que a pessoa mexe em algum campo.
         formulario.addEventListener('input', limparErros);
 
+        // [5] Opção marcada e opção com foco: o JavaScript liga as classes "marcada" e "com-foco"
+        // no label (Aula 12, classList). O input é filho direto do label, então parentElement chega nele.
+        function atualizarOpcoes() {
+            formulario.querySelectorAll('.opcao input').forEach(function (input) {
+                input.parentElement.classList.toggle('marcada', input.checked);
+            });
+        }
+
+        formulario.addEventListener('change', atualizarOpcoes);
+        formulario.querySelectorAll('.opcao input').forEach(function (input) {
+            input.addEventListener('focus', function () {
+                input.parentElement.classList.add('com-foco');
+            });
+            input.addEventListener('blur', function () {
+                input.parentElement.classList.remove('com-foco');
+            });
+        });
+
         function atualizarContador() {
             descricao.value = descricao.value.slice(0, 500);
             contador.textContent = descricao.value.length + ' / 500';
@@ -568,6 +589,7 @@ document.addEventListener('DOMContentLoaded', function () {
             formulario.reset();
             carregarPredios('');
             limparErros();
+            atualizarOpcoes();
             atualizarContador();
             irParaEtapa(1);
             formulario.querySelector('[name="campus"]').focus();
