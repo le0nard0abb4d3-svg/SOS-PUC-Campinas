@@ -395,6 +395,37 @@ tbody tr:hover { background: var(--azul-50); }
     .resultado-lateral { grid-column: 2; }
 }
 
+/* Início (index.html): hero com cartão de vidro, 3 passos, faixa azul de categorias e mapas
+   Formas medidas no Figma "Início": a faixa azul vem da .categorias, as duas pílulas ficam atrás do hero. */
+.f-ini-eco { width: 15rem; height: 18.75rem; top: 29.75rem; left: -6rem; }
+.f-ini-lateral { width: 15rem; height: 18.75rem; top: 28rem; left: -7.25rem; }
+.pag-inicio section { position: relative; }
+.sobretitulo { margin: 0 0 var(--espaco-2); font-size: .75rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--azul-700); }
+.hero { display: grid; gap: var(--espaco-8); padding-block: var(--espaco-8) var(--espaco-12); }
+.acoes-hero { display: flex; flex-direction: column; gap: var(--espaco-3); margin: var(--espaco-6) 0; }
+.sem-conta { display: flex; align-items: center; gap: var(--espaco-2); }
+.sem-conta .ico { flex-shrink: 0; width: 1rem; height: 1rem; }
+.cartao-hero .sobretitulo { margin-bottom: var(--espaco-4); }
+.cartao-hero .andamento { margin-top: var(--espaco-4); }
+.cartao-hero .andamento .pequeno { display: block; }
+.cartao-hero .progresso { display: flex; gap: var(--espaco-1); margin-top: var(--espaco-4); }
+.cartao-hero .progresso span { flex: 1; height: .375rem; border-radius: var(--raio-pilula); background: var(--borda); }
+.cartao-hero .progresso .feito { background: var(--azul-700); }
+.cartao-hero .progresso .atual { background: var(--manutencao); }
+.rodape-cartao { display: flex; flex-wrap: wrap; justify-content: space-between; gap: var(--espaco-2); margin: var(--espaco-6) 0 0; padding-top: var(--espaco-4); border-top: 1px solid var(--borda); }
+.como-funciona { padding-block: var(--espaco-8); }
+.passos { display: grid; gap: var(--espaco-4); margin-top: var(--espaco-6); }
+.passo-num { display: block; margin-bottom: var(--espaco-2); font-size: 2rem; font-weight: 700; color: var(--azul-500); }
+.categorias { padding-block: var(--espaco-12); background: var(--azul-700); color: #fff; }
+.categorias .sobretitulo { color: var(--dourado); }
+.grade-categorias { display: grid; gap: var(--espaco-3); margin-top: var(--espaco-6); }
+.card.categoria .icone { display: inline-flex; flex-shrink: 0; align-items: center; justify-content: center; width: 2.5rem; height: 2.5rem; border-radius: var(--raio-campo); background: rgba(255, 255, 255, .16); }
+.card.categoria small { display: block; opacity: .85; }
+.secao-mapas { padding-block: var(--espaco-12); }
+.secao-mapas .container-mapas { margin-top: var(--espaco-6); }
+.card-campus h3 { margin-bottom: var(--espaco-1); }
+.card-campus p { margin: 0 0 var(--espaco-4); }
+
 /* 16. FOCO VISÍVEL */
 :focus-visible { outline: 3px solid var(--foco); outline-offset: 2px; }
 
@@ -415,6 +446,13 @@ tbody tr:hover { background: var(--azul-50); }
     .f-pag-eco { width: 20rem; height: 12.5rem; top: .8rem; right: -1rem; }
     .f-pag-dir { width: 18.75rem; height: 18.75rem; top: 14.25rem; right: -13.75rem; }
     .f-pag-esq { width: 16.25rem; height: 16.25rem; top: 26.75rem; left: -11.25rem; }
+    /* Início (desktop 1440px): as duas pílulas passam para a direita, atrás do cartão do hero */
+    .f-ini-eco { width: 35rem; height: 37.5rem; top: 13.5rem; left: auto; right: -14.5rem; }
+    .f-ini-lateral { width: 35rem; height: 37.5rem; top: 10rem; left: auto; right: -17.5rem; }
+    .hero { grid-template-columns: 1.1fr 1fr; align-items: center; gap: var(--espaco-12); padding-block: var(--espaco-12) 5rem; }
+    .acoes-hero { flex-direction: row; }
+    .passos { grid-template-columns: repeat(3, 1fr); }
+    .grade-categorias { grid-template-columns: repeat(3, 1fr); gap: var(--espaco-4); }
 }
 
 /* 18. UTILITÁRIOS DE TELA: ficam no fim para vencer o display de qualquer componente (.botao, .card...) */
