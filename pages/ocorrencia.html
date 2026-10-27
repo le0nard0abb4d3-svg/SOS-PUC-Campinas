@@ -99,7 +99,7 @@
                             <legend>Campus <span class="obrigatorio">*</span></legend>
                             <div class="opcoes duas">
                                 <label class="opcao" for="campus-i">
-                                    <input type="radio" id="campus-i" name="campus" value="campus-i" required checked>
+                                    <input type="radio" id="campus-i" name="campus" value="campus-i" required>
                                     <span><strong>Campus I</strong><small class="pequeno texto-2">Prédios H, CT e bibliotecas</small></span>
                                 </label>
                                 <label class="opcao" for="campus-ii">
@@ -113,7 +113,8 @@
                             <div class="campo">
                                 <label for="predio">Prédio ou área <span class="obrigatorio">*</span></label>
                                 <select id="predio" name="predio" required aria-describedby="ajuda-predio">
-                                    <option value="H15" selected>H15</option>
+                                    <option value="" selected>Selecione o prédio</option>
+                                    <option value="H15">H15</option>
                                     <option value="H13">H13</option>
                                     <option value="CT">CT</option>
                                     <option value="biblioteca-i">Biblioteca I</option>
@@ -125,7 +126,7 @@
 
                             <div class="campo">
                                 <label for="complemento">Complemento <span class="obrigatorio">*</span></label>
-                                <input type="text" id="complemento" name="complemento" value="2º andar, banheiro masculino" required aria-describedby="ajuda-complemento">
+                                <input type="text" id="complemento" name="complemento" required aria-describedby="ajuda-complemento">
                                 <p class="ajuda" id="ajuda-complemento">Sala, andar ou ponto de referência.</p>
                             </div>
                         </div>
@@ -165,7 +166,7 @@
                             <strong>Iluminação</strong>
                         </label>
                         <label class="opcao" for="categoria-vazamento">
-                            <input type="radio" id="categoria-vazamento" name="categoria" value="vazamento" checked>
+                            <input type="radio" id="categoria-vazamento" name="categoria" value="vazamento">
                             <span class="icone" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3s6 6.5 6 11a6 6 0 0 1-12 0c0-4.5 6-11 6-11z"/></svg></span>
                             <strong>Vazamento</strong>
                         </label>
@@ -195,7 +196,7 @@
                         <div class="campo">
                             <label for="descricao">Descrição <span class="obrigatorio">*</span></label>
                             <textarea id="descricao" name="descricao" rows="4" maxlength="500" placeholder="Descreva o problema e desde quando acontece." required></textarea>
-                            <p class="ajuda linha-ajuda" id="ajuda-descricao"><span class="so-desktop">Conte o que viu e desde quando.</span><span class="contador">122 / 500</span></p>
+                            <p class="ajuda linha-ajuda" id="ajuda-descricao"><span class="so-desktop">Conte o que viu e desde quando.</span><span class="contador">0 / 500</span></p>
                         </div>
 
                         <div class="passo-nav">
