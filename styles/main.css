@@ -591,3 +591,14 @@ tbody tr:hover { background: var(--azul-50); }
 @media (max-width: 959px) { .so-desktop { display: none; } }
 @media (min-width: 960px) { .so-mobile { display: none; } }
 @media (max-width: 959px) { .cartao-hero .progresso { display: flex; } }
+
+/* Google Maps 3D: layout responsivo com Flexbox (Aula 10). */
+.painel-mapa-3d { margin-bottom: var(--espaco-6); min-width: 0; }
+.controles-mapa-3d { display: flex; flex-wrap: wrap; gap: var(--espaco-2); margin-block: var(--espaco-4); }
+.mapa-google { width: 100%; height: 26rem; margin-block: var(--espaco-4); }
+.mapa-google gmp-map-3d { display: block; width: 100%; height: 100%; }
+.painel-mapa-3d [hidden] { display: none; }
+@media (max-width: 40rem) {
+    .mapa-google { height: 22rem; }
+    .controles-mapa-3d .botao { width: 100%; }
+}

@@ -6,7 +6,7 @@
 
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <meta name="description" content="Mapa ilustrativo dos campus da PUC-Campinas com os chamados de cada prédio: categoria, prédio e status.">
+    <meta name="description" content="Mapa dos campus da PUC-Campinas: visualização 3D e consulta dos chamados por prédio e status.">
 
     <title>Mapa dos campus | SOS PUC-Campinas</title>
 
@@ -77,6 +77,18 @@
                 <button type="button" class="filtro" id="filtro-resolvidos" aria-pressed="false">Resolvidos</button>
             </nav>
 
+            <section class="card painel-mapa-3d" aria-labelledby="titulo-mapa-3d">
+                <h2 id="titulo-mapa-3d">Explore o campus em 3D</h2>
+                <p>Alterne entre Campus I e Campus II nas abas acima. O esquema abaixo permite consultar os chamados de cada prédio.</p>
+                <div class="controles-mapa-3d">
+                    <button type="button" class="botao azul" id="abrir-mapa-3d" aria-controls="mapa-google" aria-expanded="false">Ver campus em 3D</button>
+                    <button type="button" class="botao secundario" id="fechar-mapa-3d" aria-controls="mapa-google" hidden>Fechar visualização 3D</button>
+                </div>
+                <p id="mensagem-mapa-3d" role="status">O mapa ilustrativo e os chamados estão disponíveis abaixo.</p>
+                <div id="mapa-google" class="mapa-google" hidden></div>
+                <p class="texto-2">A imagem 3D depende da cobertura do Google e da conexão com a internet. A visualização representa o campus; os chamados por prédio estão no mapa ilustrativo.</p>
+            </section>
+
             <div class="grade-mapa">
                 <figure class="mapa-area">
                     <div class="mapa-predios" id="mapa-predios" role="group" aria-label="Prédios do campus (mapa ilustrativo)"></div>
@@ -121,6 +133,8 @@
     <script src="../scripts/dados.js"></script>
     <script src="../scripts/script.js"></script>
     <script src="../scripts/mapa.js"></script>
+    <script src="../scripts/config-mapas.js"></script>
+    <script src="../scripts/mapa-google.js"></script>
 </body>
 
 </html>
