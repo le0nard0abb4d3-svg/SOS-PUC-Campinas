@@ -146,7 +146,9 @@ document.addEventListener('DOMContentLoaded', function () {
 
         areaPredios.innerHTML = '';
         prediosPorCampus[campusAtual].forEach(function (predio) {
-            areaPredios.appendChild(criarPredio(predio, contagem[predio.valor] || 0));
+            if (predio.mapa) {
+                areaPredios.appendChild(criarPredio(predio, contagem[predio.valor] || 0));
+            }
         });
 
         tituloLista.textContent = textoChamados(chamados.length) + ' em ' + nomesLegiveis[campusAtual];

@@ -48,8 +48,9 @@ ABERTO → EM ANÁLISE → EM MANUTENÇÃO → RESOLVIDO
 
 ## Integrantes
 
-- leo abbade
-- PedroTamas
+- Leonardo Henrique Lobo Abbade
+- Pedro Henrique Seiji Tamaoki
+- Felipe Ruzene Luciano
 
 ## Status do Projeto
 
