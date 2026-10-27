@@ -1,5 +1,8 @@
 document.addEventListener('DOMContentLoaded', function () {
 
+    // [0] Chamados de exemplo (dados.js): só grava se o navegador ainda não tem chamados
+    semearOcorrencias();
+
     // Menu para dispositivos móveis
     const botaoMenu = document.querySelector('.menu-botao');
     const menu = document.querySelector('#menu');
