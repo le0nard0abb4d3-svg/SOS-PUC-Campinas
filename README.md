@@ -29,7 +29,7 @@ docs/prints/        Prints da aplicação (desktop, tablet e celular)
 
 Para executar, abra `index.html` no navegador (ou use a extensão Live Server do VS Code).
 
-Login de teste: RA `22015432` / senha `sos12345` (usuário Ana). Também é possível criar uma conta na tela Entrar. Registrar ocorrência, Acompanhar e Mapa continuam abertos sem login.
+Login simulado: qualquer RA com 8 números entra como "Ana"; com e-mail, o nome exibido é o primeiro nome do e-mail (ex.: `leonardo.abbade@puc-campinas.edu.br` vira "Leonardo"). A senha é obrigatória. Também é possível criar uma conta na tela Entrar. O nome no cabeçalho abre um menu com Sair. Registrar ocorrência, Acompanhar e Mapa continuam abertos sem login.
 
 ## Protótipo
 
