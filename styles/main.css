@@ -270,7 +270,7 @@ tbody tr:hover { background: var(--azul-50); }
 .pag-registrar .migalha { margin-bottom: var(--espaco-2); font-size: .875rem; color: var(--texto-2); }
 .pag-registrar { padding-bottom: var(--espaco-12); }
 .com-formas + .rodape, .confirmacao + .rodape { margin-top: 0; }
-.lateral-etapas { display: none; }
+.pagina .lateral-etapas { display: none; } /* .pagina vence o display:flex de .pagina-lateral */
 
 /* celular: "Etapa 2 de 3" + barra de progresso */
 .etapa-mobile .linha { justify-content: space-between; margin: 0 0 var(--espaco-2); }
@@ -365,7 +365,7 @@ tbody tr:hover { background: var(--azul-50); }
 
 @media (min-width: 960px) {
     .pagina.registrar { grid-template-areas: "titulo titulo" "lateral principal"; grid-template-columns: 296px 1fr; }
-    .lateral-etapas { display: block; }
+    .pagina .lateral-etapas { display: flex; }
     .painel h2 { font-size: 1.5rem; }
     .selecao-fotos { flex-direction: row; padding: var(--espaco-4) var(--espaco-6); text-align: left; }
     .foto-exemplo { display: flex; }
@@ -564,6 +564,14 @@ tbody tr:hover { background: var(--azul-50); }
 .caixa-foto { display: flex; align-items: center; justify-content: center; gap: var(--espaco-2); min-height: 10rem; border-radius: var(--raio-card); background: var(--azul-50); color: var(--azul-700); }
 .andamento-detalhe .atual::after { background: var(--azul-700); }
 .erro-chamado { padding-block: var(--espaco-12); }
+
+/* 15b. TABLET (>= 600px): duas ou três colunas antes do layout de desktop */
+@media (min-width: 600px) {
+    .passos { grid-template-columns: repeat(3, 1fr); }
+    .grade-categorias { grid-template-columns: repeat(2, 1fr); }
+    .campos { grid-template-columns: 1fr 1fr; }
+    .secao-chamados .lista-chamados { display: grid; grid-template-columns: 1fr 1fr; }
+}
 
 /* 16. FOCO VISÍVEL */
 :focus-visible { outline: 3px solid var(--foco); outline-offset: 2px; }
