@@ -63,11 +63,9 @@ ABERTO → EM ANÁLISE → EM MANUTENÇÃO → RESOLVIDO
 - [x] Meus chamados: lista com filtro por status e busca
 - [x] Acompanhar chamado por protocolo (busca e linha do tempo)
 - [x] Detalhe do chamado (`chamado.html?protocolo=...`): descrição, local, categoria, data e andamento
-- [ ] Envio de foto (parcial: o arquivo é validado, mas não aparece em prévia)
 - [x] Login e cadastro simulados (token fixo no `localStorage`; Meus chamados exige login)
 - [x] Layout responsivo: celular, tablet (a partir de 600 px) e desktop (a partir de 960 px)
 - [x] Mapa dos campus I e II com os chamados marcados em cada prédio, filtro de status e lista lateral
-- [ ] Alteração de status pela equipe de manutenção
 
 ## Referências
 
