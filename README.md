@@ -66,7 +66,7 @@ ABERTO → EM ANÁLISE → EM MANUTENÇÃO → RESOLVIDO
 - [ ] Envio de foto (parcial: o arquivo é validado, mas não aparece em prévia)
 - [x] Login e cadastro simulados (token fixo no `localStorage`; Meus chamados exige login)
 - [x] Layout responsivo: celular, tablet (a partir de 600 px) e desktop (a partir de 960 px)
-- [x] Mapa ilustrativo dos campus I e II, com chamados por prédio, filtro de status e lista lateral (Campus II com layout provisório)
+- [x] Mapa dos campus I e II com os chamados marcados em cada prédio, filtro de status e lista lateral
 - [ ] Alteração de status pela equipe de manutenção
 
 ## Referências
@@ -94,16 +94,17 @@ Em desenvolvimento — 3ª entrega (front-end funcional).
 
 ## Mapa geográfico gratuito — entrega 3
 
-A página `pages/mapa.html` usa Leaflet 1.9.4 e imagens do OpenStreetMap França para mostrar a localização dos campus I e II em 2D. Não exige chave, conta Google Cloud, cartão ou faturamento. O carregamento da biblioteca e das imagens requer internet.
+A página `pages/mapa.html` usa Leaflet 1.9.4 e imagens do OpenStreetMap França para mostrar os chamados de cada prédio dos campus I e II. Não exige chave, conta Google Cloud, cartão ou faturamento. O carregamento da biblioteca e das imagens requer internet.
 
 - As abas dos campus centralizam o mapa e atualizam a lista de chamados existente.
-- Há zoom, arraste, marcadores dos dois campus e um botão para centralizar novamente.
-- Os marcadores indicam centros aproximados, não a posição exata de cada prédio.
-- O esquema ilustrativo mantém a seleção de prédio, os filtros e os chamados.
-- Se a biblioteca ou as imagens falharem, há mensagem de orientação e o esquema continua utilizável.
+- Cada prédio com chamados ganha um marcador com o número de chamados; clicar nele abre a lista daquele prédio.
+- As posições dos prédios vêm do OpenStreetMap. A Biblioteca I não está no OpenStreetMap e fica em posição aproximada, ao norte dos prédios H11 e H13.
+- Chamados de prédios sem posição conhecida (por exemplo, os blocos do Campus II) aparecem no marcador "Outros locais", no centro do campus.
+- Clicar em um chamado da lista leva o mapa até o prédio dele. Há zoom, arraste e um botão para centralizar novamente.
+- Se a biblioteca ou as imagens falharem, há mensagem de orientação e a lista de chamados continua utilizável.
 
 As imagens do OpenStreetMap França funcionam tanto pelo Live Server quanto abrindo o arquivo direto da pasta; o servidor do próprio OpenStreetMap bloqueia páginas abertas como arquivo (file://), por isso não é usado. As atribuições do OpenStreetMap permanecem visíveis. O serviço gratuito tem capacidade limitada e não oferece garantia de disponibilidade; não foram adicionados downloads em massa ou recursos offline.
 
-O código usa funções, objetos, condicionais, `querySelector`, `createElement`, `textContent`, `appendChild` e `addEventListener`, como nas aulas 11–13. Os métodos `L.map`, `L.tileLayer`, `L.marker`, `setView`, `bindPopup` e `.on` pertencem à biblioteca externa e ficam isolados em `scripts/mapa-geografico.js`. O layout responsivo usa CSS conforme a aula 10.
+O código usa funções, objetos, condicionais, `querySelector`, `createElement`, `textContent`, `appendChild` e `addEventListener`, como nas aulas 11–13. Os métodos `L.map`, `L.tileLayer`, `L.marker`, `L.divIcon`, `L.featureGroup`, `setView`, `fitBounds`, `bindPopup` e `.on` pertencem à biblioteca externa e ficam em `scripts/mapa.js`. O layout responsivo usa CSS conforme a aula 10.
 
 Para conferir: alternar as abas, usar zoom e arraste, clicar nos marcadores, centralizar novamente, aplicar filtros e selecionar um prédio. Conferir também a página no celular e sem conexão. A integração anterior do Google foi removida.
