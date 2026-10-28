@@ -83,31 +83,14 @@
                 <button type="button" class="filtro" id="filtro-resolvidos" aria-pressed="false">Resolvidos</button>
             </nav>
 
-            <section class="card painel-mapa-geografico" aria-labelledby="titulo-mapa-geografico">
-                <h2 id="titulo-mapa-geografico">Localização dos campus</h2>
-                <p>Explore o mapa e alterne entre Campus I e Campus II nas abas acima.</p>
-                <button type="button" class="botao secundario" id="centralizar-mapa">Centralizar campus</button>
-                <p id="mensagem-mapa" role="status">Carregando o mapa. Os chamados por prédio estão no esquema abaixo.</p>
-                <div id="mapa-geografico" class="mapa-geografico" role="region" aria-label="Mapa interativo dos campus da PUC-Campinas"></div>
-                <p class="texto-2">Os marcadores indicam a localização aproximada dos campus. Para consultar os chamados de cada prédio, use o esquema ilustrativo abaixo.</p>
-            </section>
-
             <div class="grade-mapa">
-                <figure class="mapa-area">
-                    <div class="mapa-predios" id="mapa-predios" role="group" aria-label="Prédios do campus (mapa ilustrativo)"></div>
-
-                    <aside class="popover-predio oculto" id="popover-predio" aria-live="polite">
-                        <header>
-                            <h2 id="popover-titulo"></h2>
-                            <button type="button" class="fechar" id="popover-fechar" aria-label="Fechar detalhes do prédio">
-                                <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
-                            </button>
-                        </header>
-                        <ul id="popover-lista"></ul>
-                    </aside>
-
-                    <figcaption class="legenda-mapa"><span class="marcador" aria-hidden="true">2</span> chamados no prédio · mapa ilustrativo</figcaption>
-                </figure>
+                <section class="card painel-mapa-geografico" aria-labelledby="titulo-mapa-geografico">
+                    <h2 id="titulo-mapa-geografico">Chamados por prédio</h2>
+                    <button type="button" class="botao secundario" id="centralizar-mapa">Centralizar campus</button>
+                    <p id="mensagem-mapa" role="status">Carregando o mapa.</p>
+                    <div id="mapa-geografico" class="mapa-geografico" role="region" aria-label="Mapa interativo dos campus da PUC-Campinas com os chamados por prédio"></div>
+                    <p class="legenda-mapa"><span class="marcador" aria-hidden="true">2</span> chamados no prédio · posições do OpenStreetMap</p>
+                </section>
 
                 <section class="card lista-mapa" aria-labelledby="lista-titulo">
                     <h2 id="lista-titulo" aria-live="polite"></h2>
@@ -135,9 +118,8 @@
 
     <script src="../scripts/dados.js"></script>
     <script src="../scripts/script.js"></script>
-    <script src="../scripts/mapa.js"></script>
     <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
-    <script src="../scripts/mapa-geografico.js"></script>
+    <script src="../scripts/mapa.js"></script>
 </body>
 
 </html>

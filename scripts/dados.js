@@ -2,24 +2,24 @@
 // Carregar antes do script.js: as constantes abaixo ficam visíveis para os dois arquivos.
 
 // [1] Prédios de cada campus (mesmo modelo do exemplo "cidadesPorUF" da Aula 13)
-// Fonte: mapas oficiais da PUC-Campinas de 2026. "mapa: true" marca os prédios desenhados no mapa ilustrativo.
+// Fonte: mapas oficiais da PUC-Campinas de 2026.
 const prediosPorCampus = {
     'campus-i': [
         { valor: 'H00', nome: 'H00 (H-Zero)' },
         { valor: 'H01', nome: 'H01' },
         { valor: 'H02', nome: 'H02' },
-        { valor: 'H03', nome: 'H03', mapa: true },
+        { valor: 'H03', nome: 'H03' },
         { valor: 'H04', nome: 'H04' },
         { valor: 'H05', nome: 'H05' },
         { valor: 'H06', nome: 'H06' },
         { valor: 'H07', nome: 'H07' },
         { valor: 'H08', nome: 'H08' },
         { valor: 'H09', nome: 'H09' },
-        { valor: 'H11', nome: 'H11', mapa: true },
-        { valor: 'H13', nome: 'H13', mapa: true },
+        { valor: 'H11', nome: 'H11' },
+        { valor: 'H13', nome: 'H13' },
         { valor: 'H14', nome: 'H14' },
-        { valor: 'H15', nome: 'H15', mapa: true },
-        { valor: 'CT-A', nome: 'CT-A', mapa: true },
+        { valor: 'H15', nome: 'H15' },
+        { valor: 'CT-A', nome: 'CT-A' },
         { valor: 'CT-B', nome: 'CT-B' },
         { valor: 'CT-C', nome: 'CT-C' },
         { valor: 'bloco-a-i', nome: 'Bloco A (Direito e Humanas)' },
@@ -31,15 +31,15 @@ const prediosPorCampus = {
         { valor: 'bloco-g-i', nome: 'Bloco G (Direito e Humanas)' },
         { valor: 'manacas', nome: 'Manacás' },
         { valor: 'tamura', nome: 'Tamurá' },
-        { valor: 'biblioteca-i', nome: 'Biblioteca I', mapa: true },
+        { valor: 'biblioteca-i', nome: 'Biblioteca I' },
         { valor: 'biblioteca-ii', nome: 'Biblioteca II' },
-        { valor: 'reitoria', nome: 'Reitoria', mapa: true },
+        { valor: 'reitoria', nome: 'Reitoria' },
         { valor: 'capela', nome: 'Capela' },
         { valor: 'auditorio', nome: 'Auditório' },
         { valor: 'auditorio-agnelo-rossi', nome: 'Auditório Card. Agnelo Rossi' },
         { valor: 'mescla', nome: 'Mescla' },
         { valor: 'hub-mescla', nome: 'Hub Gastronômico Mescla' },
-        { valor: 'praca-alimentacao', nome: 'Pç. Alimentação', mapa: true },
+        { valor: 'praca-alimentacao', nome: 'Pç. Alimentação' },
         { valor: 'administrativo-i', nome: 'Administrativo I' },
         { valor: 'administrativo-ii', nome: 'Administrativo II' },
         { valor: 'caa', nome: 'CAA' },
@@ -48,20 +48,20 @@ const prediosPorCampus = {
         { valor: 'vitalita', nome: 'Vitalità' },
         { valor: 'museu', nome: 'Museu Universitário' },
         { valor: 'educacao-fisica', nome: 'Complexo Esportivo (Educação Física)' },
-        { valor: 'quadras', nome: 'Quadras Cobertas', mapa: true },
+        { valor: 'quadras', nome: 'Quadras Cobertas' },
         { valor: 'agencias-bancarias', nome: 'Ag. Bancárias' },
         { valor: 'achados-perdidos', nome: 'Achados e Perdidos' },
         { valor: 'areas-externas-i', nome: 'Áreas externas' }
     ],
     'campus-ii': [
-        { valor: 'bloco-a', nome: 'Bloco A', mapa: true },
-        { valor: 'bloco-b', nome: 'Bloco B', mapa: true },
-        { valor: 'bloco-c', nome: 'Bloco C', mapa: true },
-        { valor: 'hospital', nome: 'Hospital da PUC-Campinas', mapa: true },
+        { valor: 'bloco-a', nome: 'Bloco A' },
+        { valor: 'bloco-b', nome: 'Bloco B' },
+        { valor: 'bloco-c', nome: 'Bloco C' },
+        { valor: 'hospital', nome: 'Hospital da PUC-Campinas' },
         { valor: 'ambulatorio', nome: 'Ambulatório de Especialidades' },
-        { valor: 'biblioteca-campus-ii', nome: 'Biblioteca', mapa: true },
-        { valor: 'clinica-odontologia', nome: 'Clínica de Odontologia', mapa: true },
-        { valor: 'clinica-fisioterapia', nome: 'Clínica de Fisioterapia e Terapia Ocupacional', mapa: true },
+        { valor: 'biblioteca-campus-ii', nome: 'Biblioteca' },
+        { valor: 'clinica-odontologia', nome: 'Clínica de Odontologia' },
+        { valor: 'clinica-fisioterapia', nome: 'Clínica de Fisioterapia e Terapia Ocupacional' },
         { valor: 'farmacia-escola', nome: 'Farmácia-Escola' },
         { valor: 'hospital-veterinario', nome: 'Hospital Veterinário' },
         { valor: 'pos-psicologia', nome: 'Pós-Graduação Psicologia' },
@@ -74,7 +74,7 @@ const prediosPorCampus = {
         { valor: 'horta', nome: 'Horta Ciências Biológicas' },
         { valor: 'agencias-bancarias', nome: 'Ag. Bancárias' },
         { valor: 'achados-perdidos', nome: 'Achados e Perdidos' },
-        { valor: 'areas-externas', nome: 'Áreas externas', mapa: true }
+        { valor: 'areas-externas', nome: 'Áreas externas' }
     ]
 };
 
