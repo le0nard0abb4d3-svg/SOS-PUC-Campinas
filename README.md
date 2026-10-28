@@ -24,6 +24,7 @@ styles/             variables.css (cores, fontes, espaçamento) e main.css (esti
 scripts/            dados.js (prédios e chamados de exemplo), script.js (menu, formulário, chamados e filtros), mapa.js (mapa dos campus)
 assets/imagens/     Brasão e imagens
 docs/prototipo/     Prints do protótipo do Figma
+docs/prints/        Prints da aplicação (desktop, tablet e celular)
 ```
 
 Para executar, abra `index.html` no navegador (ou use a extensão Live Server do VS Code).
@@ -33,6 +34,24 @@ Login de teste: RA `22015432` / senha `sos12345` (usuário Ana). Também é poss
 ## Protótipo
 
 Figma: https://www.figma.com/design/AaQVupQJKUrSJAZQpKPavu/Puc-Campinas
+
+![Telas do protótipo para desktop](docs/prototipo/figma-desktop.png)
+
+## Prints da aplicação
+
+| Início | Registrar ocorrência |
+|---|---|
+| ![Início](docs/prints/01-inicio.png) | ![Registrar ocorrência](docs/prints/03-registro-etapa1.png) |
+| **Confirmação** | **Meus chamados** |
+| ![Confirmação](docs/prints/04-confirmacao.png) | ![Meus chamados](docs/prints/05-meus-chamados.png) |
+| **Detalhe do chamado** | **Entrar** |
+| ![Detalhe do chamado](docs/prints/10-detalhe.png) | ![Entrar](docs/prints/11-entrar.png) |
+| **Acompanhar chamado** | **Mapa dos campus** |
+| ![Acompanhar chamado](docs/prints/06-acompanhar.png) | ![Mapa dos campus](docs/prints/07-mapa.png) |
+
+Celular (390 px) e tablet (768 px):
+
+![Início no celular](docs/prints/08-inicio-celular.png) ![Registro no celular](docs/prints/09-registro-celular.png) ![Meus chamados no tablet](docs/prints/12-meus-chamados-tablet.png)
 
 ## Status dos chamados
 
@@ -46,6 +65,7 @@ ABERTO → EM ANÁLISE → EM MANUTENÇÃO → RESOLVIDO
 - [x] Detalhe do chamado (`chamado.html?protocolo=...`): descrição, local, categoria, data e andamento
 - [ ] Envio de foto (parcial: o arquivo é validado, mas não aparece em prévia)
 - [x] Login e cadastro simulados (token fixo no `localStorage`; Meus chamados exige login)
+- [x] Layout responsivo: celular, tablet (a partir de 600 px) e desktop (a partir de 960 px)
 - [x] Mapa ilustrativo dos campus I e II, com chamados por prédio, filtro de status e lista lateral (Campus II com layout provisório)
 - [ ] Alteração de status pela equipe de manutenção
 
