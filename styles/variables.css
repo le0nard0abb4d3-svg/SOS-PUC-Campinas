@@ -20,8 +20,10 @@
     --sombra-vidro: 0 12px 32px -6px rgba(0, 33, 87, .08), 0 1px 2px rgba(0, 33, 87, .06);
     --sombra-flutuante: 0 8px 24px -4px rgba(0, 33, 87, .1);
     --sombra-leve: 0 1px 3px rgba(0, 33, 87, .08);
-    --vidro: rgba(255, 255, 255, .72); --vidro-borda: rgba(255, 255, 255, .3); --vidro-borda-forte: rgba(255, 255, 255, .7);
+    --vidro: rgba(255, 255, 255, .55); --vidro-borda: rgba(255, 255, 255, .3); --vidro-borda-forte: rgba(255, 255, 255, .7);
     --vidro-categoria: rgba(255, 255, 255, .08);
+    /* manchas azuis desfocadas no fundo das páginas: dão cor para o vidro dos cartões aparecer */
+    --manchas: radial-gradient(circle at 12% 18%, rgba(42, 98, 201, .28), transparent 28rem), radial-gradient(circle at 88% 42%, rgba(42, 98, 201, .22), transparent 32rem), radial-gradient(circle at 30% 85%, rgba(212, 162, 63, .16), transparent 26rem), radial-gradient(circle at 75% 95%, rgba(42, 98, 201, .18), transparent 24rem);
     --mapa-fundo: #ecf1ec;
     --foco: rgba(42, 98, 201, .45);
     --fonte: "Lato", system-ui, "Segoe UI", Helvetica, Arial, sans-serif;
