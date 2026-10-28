@@ -1,5 +1,7 @@
 // Funções (Aula 11), DOM (Aula 12) e eventos (Aula 13).
 // L.map, L.tileLayer e L.marker são os recursos específicos da biblioteca Leaflet.
+// fora das aulas: a biblioteca Leaflet inteira (mapa interativo com OpenStreetMap), carregada por script externo em pages/mapa.html
+// fora das aulas: DOMContentLoaded roda o código só depois que a página carrega (nas aulas o script fica no fim do body)
 document.addEventListener('DOMContentLoaded', function () {
     const mensagem = document.querySelector('#mensagem-mapa');
     const centralizar = document.querySelector('#centralizar-mapa');
@@ -16,17 +18,20 @@ document.addEventListener('DOMContentLoaded', function () {
     };
 
     // Se a biblioteca não carregar, os filtros e o esquema continuam disponíveis.
+    // fora das aulas: typeof confere se a biblioteca Leaflet (variável L) carregou
     if (typeof L === 'undefined') {
         mensagem.textContent = 'Não foi possível carregar o mapa. Verifique sua conexão. O esquema de prédios e os chamados continuam disponíveis abaixo.';
         centralizar.disabled = true;
-        document.querySelector('#mapa-geografico').hidden = true;
+        document.querySelector('#mapa-geografico').classList.add('oculto');
         return;
     }
 
     const mapa = L.map('mapa-geografico', { scrollWheelZoom: false });
-    const imagens = L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
+    // Imagens do OpenStreetMap França: gratuitas, sem chave e funcionam mesmo abrindo o arquivo direto
+    // da pasta. O servidor principal (tile.openstreetmap.org) bloqueia páginas abertas como arquivo (file://).
+    const imagens = L.tileLayer('https://{s}.tile.openstreetmap.fr/osmfr/{z}/{x}/{y}.png', {
         maxZoom: 19,
-        attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'
+        attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors, imagens <a href="https://www.openstreetmap.fr">OpenStreetMap France</a>'
     });
     imagens.on('tileerror', function () {
         mensagem.textContent = 'Algumas partes do mapa não carregaram. Verifique a conexão ou consulte o esquema abaixo.';

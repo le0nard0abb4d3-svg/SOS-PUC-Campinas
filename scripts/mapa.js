@@ -1,5 +1,6 @@
 // Mapa ilustrativo (pages/mapa.html): mostra os chamados guardados no navegador, por campus e status.
 // Depende do dados.js (prediosPorCampus e nomesLegiveis). Tudo é montado com createElement e textContent (Aula 13).
+// fora das aulas: DOMContentLoaded roda o código só depois que a página carrega (nas aulas o script fica no fim do body)
 document.addEventListener('DOMContentLoaded', function () {
 
     const areaPredios = document.querySelector('#mapa-predios');
@@ -28,6 +29,7 @@ document.addEventListener('DOMContentLoaded', function () {
         let ocorrencias = [];
 
         // try/catch evita erro quando o navegador bloqueia o armazenamento
+        // fora das aulas: try/catch (aceito: o localStorage pode estar bloqueado)
         try {
             ocorrencias = JSON.parse(localStorage.getItem('ocorrencias')) || [];
         } catch (erro) {
@@ -48,6 +50,7 @@ document.addEventListener('DOMContentLoaded', function () {
     }
 
     // toLocaleDateString formata a data como dia/mês
+    // fora das aulas: new Date, toLocaleDateString (data em pt-BR) e Number.isNaN (data inválida)
     function formatarDia(texto) {
         const data = new Date(texto);
         return Number.isNaN(data.getTime()) ? '' : data.toLocaleDateString('pt-BR', { day: '2-digit', month: '2-digit' });
