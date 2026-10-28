@@ -103,6 +103,7 @@ function juntarPartes(partes) {
 
 // Confere se o que está salvo é uma lista de chamados com protocolo (texto)
 function ocorrenciasValidas(lista) {
+    // fora das aulas: Array.isArray e typeof conferem o tipo do que veio do localStorage
     let valido = Array.isArray(lista);
     if (valido) {
         lista.forEach(function (item) {
@@ -129,6 +130,7 @@ const ocorrenciasExemplo = [
 // [4] Grava os exemplos só se ainda não existe nada salvo no navegador
 function semearOcorrencias() {
     // try/catch evita erro quando o navegador bloqueia o armazenamento
+    // fora das aulas: try/catch (aceito: o localStorage pode estar bloqueado)
     try {
         if (localStorage.getItem('ocorrencias') === null) {
             localStorage.setItem('ocorrencias', JSON.stringify(ocorrenciasExemplo));

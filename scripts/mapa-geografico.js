@@ -1,5 +1,7 @@
 // Funções (Aula 11), DOM (Aula 12) e eventos (Aula 13).
 // L.map, L.tileLayer e L.marker são os recursos específicos da biblioteca Leaflet.
+// fora das aulas: a biblioteca Leaflet inteira (mapa interativo com OpenStreetMap), carregada por script externo em pages/mapa.html
+// fora das aulas: DOMContentLoaded roda o código só depois que a página carrega (nas aulas o script fica no fim do body)
 document.addEventListener('DOMContentLoaded', function () {
     const mensagem = document.querySelector('#mensagem-mapa');
     const centralizar = document.querySelector('#centralizar-mapa');
@@ -16,6 +18,7 @@ document.addEventListener('DOMContentLoaded', function () {
     };
 
     // Se a biblioteca não carregar, os filtros e o esquema continuam disponíveis.
+    // fora das aulas: typeof confere se a biblioteca Leaflet (variável L) carregou
     if (typeof L === 'undefined') {
         mensagem.textContent = 'Não foi possível carregar o mapa. Verifique sua conexão. O esquema de prédios e os chamados continuam disponíveis abaixo.';
         centralizar.disabled = true;

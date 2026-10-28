@@ -29,9 +29,11 @@ p { margin: 0 0 var(--espaco-4); }
     display: flex; align-items: center; gap: var(--espaco-2); margin: 0 0 var(--espaco-3);
     font-size: .75rem; font-weight: 700; letter-spacing: .8px; text-transform: uppercase; color: var(--texto-2);
 }
+/* fora das aulas: ::before e ::after criam um enfeite com content, sem HTML extra */
 .legenda::before { content: ""; width: 1.5rem; height: 2px; background: var(--dourado); }
 
 /* 4. LAYOUT */
+/* fora das aulas: min() escolhe o menor valor (largura fluida); margin-inline e padding-block são atalhos de margin e padding nos lados */
 .container { width: min(100% - 2rem, var(--largura)); margin-inline: auto; }
 .linha { display: flex; flex-wrap: wrap; align-items: center; gap: var(--espaco-3); }
 .coluna { display: flex; flex-direction: column; gap: var(--espaco-4); }
@@ -55,6 +57,7 @@ p { margin: 0 0 var(--espaco-4); }
 .marca img { height: 2.5rem; width: auto; }
 .marca small { display: block; font-size: .75rem; font-weight: 400; color: var(--texto-2); }
 .marca span { position: relative; padding-left: var(--espaco-4); }
+/* fora das aulas: position: absolute posiciona o traço dentro de .marca span (position: relative) */
 .marca span::before { content: ""; position: absolute; left: 0; top: 50%; width: 1px; height: 2rem; background: var(--borda); transform: translateY(-50%); }
 .menu { display: flex; flex-wrap: wrap; align-items: center; gap: var(--espaco-1) var(--espaco-4); }
 .menu li { display: flex; }
@@ -66,11 +69,13 @@ p { margin: 0 0 var(--espaco-4); }
 .menu li.perfil { flex-direction: column; gap: var(--espaco-2); }
 .perfil-botao { gap: var(--espaco-2); }
 .perfil-botao .seta { transition: transform .2s; }
+/* fora das aulas: seletor de atributo aria-expanded (as aulas usam só input[type="..."]); gira a seta quando o menu abre */
 .perfil-botao[aria-expanded="true"] .seta { transform: rotate(180deg); }
 .perfil-menu { padding: var(--espaco-1); background: var(--superficie); border: 1px solid var(--borda); border-radius: var(--raio-campo); box-shadow: var(--sombra-flutuante); }
 .perfil-menu.oculto { display: none; }
 .perfil-item { width: 100%; padding: .625rem var(--espaco-4); border: 0; border-radius: var(--raio-campo); background: transparent; color: var(--texto); font: inherit; text-align: left; cursor: pointer; }
 .perfil-item:hover { background: var(--azul-50); color: var(--azul-700); }
+/* fora das aulas: inline-flex (as aulas usam display: flex); mantém o item em linha e centraliza o conteúdo */
 .avatar { display: inline-flex; align-items: center; justify-content: center; width: 1.75rem; height: 1.75rem; border-radius: 50%; background: var(--azul-100); color: var(--azul-900); font-size: .75rem; font-weight: 700; }
 
 .ico { width: 1.5rem; height: 1.5rem; fill: none; stroke: currentColor; stroke-width: 2; }
@@ -115,6 +120,7 @@ input, select, textarea {
 textarea { min-height: 7rem; resize: vertical; }
 input:hover, select:hover, textarea:hover { border-color: var(--azul-700); }
 input:focus, select:focus, textarea:focus { outline: 3px solid var(--foco); border-color: var(--azul-500); }
+/* fora das aulas: seletor [aria-invalid="true"]: o script.js liga o atributo e a borda fica vermelha */
 input[aria-invalid="true"], select[aria-invalid="true"], textarea[aria-invalid="true"] { border-color: var(--erro); }
 input[type="radio"], input[type="checkbox"] { width: auto; accent-color: var(--azul-700); }
 .campo { margin-bottom: var(--espaco-4); }
@@ -139,6 +145,7 @@ input[type="radio"], input[type="checkbox"] { width: auto; accent-color: var(--a
 /* vidro (glassmorphism): fundo branco translúcido + desfoque do que está atrás + borda clara + sombra suave.
    Só aparece sobre fundo com cor (a .forma azul); sobre branco o cartão parece comum.
    backdrop-filter desfoca o que está atrás (o -webkit- é para o Safari) */
+/* fora das aulas: backdrop-filter desfoca o fundo (efeito vidro); o -webkit- é para o Safari */
 .card.vidro { background: var(--vidro); border-color: var(--vidro-borda); box-shadow: var(--sombra-vidro); -webkit-backdrop-filter: blur(24px); backdrop-filter: blur(24px); }
 .card.categoria { display: flex; align-items: center; gap: var(--espaco-4); background: var(--vidro-categoria); border-color: var(--vidro-borda); color: var(--superficie); box-shadow: none; -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px); }
 .card.categoria:hover { text-decoration: none; }
@@ -147,6 +154,7 @@ input[type="radio"], input[type="checkbox"] { width: auto; accent-color: var(--a
 /* pares rótulo/valor: <dl class="detalhes"><dt>Local</dt><dd>H13</dd></dl> */
 .detalhes dt { font-size: .875rem; color: var(--texto-2); }
 .detalhes dd { margin: 0 0 var(--espaco-3); padding-bottom: var(--espaco-3); border-bottom: 1px solid var(--borda); font-weight: 700; }
+/* fora das aulas: :last-child escolhe o último item do grupo (aqui, tira a borda do último); também usado em outras listas e tabelas */
 .detalhes dd:last-child { margin: 0; padding: 0; border: 0; }
 
 /* 9. STATUS: <span class="selo manutencao">Em manutenção</span> */
@@ -182,9 +190,11 @@ tbody tr:hover { background: var(--azul-50); }
 
 /* Meus chamados: ajustes restritos a esta página para preservar as demais. */
 .meus-chamados .so-desktop, .meus-chamados.logado .so-convidado { display: none; }
+/* fora das aulas: flex-shrink: 0 impede o item de encolher; object-fit ajusta a imagem dentro da caixa */
 .meus-chamados .marca img { flex-shrink: 0; object-fit: contain; }
 .rodape-logo { width: 7rem; height: auto; padding: .625rem .875rem; background: var(--superficie); border-radius: var(--raio-campo); margin-bottom: var(--espaco-4); }
 .pag-chamados { position: relative; overflow-x: hidden; }
+/* fora das aulas: z-index define quem fica por cima (o conteúdo, sobre as formas do fundo) */
 .pag-chamados > section { position: relative; z-index: 1; }
 .pag-chamados .titulo-pagina { padding-block: var(--espaco-6); }
 .pag-chamados .migalha { margin-bottom: var(--espaco-2); font-size: .875rem; color: var(--texto-2); }
@@ -197,9 +207,11 @@ tbody tr:hover { background: var(--azul-50); }
 .secao-chamados .busca .ico { flex-shrink: 0; width: 1.125rem; height: 1.125rem; }
 .secao-chamados .busca input { min-width: 0; padding: 0; border: 0; }
 .secao-chamados .busca input:focus { outline: 0; }
+/* fora das aulas: :focus-within destaca a caixa de busca quando o campo dentro dela está com foco */
 .secao-chamados .busca:focus-within { outline: 3px solid var(--foco); }
 .secao-chamados .lista-chamados { margin-bottom: var(--espaco-6); }
 .secao-chamados .lista-chamados .topo { justify-content: space-between; margin-bottom: var(--espaco-3); }
+/* fora das aulas: overflow-wrap: anywhere quebra palavras longas para não estourar a tela do celular */
 .secao-chamados .lista-chamados h3 { overflow-wrap: anywhere; }
 .secao-chamados .meta { margin: 0; align-items: flex-start; flex-direction: column; gap: var(--espaco-1); font-size: .875rem; overflow-wrap: anywhere; }
 .secao-chamados .lista-chamados .protocolo { margin: var(--espaco-3) 0 0; font-size: .875rem; font-weight: 700; }
@@ -243,6 +255,7 @@ tbody tr:hover { background: var(--azul-50); }
 .andamento .feito, .andamento .atual { color: var(--texto); }
 .andamento .feito::before { content: "\2713"; background: var(--azul-700); border-color: var(--azul-700); }
 .andamento .feito::after { background: var(--azul-700); }
+/* fora das aulas: radial-gradient desenha a bolinha do passo atual */
 .andamento .atual::before { border-color: var(--manutencao-bg); background: radial-gradient(circle, var(--manutencao) 0 .3125rem, var(--manutencao-bg) .3125rem); }
 .andamento strong { display: block; padding-top: .125rem; }
 
@@ -262,6 +275,7 @@ tbody tr:hover { background: var(--azul-50); }
 /* 15. FORMAS LATERAIS: <main class="com-formas"> + <span class="forma azul f-pag-dir" aria-hidden="true"> como filhos diretos do <main>
    Tamanhos e posições medidos no Figma ("Mapa dos campus"): toda forma é pílula e sai pela borda da tela. */
 .com-formas { position: relative; z-index: 0; overflow-x: hidden; background: var(--superficie); } /* z-index 0 cria o contexto: a forma (z-index -1) fica atrás do conteúdo */
+/* fora das aulas: pointer-events: none deixa o clique passar pela forma decorativa (position e z-index: formas do Figma) */
 .forma { position: absolute; z-index: -1; border-radius: var(--raio-pilula); pointer-events: none; }
 .forma.azul { background: var(--azul-500); }
 .forma.claro { background: var(--azul-100); }
@@ -353,6 +367,7 @@ tbody tr:hover { background: var(--azul-50); }
 }
 .selecao-fotos label { margin: 0; color: var(--azul-700); font-size: 1rem; }
 .selecao-fotos p { margin: 0; }
+/* fora das aulas: inset: 0 é atalho de top, right, bottom e left iguais a 0 (o campo cobre a área toda) */
 .selecao-fotos input { position: absolute; inset: 0; width: 100%; height: 100%; padding: 0; border: 0; opacity: 0; cursor: pointer; }
 .icone-envio { color: var(--azul-700); }
 .icone-envio svg { width: 1.5rem; height: 1.5rem; fill: none; stroke: currentColor; stroke-width: 2; }
@@ -585,6 +600,7 @@ tbody tr:hover { background: var(--azul-50); }
 }
 
 /* 16. FOCO VISÍVEL */
+/* fora das aulas: :focus-visible mostra o contorno de foco só para quem usa o teclado (acessibilidade) */
 :focus-visible { outline: 3px solid var(--foco); outline-offset: 2px; }
 
 /* 17. DESKTOP (>= 960px) */

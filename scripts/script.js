@@ -1,3 +1,4 @@
+// fora das aulas: DOMContentLoaded roda o código só depois que a página carrega (nas aulas o script fica no fim do body)
 document.addEventListener('DOMContentLoaded', function () {
 
     // [0] Chamados de exemplo (dados.js): só grava se o navegador ainda não tem chamados
@@ -5,6 +6,7 @@ document.addEventListener('DOMContentLoaded', function () {
 
     // [0b] Login simulado (Aula 15): o token fixo no localStorage diz se há alguém logado.
     // try/catch evita erro quando o navegador bloqueia o armazenamento.
+    // fora das aulas: try/catch (e throw) captura o erro do localStorage bloqueado ou com dados inválidos
     let logado = false;
     let nomeUsuario = '';
     try {
@@ -24,6 +26,7 @@ document.addEventListener('DOMContentLoaded', function () {
     document.body.classList.toggle('logado', logado);
     document.body.classList.toggle('convidado', !logado);
     if (logado && nomeUsuario !== '') {
+        // fora das aulas: querySelectorAll pega todos os elementos do seletor (as aulas usam só querySelector)
         document.querySelectorAll('.usuario-nome').forEach(function (elemento) {
             elemento.textContent = nomeUsuario;
         });
@@ -41,6 +44,7 @@ document.addEventListener('DOMContentLoaded', function () {
             } catch (erro) {
                 console.log('Não foi possível encerrar a sessão.');
             }
+            // fora das aulas: getAttribute lê o valor de um atributo (as aulas usam setAttribute)
             window.location.href = document.querySelector('.marca').getAttribute('href');
         });
     });
@@ -64,6 +68,7 @@ document.addEventListener('DOMContentLoaded', function () {
                 abrirPerfil(false);
             }
         });
+        // fora das aulas: evento keydown e evento.key: a tecla Esc fecha o menu (as aulas usam click, input, change, focus, blur e submit)
         document.addEventListener('keydown', function (evento) {
             if (evento.key === 'Escape') {
                 abrirPerfil(false);
@@ -97,6 +102,7 @@ document.addEventListener('DOMContentLoaded', function () {
         document.addEventListener('keydown', function (evento) {
             if (evento.key === 'Escape' && botaoMenu.getAttribute('aria-expanded') === 'true') {
                 atualizarMenu(false);
+                // fora das aulas: focus() devolve o foco ao botão, para quem usa o teclado
                 botaoMenu.focus();
             }
         });
@@ -135,10 +141,12 @@ document.addEventListener('DOMContentLoaded', function () {
             selo.className = 'selo ' + (classesStatus[ocorrencia.status] || 'invalido');
             document.querySelector('#resultado-status-atual').textContent = ocorrencia.status;
 
+            // fora das aulas: new Date, toLocaleString e Number.isNaN formatam a data do chamado em pt-BR e conferem se ela é válida
             const data = new Date(ocorrencia.data);
             const dataResultado = document.querySelector('#resultado-data');
             if (Number.isNaN(data.getTime())) {
                 dataResultado.textContent = 'Data não informada';
+                // fora das aulas: removeAttribute tira um atributo; nas aulas não há equivalente (aqui, o datetime sem data válida)
                 dataResultado.removeAttribute('datetime');
             } else {
                 dataResultado.textContent = data.toLocaleString('pt-BR', {
@@ -193,6 +201,7 @@ document.addEventListener('DOMContentLoaded', function () {
         });
 
         // Os links de Meus chamados já enviam o protocolo pela URL.
+        // fora das aulas: URLSearchParams lê o ?protocolo= da URL, que liga Meus chamados ao Acompanhar
         const parametros = new URLSearchParams(window.location.search);
         if (parametros.has('protocolo')) {
             campoProtocolo.value = parametros.get('protocolo');
@@ -206,6 +215,7 @@ document.addEventListener('DOMContentLoaded', function () {
     if (paginaChamados) {
         const lista = paginaChamados.querySelector('.lista-chamados');
         const tabela = paginaChamados.querySelector('tbody');
+        // fora das aulas: cloneNode(true) copia o item de exemplo do HTML para usar como modelo
         const modeloCard = lista.querySelector('li').cloneNode(true);
         const modeloLinha = tabela.querySelector('tr').cloneNode(true);
         const filtros = paginaChamados.querySelectorAll('.filtro');
@@ -222,6 +232,7 @@ document.addEventListener('DOMContentLoaded', function () {
 
         function normalizar(texto) {
             // Permite pesquisar "predio" mesmo quando o texto contém "prédio".
+            // fora das aulas: normalize("NFD") separa a letra do acento, para a busca achar "predio" em "prédio"
             return String(texto || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().trim();
         }
 
@@ -254,6 +265,7 @@ document.addEventListener('DOMContentLoaded', function () {
 
             // textContent exibe os dados como texto, sem interpretar HTML digitado.
             card.querySelector('h3').textContent = categoria;
+            // fora das aulas: :first-child e :last-child no seletor escolhem o primeiro e o último span
             card.querySelector('.meta span:first-child').textContent = local;
             card.querySelector('.meta span:last-child').textContent = dataFormatada;
             card.querySelector('.protocolo').textContent = ocorrencia.protocolo;
@@ -345,6 +357,7 @@ document.addEventListener('DOMContentLoaded', function () {
             atualizarChamados();
         });
         // Atualiza ao voltar à página ou quando outra aba altera o armazenamento.
+        // fora das aulas: eventos pageshow e storage: atualizam a lista ao voltar para a página ou quando outra aba muda os dados
         window.addEventListener('pageshow', carregarChamados);
         window.addEventListener('storage', function (evento) {
             if (evento.key === 'ocorrencias' || evento.key === null) carregarChamados();
@@ -590,6 +603,7 @@ document.addEventListener('DOMContentLoaded', function () {
         const contador = formulario.querySelector('.contador');
         const fotos = formulario.querySelector('#fotos');
         const paineis = formulario.querySelectorAll('.painel');
+        // fora das aulas: atributos data-* (data-etapa) guardam o número da etapa no HTML; o JavaScript lê com dataset
         const indicadores = document.querySelectorAll('.etapas [data-etapa], .pontos [data-etapa], .barra-etapas [data-etapa]');
         const textosEtapa = document.querySelectorAll('.e1, .e2, .e3');
         let etapaAtual = 1;
@@ -793,6 +807,7 @@ document.addEventListener('DOMContentLoaded', function () {
             if (fotos.files.length > 3) {
                 return mostrarErro('Selecione no máximo três fotos.', fotos, 3);
             }
+            // fora das aulas: for...of percorre fotos.files, a lista de arquivos do input (ela não tem forEach)
             for (const foto of fotos.files) {
                 const extensaoValida = /\.(jpe?g|png)$/i.test(foto.name);
                 const tipoValido = foto.type === 'image/jpeg' || foto.type === 'image/png';
@@ -846,6 +861,7 @@ document.addEventListener('DOMContentLoaded', function () {
                 }
             });
 
+            // fora das aulas: padStart completa com zeros à esquerda (7 vira 0007)
             return 'SOS-2026-' + String(maiorNumero + 1).padStart(4, '0');
         }
 
