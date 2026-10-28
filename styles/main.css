@@ -62,6 +62,15 @@ p { margin: 0 0 var(--espaco-4); }
 .menu-link { padding: var(--espaco-2) 0; color: var(--texto-2); border-bottom: 3px solid transparent; }
 .menu-link:hover { color: var(--azul-700); text-decoration: none; }
 .menu a.ativo { color: var(--azul-700); font-weight: 700; border-bottom-color: var(--dourado); } /* aria-current="page" */
+/* Menu do perfil (logado): no celular abre dentro do menu; no desktop flutua abaixo do nome */
+.menu li.perfil { flex-direction: column; gap: var(--espaco-2); }
+.perfil-botao { gap: var(--espaco-2); }
+.perfil-botao .seta { transition: transform .2s; }
+.perfil-botao[aria-expanded="true"] .seta { transform: rotate(180deg); }
+.perfil-menu { padding: var(--espaco-1); background: var(--superficie); border: 1px solid var(--borda); border-radius: var(--raio-campo); box-shadow: var(--sombra-flutuante); }
+.perfil-menu.oculto { display: none; }
+.perfil-item { width: 100%; padding: .625rem var(--espaco-4); border: 0; border-radius: var(--raio-campo); background: transparent; color: var(--texto); font: inherit; text-align: left; cursor: pointer; }
+.perfil-item:hover { background: var(--azul-50); color: var(--azul-700); }
 .avatar { display: inline-flex; align-items: center; justify-content: center; width: 1.75rem; height: 1.75rem; border-radius: 50%; background: var(--azul-100); color: var(--azul-900); font-size: .75rem; font-weight: 700; }
 
 .ico { width: 1.5rem; height: 1.5rem; fill: none; stroke: currentColor; stroke-width: 2; }
@@ -579,6 +588,8 @@ tbody tr:hover { background: var(--azul-50); }
 /* 17. DESKTOP (>= 960px) */
 @media (min-width: 960px) {
     .menu-botao { display: none; }
+    .menu li.perfil { position: relative; }
+    .perfil-menu { position: absolute; top: calc(100% + var(--espaco-2)); right: 0; min-width: 10rem; z-index: 10; }
     .container { width: min(100% - 8rem, var(--largura)); }
     .navbar { flex-direction: row; justify-content: space-between; align-items: center; width: min(100% - 4rem, var(--largura)); margin-inline: auto; padding-inline: 0; }
     .pagina { grid-template-areas: "principal lateral"; grid-template-columns: 2fr 1fr; gap: var(--espaco-6); }

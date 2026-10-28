@@ -45,6 +45,32 @@ document.addEventListener('DOMContentLoaded', function () {
         });
     });
 
+    // Menu do perfil: clicar no nome abre ou fecha a lista com "Sair"; clique fora ou Esc fecha.
+    const botaoPerfil = document.querySelector('.perfil-botao');
+    if (botaoPerfil) {
+        const menuPerfil = document.querySelector('#perfil-menu');
+
+        function abrirPerfil(aberto) {
+            botaoPerfil.setAttribute('aria-expanded', String(aberto));
+            menuPerfil.classList.toggle('oculto', !aberto);
+        }
+
+        botaoPerfil.addEventListener('click', function (evento) {
+            evento.stopPropagation();
+            abrirPerfil(menuPerfil.classList.contains('oculto'));
+        });
+        document.addEventListener('click', function (evento) {
+            if (!evento.target.closest('.perfil')) {
+                abrirPerfil(false);
+            }
+        });
+        document.addEventListener('keydown', function (evento) {
+            if (evento.key === 'Escape') {
+                abrirPerfil(false);
+            }
+        });
+    }
+
     // Menu para dispositivos móveis
     const botaoMenu = document.querySelector('.menu-botao');
     const menu = document.querySelector('#menu');
@@ -329,8 +355,15 @@ document.addEventListener('DOMContentLoaded', function () {
         formularioEntrar.noValidate = true;
         formularioCriar.noValidate = true;
 
-        // Usuário de teste para a apresentação (RA 22015432, senha sos12345).
-        const usuarioDemo = { nome: 'Ana', login: '22015432', senha: 'sos12345' };
+        // Login simulado: qualquer RA de 8 números entra como "Ana"; e-mail usa o primeiro nome do e-mail.
+        const formatoRA = /^\d{8}$/;
+        const formatoEmail = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+        // "leonardo.abbade@puc.br" vira "Leonardo": parte antes do @, até o primeiro . _ - ou +
+        function nomeDoEmail(email) {
+            const primeiro = email.split('@')[0].split(/[._+-]/)[0];
+            return primeiro.charAt(0).toUpperCase() + primeiro.slice(1);
+        }
 
         function lerUsuarios() {
             try {
@@ -375,7 +408,7 @@ document.addEventListener('DOMContentLoaded', function () {
             }
 
             const usuarios = lerUsuarios();
-            const repetido = login === usuarioDemo.login || usuarios.some(function (usuario) {
+            const repetido = usuarios.some(function (usuario) {
                 return usuario.login === login;
             });
             if (repetido) {
@@ -395,23 +428,38 @@ document.addEventListener('DOMContentLoaded', function () {
             mensagemEntrar.textContent = 'Conta criada! Entre com seu RA ou e-mail e a senha.';
         });
 
-        // [3] Entrar: confere RA/e-mail e senha; se der certo, grava o token fixo e o nome.
+        // [3] Entrar: conta criada confere a senha; sem conta, aceita RA de 8 números ou e-mail válido.
         formularioEntrar.addEventListener('submit', function (evento) {
             evento.preventDefault();
             const login = limpar(formularioEntrar.querySelector('#entrar-login').value);
             const senha = formularioEntrar.querySelector('#entrar-senha').value;
+            let nome = '';
 
-            const encontrado = [usuarioDemo].concat(lerUsuarios()).find(function (usuario) {
-                return usuario.login === login && usuario.senha === senha;
+            const conta = lerUsuarios().find(function (usuario) {
+                return usuario.login === login;
             });
-            if (!encontrado) {
-                mensagemEntrar.textContent = 'RA, e-mail ou senha incorretos. Confira e tente de novo.';
+            if (senha === '') {
+                mensagemEntrar.textContent = 'Digite a senha.';
+                return;
+            }
+            if (conta) {
+                if (conta.senha !== senha) {
+                    mensagemEntrar.textContent = 'Senha incorreta. Confira e tente de novo.';
+                    return;
+                }
+                nome = conta.nome;
+            } else if (formatoRA.test(login)) {
+                nome = 'Ana';
+            } else if (formatoEmail.test(login)) {
+                nome = nomeDoEmail(login);
+            } else {
+                mensagemEntrar.textContent = 'Digite um RA com 8 números ou um e-mail válido.';
                 return;
             }
 
             try {
                 localStorage.setItem('token', 'sos-token-simulado');
-                localStorage.setItem('usuarioLogado', encontrado.nome);
+                localStorage.setItem('usuarioLogado', nome);
             } catch (erro) {
                 mensagemEntrar.textContent = 'Não foi possível entrar: o navegador bloqueou o armazenamento.';
                 return;
