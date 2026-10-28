@@ -16,6 +16,7 @@ const prediosPorCampus = {
         { valor: 'H08', nome: 'H08' },
         { valor: 'H09', nome: 'H09' },
         { valor: 'H11', nome: 'H11' },
+        { valor: 'H12', nome: 'H12' },
         { valor: 'H13', nome: 'H13' },
         { valor: 'H14', nome: 'H14' },
         { valor: 'H15', nome: 'H15' },
@@ -103,7 +104,7 @@ function juntarPartes(partes) {
 
 // Confere se o que está salvo é uma lista de chamados com protocolo (texto)
 function ocorrenciasValidas(lista) {
-    // fora das aulas: Array.isArray e typeof conferem o tipo do que veio do localStorage
+    // fora das aulas: Array.isArray e typeof conferem o tipo do que veio do armazenamento
     let valido = Array.isArray(lista);
     if (valido) {
         lista.forEach(function (item) {
@@ -124,16 +125,23 @@ const ocorrenciasExemplo = [
     { protocolo: 'SOS-2026-0142', campus: 'campus-i', predio: 'H15', complemento: '2º andar, banheiro masculino', categoria: 'vazamento', descricao: 'Vazamento na pia do banheiro.', data: '2026-10-18T10:30:00', status: 'Em manutenção' },
     { protocolo: 'SOS-2026-0143', campus: 'campus-i', predio: 'CT-A', complemento: 'Laboratório 3', categoria: 'climatizacao', descricao: 'O ar-condicionado não gela.', data: '2026-10-19T16:45:00', status: 'Aberto' },
     { protocolo: 'SOS-2026-0150', campus: 'campus-i', predio: 'H15', complemento: 'Corredor do 1º andar', categoria: 'iluminacao', descricao: 'A luminária do corredor pisca.', data: '2026-10-22T07:50:00', status: 'Aberto' },
-    { protocolo: 'SOS-2026-0151', campus: 'campus-ii', predio: 'bloco-c', complemento: 'Sala 204', categoria: 'mobiliario', descricao: 'Cadeiras quebradas na sala.', data: '2026-10-23T11:10:00', status: 'Aberto' }
+    { protocolo: 'SOS-2026-0151', campus: 'campus-ii', predio: 'bloco-c', complemento: 'Sala 204', categoria: 'mobiliario', descricao: 'Cadeiras quebradas na sala.', data: '2026-10-23T11:10:00', status: 'Aberto' },
+    { protocolo: 'SOS-2026-0152', campus: 'campus-i', predio: 'H12', complemento: 'Laboratório de informática 2', categoria: 'internet', descricao: 'Os computadores do laboratório estão sem internet.', data: '2026-10-23T15:30:00', status: 'Em análise' },
+    { protocolo: 'SOS-2026-0153', campus: 'campus-i', predio: 'H07', complemento: 'Sala 104', categoria: 'mobiliario', descricao: 'Mesa do professor com o pé quebrado.', data: '2026-10-24T09:00:00', status: 'Aberto' },
+    { protocolo: 'SOS-2026-0154', campus: 'campus-i', predio: 'H13', complemento: 'Sala 08', categoria: 'climatizacao', descricao: 'O ar-condicionado está pingando água no chão.', data: '2026-10-24T13:40:00', status: 'Em manutenção' },
+    { protocolo: 'SOS-2026-0155', campus: 'campus-i', predio: 'bloco-d-i', complemento: 'Ginásio', categoria: 'iluminacao', descricao: 'Metade das luzes do ginásio não acende.', data: '2026-10-25T19:20:00', status: 'Aberto' },
+    { protocolo: 'SOS-2026-0156', campus: 'campus-i', predio: 'H03', complemento: 'Banheiro feminino do térreo', categoria: 'vazamento', descricao: 'A descarga não para de correr água.', data: '2026-10-26T08:10:00', status: 'Em análise' }
 ];
 
-// [4] Grava os exemplos só se ainda não existe nada salvo no navegador
+// [4] Grava os exemplos só se ainda não existe nada salvo nesta visita.
+// Os chamados ficam no sessionStorage: valem enquanto a aba do site está aberta e voltam aos exemplos quando ela é fechada.
 function semearOcorrencias() {
     // try/catch evita erro quando o navegador bloqueia o armazenamento
-    // fora das aulas: try/catch (aceito: o localStorage pode estar bloqueado)
+    // fora das aulas: try/catch (aceito: o armazenamento pode estar bloqueado)
+    // fora das aulas: sessionStorage funciona igual ao localStorage da Aula 15, mas apaga os dados ao fechar a aba
     try {
-        if (localStorage.getItem('ocorrencias') === null) {
-            localStorage.setItem('ocorrencias', JSON.stringify(ocorrenciasExemplo));
+        if (sessionStorage.getItem('ocorrencias') === null) {
+            sessionStorage.setItem('ocorrencias', JSON.stringify(ocorrenciasExemplo));
         }
     } catch (erro) {
         console.log('Não foi possível gravar os chamados de exemplo.');

@@ -25,17 +25,17 @@ document.addEventListener('DOMContentLoaded', function () {
 
     // [3] Centro de cada campus e posição (latitude, longitude) dos prédios, tiradas do OpenStreetMap.
     // A Biblioteca I não está no OpenStreetMap: a posição dela é aproximada, ao norte dos prédios H11 e H13.
-    // Chamados de prédios sem posição ficam no marcador "Outros locais", no centro do campus.
+    // Chamados de prédios sem posição ficam no marcador "Outros locais" (no Campus I, junto ao Complexo CCHSA).
     const campus = {
         'campus-i': {
             centro: [-22.8336, -47.0495],
-            outros: [-22.83457, -47.04794],
+            outros: [-22.83300, -47.04545],
             predios: {
                 'H00': [-22.83281, -47.05034], 'H01': [-22.83340, -47.04991], 'H02': [-22.83213, -47.05006],
                 'H03': [-22.83345, -47.05022], 'H04': [-22.83214, -47.05040], 'H05': [-22.83348, -47.05050],
                 'H06': [-22.83217, -47.05067], 'H07': [-22.83349, -47.05072], 'H08': [-22.83222, -47.05088],
                 'H09': [-22.83342, -47.05113], 'H11': [-22.83363, -47.05168], 'H13': [-22.83387, -47.05185],
-                'H14': [-22.83208, -47.05213], 'H15': [-22.83409, -47.05265],
+                'H12': [-22.83218, -47.05174], 'H14': [-22.83208, -47.05213], 'H15': [-22.83409, -47.05265],
                 'CT-A': [-22.83320, -47.05275], 'CT-B': [-22.83265, -47.05276], 'CT-C': [-22.83232, -47.05283],
                 'bloco-a-i': [-22.83273, -47.04587], 'bloco-b-i': [-22.83279, -47.04573], 'bloco-c-i': [-22.83272, -47.04517],
                 'bloco-d-i': [-22.83354, -47.04509], 'bloco-e-i': [-22.83400, -47.04460], 'bloco-f-i': [-22.83431, -47.04428],
@@ -58,9 +58,9 @@ document.addEventListener('DOMContentLoaded', function () {
         let ocorrencias = [];
 
         // try/catch evita erro quando o navegador bloqueia o armazenamento
-        // fora das aulas: try/catch (aceito: o localStorage pode estar bloqueado)
+        // fora das aulas: try/catch (aceito: o armazenamento pode estar bloqueado)
         try {
-            ocorrencias = JSON.parse(localStorage.getItem('ocorrencias')) || [];
+            ocorrencias = JSON.parse(sessionStorage.getItem('ocorrencias')) || [];
         } catch (erro) {
             ocorrencias = [];
         }

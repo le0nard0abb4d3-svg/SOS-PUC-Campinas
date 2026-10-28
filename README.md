@@ -11,7 +11,7 @@ Público-alvo: alunos, professores e funcionários dos campus. Setor da sociedad
 ## Tecnologias Utilizadas
 
 - HTML5 (semântico), CSS3 (Flexbox, Grid, variáveis CSS, mobile-first) e JavaScript puro
-- `localStorage` para guardar os chamados no navegador
+- `sessionStorage` para guardar os chamados durante a visita: os chamados registrados aparecem em todas as telas e no mapa enquanto a aba está aberta, e voltam aos exemplos quando ela é fechada (`localStorage` só para o login)
 - Sem back-end e sem banco de dados: o escopo desta disciplina é 100% front-end
 - Visual Studio Code, Git e GitHub
 
