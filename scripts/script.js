@@ -172,7 +172,7 @@ document.addEventListener('DOMContentLoaded', function () {
 
             let ocorrencias;
             try {
-                const dados = localStorage.getItem('ocorrencias');
+                const dados = sessionStorage.getItem('ocorrencias');
                 ocorrencias = dados === null ? [] : JSON.parse(dados);
                 if (!ocorrenciasValidas(ocorrencias)) {
                     throw new Error('Dados de ocorrências inválidos.');
@@ -330,7 +330,7 @@ document.addEventListener('DOMContentLoaded', function () {
 
         function carregarChamados() {
             try {
-                const dados = localStorage.getItem('ocorrencias');
+                const dados = sessionStorage.getItem('ocorrencias');
                 const salvos = dados === null ? [] : JSON.parse(dados);
                 if (!ocorrenciasValidas(salvos)) {
                     throw new Error('Dados de ocorrências inválidos.');
@@ -356,12 +356,9 @@ document.addEventListener('DOMContentLoaded', function () {
             evento.preventDefault();
             atualizarChamados();
         });
-        // Atualiza ao voltar à página ou quando outra aba altera o armazenamento.
-        // fora das aulas: eventos pageshow e storage: atualizam a lista ao voltar para a página ou quando outra aba muda os dados
+        // Atualiza ao voltar à página pelo botão Voltar do navegador.
+        // fora das aulas: evento pageshow atualiza a lista ao voltar para a página
         window.addEventListener('pageshow', carregarChamados);
-        window.addEventListener('storage', function (evento) {
-            if (evento.key === 'ocorrencias' || evento.key === null) carregarChamados();
-        });
         carregarChamados();
     }
 
@@ -515,7 +512,7 @@ document.addEventListener('DOMContentLoaded', function () {
         // [1] Procura o protocolo da URL (?protocolo=...) na lista "ocorrencias".
         function buscarOcorrencia(protocolo) {
             try {
-                const lista = JSON.parse(localStorage.getItem('ocorrencias')) || [];
+                const lista = JSON.parse(sessionStorage.getItem('ocorrencias')) || [];
                 let achada;
                 lista.forEach(function (item) {
                     if (!achada && item && typeof item.protocolo === 'string' && item.protocolo.toUpperCase() === protocolo) {
@@ -684,7 +681,7 @@ document.addEventListener('DOMContentLoaded', function () {
 
             // try/catch evita erro quando o navegador bloqueia o armazenamento
             try {
-                ocorrencias = JSON.parse(localStorage.getItem('ocorrencias')) || [];
+                ocorrencias = JSON.parse(sessionStorage.getItem('ocorrencias')) || [];
             } catch (erro) {
                 ocorrencias = [];
             }
@@ -901,7 +898,7 @@ document.addEventListener('DOMContentLoaded', function () {
 
             // Ler e gravar pode falhar se o armazenamento estiver bloqueado ou cheio.
             try {
-                const dadosSalvos = localStorage.getItem('ocorrencias');
+                const dadosSalvos = sessionStorage.getItem('ocorrencias');
                 const ocorrencias = dadosSalvos === null ? [] : JSON.parse(dadosSalvos);
 
                 // Não substitui dados existentes caso estejam em um formato inesperado.
@@ -923,8 +920,8 @@ document.addEventListener('DOMContentLoaded', function () {
                 };
 
                 ocorrencias.push(novaOcorrencia);
-                // JSON transforma a lista em texto para guardar no localStorage.
-                localStorage.setItem('ocorrencias', JSON.stringify(ocorrencias));
+                // JSON transforma a lista em texto para guardar no sessionStorage.
+                sessionStorage.setItem('ocorrencias', JSON.stringify(ocorrencias));
             } catch (erro) {
                 window.alert('Não foi possível salvar a ocorrência neste navegador. Seus campos foram mantidos. Tente novamente.');
                 return;
