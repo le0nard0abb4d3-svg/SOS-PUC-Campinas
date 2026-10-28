@@ -8,7 +8,8 @@
 /* 2. BASE */
 * { box-sizing: border-box; }
 html, body { margin: 0; padding: 0; }
-body { font-family: var(--fonte); line-height: 1.5; color: var(--texto); background: var(--fundo); }
+/* fora das aulas: radial-gradient desenha as manchas do fundo; background-attachment: fixed as mantém paradas ao rolar */
+body { font-family: var(--fonte); line-height: 1.5; color: var(--texto); background: var(--manchas), var(--fundo); background-attachment: fixed; }
 img { max-width: 100%; height: auto; display: block; }
 a { color: var(--azul-700); text-decoration: none; }
 a:hover { text-decoration: underline; }
@@ -273,7 +274,7 @@ tbody tr:hover { background: var(--azul-50); }
 
 /* 15. FORMAS LATERAIS: <main class="com-formas"> + <span class="forma azul f-pag-dir" aria-hidden="true"> como filhos diretos do <main>
    Tamanhos e posições medidos no Figma ("Mapa dos campus"): toda forma é pílula e sai pela borda da tela. */
-.com-formas { position: relative; z-index: 0; overflow-x: hidden; background: var(--superficie); } /* z-index 0 cria o contexto: a forma (z-index -1) fica atrás do conteúdo */
+.com-formas { position: relative; z-index: 0; overflow-x: hidden; background: var(--manchas), var(--superficie); background-attachment: fixed; } /* z-index 0 cria o contexto: a forma (z-index -1) fica atrás do conteúdo */
 /* fora das aulas: pointer-events: none deixa o clique passar pela forma decorativa (position e z-index: formas do Figma) */
 .forma { position: absolute; z-index: -1; border-radius: var(--raio-pilula); pointer-events: none; }
 .forma.azul { background: var(--azul-500); }
