@@ -94,7 +94,7 @@ Em desenvolvimento — 3ª entrega (front-end funcional).
 
 ## Mapa geográfico gratuito — entrega 3
 
-A página `pages/mapa.html` usa Leaflet 1.9.4 e imagens do OpenStreetMap para mostrar a localização dos campus I e II em 2D. Não exige chave, conta Google Cloud, cartão ou faturamento. O carregamento da biblioteca e das imagens requer internet.
+A página `pages/mapa.html` usa Leaflet 1.9.4 e imagens do OpenStreetMap França para mostrar a localização dos campus I e II em 2D. Não exige chave, conta Google Cloud, cartão ou faturamento. O carregamento da biblioteca e das imagens requer internet.
 
 - As abas dos campus centralizam o mapa e atualizam a lista de chamados existente.
 - Há zoom, arraste, marcadores dos dois campus e um botão para centralizar novamente.
@@ -102,7 +102,7 @@ A página `pages/mapa.html` usa Leaflet 1.9.4 e imagens do OpenStreetMap para mo
 - O esquema ilustrativo mantém a seleção de prédio, os filtros e os chamados.
 - Se a biblioteca ou as imagens falharem, há mensagem de orientação e o esquema continua utilizável.
 
-Execute por HTTP, por exemplo com Live Server, para enviar o Referer exigido pelo serviço de imagens. A atribuição OpenStreetMap permanece visível. O serviço público tem capacidade limitada e não oferece garantia de disponibilidade; não foram adicionados downloads em massa ou recursos offline.
+As imagens do OpenStreetMap França funcionam tanto pelo Live Server quanto abrindo o arquivo direto da pasta; o servidor do próprio OpenStreetMap bloqueia páginas abertas como arquivo (file://), por isso não é usado. As atribuições do OpenStreetMap permanecem visíveis. O serviço gratuito tem capacidade limitada e não oferece garantia de disponibilidade; não foram adicionados downloads em massa ou recursos offline.
 
 O código usa funções, objetos, condicionais, `querySelector`, `createElement`, `textContent`, `appendChild` e `addEventListener`, como nas aulas 11–13. Os métodos `L.map`, `L.tileLayer`, `L.marker`, `setView`, `bindPopup` e `.on` pertencem à biblioteca externa e ficam isolados em `scripts/mapa-geografico.js`. O layout responsivo usa CSS conforme a aula 10.
 

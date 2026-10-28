@@ -27,9 +27,11 @@ document.addEventListener('DOMContentLoaded', function () {
     }
 
     const mapa = L.map('mapa-geografico', { scrollWheelZoom: false });
-    const imagens = L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
+    // Imagens do OpenStreetMap França: gratuitas, sem chave e funcionam mesmo abrindo o arquivo direto
+    // da pasta. O servidor principal (tile.openstreetmap.org) bloqueia páginas abertas como arquivo (file://).
+    const imagens = L.tileLayer('https://{s}.tile.openstreetmap.fr/osmfr/{z}/{x}/{y}.png', {
         maxZoom: 19,
-        attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'
+        attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors, imagens <a href="https://www.openstreetmap.fr">OpenStreetMap France</a>'
     });
     imagens.on('tileerror', function () {
         mensagem.textContent = 'Algumas partes do mapa não carregaram. Verifique a conexão ou consulte o esquema abaixo.';
