@@ -84,10 +84,34 @@ const nomesLegiveis = {
     iluminacao: 'Iluminação', vazamento: 'Vazamento', equipamento: 'Equipamento',
     climatizacao: 'Climatização', internet: 'Internet', mobiliario: 'Mobiliário'
 };
-for (const campus in prediosPorCampus) {
-    prediosPorCampus[campus].forEach(function (predio) {
-        nomesLegiveis[predio.valor] = predio.nome;
+function registrarNome(predio) {
+    nomesLegiveis[predio.valor] = predio.nome;
+}
+prediosPorCampus['campus-i'].forEach(registrarNome);
+prediosPorCampus['campus-ii'].forEach(registrarNome);
+
+// Junta só as partes preenchidas com " · " (ex.: campus, prédio e complemento do local)
+function juntarPartes(partes) {
+    let texto = '';
+    partes.forEach(function (parte) {
+        if (parte) {
+            texto += (texto === '' ? '' : ' · ') + parte;
+        }
     });
+    return texto;
+}
+
+// Confere se o que está salvo é uma lista de chamados com protocolo (texto)
+function ocorrenciasValidas(lista) {
+    let valido = Array.isArray(lista);
+    if (valido) {
+        lista.forEach(function (item) {
+            if (!item || typeof item.protocolo !== 'string') {
+                valido = false;
+            }
+        });
+    }
+    return valido;
 }
 
 // [3] Chamados de exemplo: aparecem na primeira visita, para as telas não ficarem vazias

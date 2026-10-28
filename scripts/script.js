@@ -112,19 +112,19 @@ document.addEventListener('DOMContentLoaded', function () {
         buscaProtocolo.noValidate = true;
 
         function mostrarMensagemBusca(texto) {
-            resultado.hidden = true;
+            resultado.classList.add('oculto');
             mensagemBusca.textContent = texto;
-            mensagemBusca.hidden = false;
+            mensagemBusca.classList.remove('oculto');
         }
 
         function exibirOcorrencia(ocorrencia) {
             // Usa texto para impedir que os dados salvos sejam interpretados como HTML.
             document.querySelector('#resultado-protocolo').textContent = ocorrencia.protocolo;
             document.querySelector('#resultado-categoria').textContent = nomesLegiveis[ocorrencia.categoria] || ocorrencia.categoria;
-            document.querySelector('#resultado-local').textContent = [
+            document.querySelector('#resultado-local').textContent = juntarPartes([
                 nomesLegiveis[ocorrencia.campus] || ocorrencia.campus,
                 nomesLegiveis[ocorrencia.predio] || ocorrencia.predio
-            ].filter(Boolean).join(' · ');
+            ]);
 
             const selo = document.querySelector('#resultado-status');
             const classesStatus = {
@@ -146,8 +146,8 @@ document.addEventListener('DOMContentLoaded', function () {
                 });
                 dataResultado.dateTime = data.toISOString();
             }
-            mensagemBusca.hidden = true;
-            resultado.hidden = false;
+            mensagemBusca.classList.add('oculto');
+            resultado.classList.remove('oculto');
         }
 
         function buscarProtocolo() {
@@ -166,9 +166,7 @@ document.addEventListener('DOMContentLoaded', function () {
             try {
                 const dados = localStorage.getItem('ocorrencias');
                 ocorrencias = dados === null ? [] : JSON.parse(dados);
-                if (!Array.isArray(ocorrencias) || ocorrencias.some(function (item) {
-                    return !item || typeof item.protocolo !== 'string';
-                })) {
+                if (!ocorrenciasValidas(ocorrencias)) {
                     throw new Error('Dados de ocorrências inválidos.');
                 }
             } catch (erro) {
@@ -176,8 +174,11 @@ document.addEventListener('DOMContentLoaded', function () {
                 return;
             }
 
-            const encontrada = ocorrencias.find(function (ocorrencia) {
-                return ocorrencia.protocolo.trim().toUpperCase() === protocolo;
+            let encontrada;
+            ocorrencias.forEach(function (ocorrencia) {
+                if (!encontrada && ocorrencia.protocolo.trim().toUpperCase() === protocolo) {
+                    encontrada = ocorrencia;
+                }
             });
             if (encontrada) {
                 exibirOcorrencia(encontrada);
@@ -240,7 +241,7 @@ document.addEventListener('DOMContentLoaded', function () {
             const card = modeloCard.cloneNode(true);
             const linha = modeloLinha.cloneNode(true);
             linha.removeAttribute('id');
-            const local = [nomeLegivel(ocorrencia.campus), nomeLegivel(ocorrencia.predio), ocorrencia.complemento].filter(Boolean).join(' · ');
+            const local = juntarPartes([nomeLegivel(ocorrencia.campus), nomeLegivel(ocorrencia.predio), ocorrencia.complemento]);
             const categoria = nomeLegivel(ocorrencia.categoria);
             const data = new Date(ocorrencia.data);
             const dataFormatada = Number.isNaN(data.getTime()) ? 'Data não informada' : data.toLocaleString('pt-BR', {
@@ -263,44 +264,53 @@ document.addEventListener('DOMContentLoaded', function () {
             celulas[2].textContent = categoria;
             celulas[4].textContent = dataFormatada;
 
-            for (const elemento of [card, linha]) {
+            [card, linha].forEach(function (elemento) {
                 const selo = elemento.querySelector('.selo');
                 selo.textContent = ocorrencia.status;
                 selo.className = 'selo ' + (classesStatus[normalizar(ocorrencia.status)] || 'invalido');
                 const link = elemento.querySelector('.seta');
                 link.setAttribute('href', 'chamado.html?protocolo=' + encodeURIComponent(ocorrencia.protocolo));
                 link.setAttribute('aria-label', 'Ver chamado ' + ocorrencia.protocolo);
-            }
+            });
             lista.appendChild(card);
             tabela.appendChild(linha);
         }
 
         function atualizarChamados() {
             const termo = normalizar(busca.value);
-            const encontrados = ocorrencias.filter(function (ocorrencia) {
+            const encontrados = [];
+            ocorrencias.forEach(function (ocorrencia) {
                 const texto = [ocorrencia.protocolo, nomeLegivel(ocorrencia.campus), nomeLegivel(ocorrencia.predio), ocorrencia.complemento].join(' ');
-                return normalizar(texto).includes(termo);
+                if (normalizar(texto).includes(termo)) {
+                    encontrados.push(ocorrencia);
+                }
             });
 
             filtros.forEach(function (filtro, indice) {
                 const grupo = grupos[indice];
-                const quantidade = encontrados.filter(function (ocorrencia) {
-                    return grupo === 'todos' || grupoStatus(ocorrencia.status) === grupo;
-                }).length;
+                let quantidade = 0;
+                encontrados.forEach(function (ocorrencia) {
+                    if (grupo === 'todos' || grupoStatus(ocorrencia.status) === grupo) {
+                        quantidade++;
+                    }
+                });
                 filtro.querySelector('.num').textContent = quantidade;
                 filtro.classList.toggle('ativo', grupo === filtroAtual);
                 if (grupo === filtroAtual) filtro.setAttribute('aria-current', 'true');
                 else filtro.removeAttribute('aria-current');
             });
 
-            const exibidos = encontrados.filter(function (ocorrencia) {
-                return filtroAtual === 'todos' || grupoStatus(ocorrencia.status) === filtroAtual;
+            const exibidos = [];
+            encontrados.forEach(function (ocorrencia) {
+                if (filtroAtual === 'todos' || grupoStatus(ocorrencia.status) === filtroAtual) {
+                    exibidos.push(ocorrencia);
+                }
             });
             lista.innerHTML = ''; // limpa a lista antes de montar (sem texto do usuário)
             tabela.innerHTML = '';
             exibidos.forEach(preencherChamado);
             total.textContent = 'Mostrando ' + exibidos.length + ' de ' + ocorrencias.length + ' chamados.';
-            mensagem.hidden = exibidos.length > 0;
+            mensagem.classList.toggle('oculto', exibidos.length > 0);
             if (erroLeitura) mensagem.textContent = 'Não foi possível carregar os chamados salvos neste navegador.';
             else if (ocorrencias.length === 0) mensagem.textContent = 'Nenhum chamado foi registrado.';
             else mensagem.textContent = 'Nenhum chamado encontrado para os filtros ou a pesquisa.';
@@ -310,9 +320,7 @@ document.addEventListener('DOMContentLoaded', function () {
             try {
                 const dados = localStorage.getItem('ocorrencias');
                 const salvos = dados === null ? [] : JSON.parse(dados);
-                if (!Array.isArray(salvos) || salvos.some(function (item) {
-                    return !item || typeof item.protocolo !== 'string';
-                })) {
+                if (!ocorrenciasValidas(salvos)) {
                     throw new Error('Dados de ocorrências inválidos.');
                 }
                 ocorrencias = salvos;
@@ -408,8 +416,11 @@ document.addEventListener('DOMContentLoaded', function () {
             }
 
             const usuarios = lerUsuarios();
-            const repetido = usuarios.some(function (usuario) {
-                return usuario.login === login;
+            let repetido = false;
+            usuarios.forEach(function (usuario) {
+                if (usuario.login === login) {
+                    repetido = true;
+                }
             });
             if (repetido) {
                 mensagemCriar.textContent = 'Já existe uma conta com esse RA ou e-mail.';
@@ -435,8 +446,11 @@ document.addEventListener('DOMContentLoaded', function () {
             const senha = formularioEntrar.querySelector('#entrar-senha').value;
             let nome = '';
 
-            const conta = lerUsuarios().find(function (usuario) {
-                return usuario.login === login;
+            let conta;
+            lerUsuarios().forEach(function (usuario) {
+                if (!conta && usuario.login === login) {
+                    conta = usuario;
+                }
             });
             if (senha === '') {
                 mensagemEntrar.textContent = 'Digite a senha.';
@@ -489,9 +503,13 @@ document.addEventListener('DOMContentLoaded', function () {
         function buscarOcorrencia(protocolo) {
             try {
                 const lista = JSON.parse(localStorage.getItem('ocorrencias')) || [];
-                return lista.find(function (item) {
-                    return item && typeof item.protocolo === 'string' && item.protocolo.toUpperCase() === protocolo;
+                let achada;
+                lista.forEach(function (item) {
+                    if (!achada && item && typeof item.protocolo === 'string' && item.protocolo.toUpperCase() === protocolo) {
+                        achada = item;
+                    }
                 });
+                return achada;
             } catch (erro) {
                 return undefined;
             }
@@ -505,7 +523,8 @@ document.addEventListener('DOMContentLoaded', function () {
             const lista = document.querySelector('#chamado-andamento');
             lista.innerHTML = ''; // limpa a lista antes de montar (sem texto do usuário)
 
-            for (let i = passos.length - 1; i >= 0; i--) {
+            passos.forEach(function (passo, posicao) {
+                const i = passos.length - 1 - posicao; // do mais novo para o mais antigo
                 const item = document.createElement('li');
                 const titulo = document.createElement('strong');
                 const detalhe = document.createElement('span');
@@ -518,7 +537,7 @@ document.addEventListener('DOMContentLoaded', function () {
                 item.appendChild(titulo);
                 item.appendChild(detalhe);
                 lista.appendChild(item);
-            }
+            });
         }
 
         const protocolo = (new URLSearchParams(window.location.search).get('protocolo') || '').trim().toUpperCase();
@@ -548,11 +567,11 @@ document.addEventListener('DOMContentLoaded', function () {
             document.querySelector('#chamado-descricao').textContent = ocorrencia.descricao;
             // As fotos ainda não são guardadas no navegador: só o texto de exemplo do Figma.
             document.querySelector('#chamado-foto').textContent = ocorrencia.foto ? 'Foto enviada' : 'Sem foto';
-            document.querySelector('#chamado-local').textContent = [
+            document.querySelector('#chamado-local').textContent = juntarPartes([
                 nomesLegiveis[ocorrencia.campus] || ocorrencia.campus,
                 nomesLegiveis[ocorrencia.predio] || ocorrencia.predio,
                 ocorrencia.complemento
-            ].filter(Boolean).join(' · ');
+            ]);
             document.querySelector('#chamado-categoria').textContent = categoria;
             document.querySelector('#chamado-data').textContent = dataFormatada;
             montarAndamento(ocorrencia, dataFormatada);
@@ -817,7 +836,7 @@ document.addEventListener('DOMContentLoaded', function () {
             let maiorNumero = 0;
 
             // Usa o maior número já salvo para continuar a sequência após recarregar.
-            for (const ocorrencia of ocorrencias) {
+            ocorrencias.forEach(function (ocorrencia) {
                 const partes = /^SOS-2026-(\d{4,})$/.exec(ocorrencia.protocolo);
                 if (partes) {
                     const numero = Number(partes[1]);
@@ -825,7 +844,7 @@ document.addEventListener('DOMContentLoaded', function () {
                         maiorNumero = numero;
                     }
                 }
-            }
+            });
 
             return 'SOS-2026-' + String(maiorNumero + 1).padStart(4, '0');
         }
@@ -870,9 +889,7 @@ document.addEventListener('DOMContentLoaded', function () {
                 const ocorrencias = dadosSalvos === null ? [] : JSON.parse(dadosSalvos);
 
                 // Não substitui dados existentes caso estejam em um formato inesperado.
-                if (!Array.isArray(ocorrencias) || ocorrencias.some(function (item) {
-                    return !item || typeof item.protocolo !== 'string';
-                })) {
+                if (!ocorrenciasValidas(ocorrencias)) {
                     throw new Error('Dados de ocorrências inválidos.');
                 }
 

@@ -19,7 +19,7 @@ document.addEventListener('DOMContentLoaded', function () {
     if (typeof L === 'undefined') {
         mensagem.textContent = 'Não foi possível carregar o mapa. Verifique sua conexão. O esquema de prédios e os chamados continuam disponíveis abaixo.';
         centralizar.disabled = true;
-        document.querySelector('#mapa-geografico').hidden = true;
+        document.querySelector('#mapa-geografico').classList.add('oculto');
         return;
     }
 

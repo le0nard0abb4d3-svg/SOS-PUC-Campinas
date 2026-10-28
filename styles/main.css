@@ -122,6 +122,7 @@ input[type="radio"], input[type="checkbox"] { width: auto; accent-color: var(--a
 .campos { display: grid; gap: 0 var(--espaco-4); } /* vários .campo lado a lado no desktop */
 .ajuda, .erro-campo { margin: var(--espaco-1) 0 0; font-size: .875rem; }
 .ajuda { color: var(--texto-2); }
+.ajuda.oculto { display: none; }
 
 /* categoria/campus: <label class="opcao"><input type="radio"> Iluminação</label> dentro de .opcoes */
 .opcoes { display: grid; grid-template-columns: repeat(2, 1fr); gap: var(--espaco-2); }
@@ -400,6 +401,7 @@ tbody tr:hover { background: var(--azul-50); }
 .pag-acompanhar #mensagem-busca { margin-top: var(--espaco-3); font-size: 1rem; }
 .resultado-grade { display: grid; gap: var(--espaco-6); padding-block: var(--espaco-6); }
 .resultado { padding: var(--espaco-8); }
+.resultado.oculto { display: none; }
 .resultado-topo { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--espaco-2); }
 .resultado-topo .rotulo { flex-basis: 100%; text-transform: uppercase; letter-spacing: .8px; }
 .resultado-topo h2 { margin: 0; font-size: 1.75rem; }
@@ -645,7 +647,7 @@ tbody tr:hover { background: var(--azul-50); }
 /* Mapa Leaflet: largura fluida e altura adaptada ao celular (Aula 10). */
 .painel-mapa-geografico { margin-bottom: var(--espaco-6); min-width: 0; }
 .mapa-geografico { width: 100%; height: 28rem; margin-block: var(--espaco-4); z-index: 0; }
-.mapa-geografico[hidden] { display: none; }
+.mapa-geografico.oculto { display: none; }
 @media (max-width: 40rem) {
     .mapa-geografico { height: 22rem; }
 }
