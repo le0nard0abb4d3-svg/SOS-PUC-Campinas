@@ -575,8 +575,9 @@ document.addEventListener('DOMContentLoaded', function () {
                 day: '2-digit', month: 'short', year: 'numeric'
             }) : 'data não informada';
             document.querySelector('#chamado-descricao').textContent = ocorrencia.descricao;
-            // As fotos ainda não são guardadas no navegador: só o texto de exemplo do Figma.
-            document.querySelector('#chamado-foto').textContent = ocorrencia.foto ? 'Foto enviada' : 'Sem foto';
+            // Chamados antigos podem não ter o campo fotos (fica undefined).
+            const nomesFotos = ocorrencia.fotos || [];
+            document.querySelector('#chamado-foto').textContent = nomesFotos.length > 0 ? nomesFotos.join(', ') : 'Sem foto';
             document.querySelector('#chamado-local').textContent = juntarPartes([
                 nomesLegiveis[ocorrencia.campus] || ocorrencia.campus,
                 nomesLegiveis[ocorrencia.predio] || ocorrencia.predio,
@@ -599,6 +600,8 @@ document.addEventListener('DOMContentLoaded', function () {
         const descricao = formulario.querySelector('#descricao');
         const contador = formulario.querySelector('.contador');
         const fotos = formulario.querySelector('#fotos');
+        const caixaFotos = formulario.querySelector('#fotos-escolhidas');
+        const listaFotos = formulario.querySelector('#lista-fotos');
         const paineis = formulario.querySelectorAll('.painel');
         // fora das aulas: atributos data-* (data-etapa) guardam o número da etapa no HTML; o JavaScript lê com dataset
         const indicadores = document.querySelectorAll('.etapas [data-etapa], .pontos [data-etapa], .barra-etapas [data-etapa]');
@@ -820,11 +823,63 @@ document.addEventListener('DOMContentLoaded', function () {
         descricao.addEventListener('input', atualizarContador);
         atualizarContador();
 
+        // Escreve o tamanho em KB ou MB com uma casa decimal.
+        function formatarTamanho(bytes) {
+            if (bytes >= 1024 * 1024) {
+                return (bytes / (1024 * 1024)).toFixed(1).replace('.', ',') + ' MB';
+            }
+            return (bytes / 1024).toFixed(1).replace('.', ',') + ' KB';
+        }
+
+        function esvaziarListaFotos() {
+            listaFotos.textContent = '';
+            caixaFotos.classList.add('oculto');
+        }
+
+        function montarListaFotos() {
+            listaFotos.textContent = '';
+            let numero = 0;
+            // fora das aulas: for...of percorre fotos.files, a lista de arquivos do input (ela não tem forEach)
+            for (const foto of fotos.files) {
+                numero++;
+                const item = document.createElement('li');
+                const miniatura = document.createElement('span');
+                const texto = document.createElement('div');
+                const nome = document.createElement('strong');
+                const detalhe = document.createElement('p');
+
+                miniatura.className = 'miniatura';
+                miniatura.setAttribute('aria-hidden', 'true');
+                // O ícone é fixo no código; só o nome e o tamanho vêm do arquivo (textContent).
+                miniatura.innerHTML = '<svg class="ico" viewBox="0 0 24 24"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg>';
+                nome.textContent = foto.name;
+                detalhe.className = 'pequeno';
+                detalhe.textContent = formatarTamanho(foto.size) + ' · foto ' + numero + ' de ' + fotos.files.length;
+
+                texto.appendChild(nome);
+                texto.appendChild(detalhe);
+                item.appendChild(miniatura);
+                item.appendChild(texto);
+                listaFotos.appendChild(item);
+            }
+            caixaFotos.classList.toggle('oculto', fotos.files.length === 0);
+        }
+
         fotos.addEventListener('change', function () {
-            if (!validarFotos()) {
+            if (validarFotos()) {
+                montarListaFotos();
+            } else {
                 // Descarta a seleção incorreta para permitir escolher novamente.
                 fotos.value = '';
+                esvaziarListaFotos();
             }
+        });
+
+        // Não dá para tirar um arquivo só da seleção: o botão apaga todas.
+        formulario.querySelector('#remover-fotos').addEventListener('click', function () {
+            fotos.value = '';
+            esvaziarListaFotos();
+            limparErros();
         });
 
         // Inclui os botões Próximo e Voltar, os pontos e a navegação lateral.
@@ -908,6 +963,13 @@ document.addEventListener('DOMContentLoaded', function () {
 
                 protocolo = gerarProtocolo(ocorrencias);
 
+                // Só os nomes das fotos ficam guardados.
+                const nomesFotos = [];
+                // fora das aulas: for...of percorre fotos.files, a lista de arquivos do input (ela não tem forEach)
+                for (const foto of fotos.files) {
+                    nomesFotos.push(foto.name);
+                }
+
                 novaOcorrencia = {
                     protocolo: protocolo,
                     campus: formulario.querySelector('[name="campus"]:checked').value,
@@ -916,7 +978,8 @@ document.addEventListener('DOMContentLoaded', function () {
                     categoria: formulario.querySelector('[name="categoria"]:checked').value,
                     descricao: descricao.value.trim(),
                     data: new Date().toISOString(),
-                    status: 'Aberto'
+                    status: 'Aberto',
+                    fotos: nomesFotos
                 };
 
                 ocorrencias.push(novaOcorrencia);
@@ -933,6 +996,7 @@ document.addEventListener('DOMContentLoaded', function () {
 
         function limparFormulario() {
             formulario.reset();
+            esvaziarListaFotos();
             carregarPredios('');
             limparErros();
             atualizarOpcoes();
