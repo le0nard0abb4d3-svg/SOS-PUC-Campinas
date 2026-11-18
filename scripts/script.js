@@ -575,9 +575,29 @@ document.addEventListener('DOMContentLoaded', function () {
                 day: '2-digit', month: 'short', year: 'numeric'
             }) : 'data não informada';
             document.querySelector('#chamado-descricao').textContent = ocorrencia.descricao;
-            // Chamados antigos podem não ter o campo fotos (fica undefined).
-            const nomesFotos = ocorrencia.fotos || [];
-            document.querySelector('#chamado-foto').textContent = nomesFotos.length > 0 ? nomesFotos.join(', ') : 'Sem foto';
+            // Fotos: cada item é { nome, dados }; chamados antigos podem ter só o nome (texto) ou nem ter o campo.
+            // fora das aulas: Array.isArray confere o tipo do que veio do armazenamento
+            const fotosChamado = Array.isArray(ocorrencia.fotos) ? ocorrencia.fotos : [];
+            const listaFotosChamado = document.querySelector('#chamado-fotos');
+            listaFotosChamado.textContent = '';
+            fotosChamado.forEach(function (foto, posicao) {
+                const item = document.createElement('li');
+                const legenda = document.createElement('span');
+                const nomeFoto = typeof foto === 'string' ? foto : String(foto && foto.nome);
+
+                // Só mostra a imagem quando existe o data URL guardado; senão, só o nome.
+                if (foto && typeof foto.dados === 'string') {
+                    const imagemFoto = document.createElement('img');
+                    imagemFoto.src = foto.dados;
+                    imagemFoto.alt = 'Foto ' + (posicao + 1) + ' do chamado';
+                    item.appendChild(imagemFoto);
+                }
+                legenda.textContent = nomeFoto;
+                item.appendChild(legenda);
+                listaFotosChamado.appendChild(item);
+            });
+            document.querySelector('#chamado-sem-foto').classList.toggle('oculto', fotosChamado.length > 0);
+            listaFotosChamado.classList.toggle('oculto', fotosChamado.length === 0);
             document.querySelector('#chamado-local').textContent = juntarPartes([
                 nomesLegiveis[ocorrencia.campus] || ocorrencia.campus,
                 nomesLegiveis[ocorrencia.predio] || ocorrencia.predio,
@@ -831,17 +851,78 @@ document.addEventListener('DOMContentLoaded', function () {
             return (bytes / 1024).toFixed(1).replace('.', ',') + ' KB';
         }
 
+        // Fotos já reduzidas (nome + data URL). Cada seleção nova ganha um número, para ignorar respostas de seleções antigas.
+        let fotosProntas = [];
+        let fotosPendentes = 0;
+        let numeroSelecao = 0;
+
         function esvaziarListaFotos() {
+            numeroSelecao++;
+            fotosProntas = [];
+            fotosPendentes = 0;
             listaFotos.textContent = '';
             caixaFotos.classList.add('oculto');
         }
 
+        // fora das aulas: Image, canvas e URL.createObjectURL leem o arquivo e reduzem a foto (lado maior de 1000 px, JPEG 75%),
+        // porque o sessionStorage guarda só uns 5 MB e uma foto de celular tem vários MB
+        function reduzirFoto(foto, numero, miniatura) {
+            const selecao = numeroSelecao;
+            const url = URL.createObjectURL(foto);
+            const imagem = new Image();
+
+            imagem.onload = function () {
+                URL.revokeObjectURL(url);
+                if (selecao !== numeroSelecao) {
+                    return;
+                }
+                const maior = Math.max(imagem.naturalWidth, imagem.naturalHeight);
+                // Foto pequena não é ampliada.
+                const escala = maior > 1000 ? 1000 / maior : 1;
+                const tela = document.createElement('canvas');
+                tela.width = Math.round(imagem.naturalWidth * escala);
+                tela.height = Math.round(imagem.naturalHeight * escala);
+                const contexto = tela.getContext('2d');
+                // Fundo branco: o JPEG não tem transparência (PNG).
+                contexto.fillStyle = '#ffffff';
+                contexto.fillRect(0, 0, tela.width, tela.height);
+                contexto.drawImage(imagem, 0, 0, tela.width, tela.height);
+                const dados = tela.toDataURL('image/jpeg', 0.75);
+
+                fotosProntas[numero - 1] = { nome: foto.name, dados: dados };
+                fotosPendentes--;
+
+                // Troca o ícone da câmera pela prévia.
+                const previa = document.createElement('img');
+                previa.src = dados;
+                previa.alt = 'Prévia da foto ' + numero;
+                miniatura.textContent = '';
+                miniatura.appendChild(previa);
+            };
+
+            imagem.onerror = function () {
+                URL.revokeObjectURL(url);
+                if (selecao !== numeroSelecao) {
+                    return;
+                }
+                fotos.value = '';
+                esvaziarListaFotos();
+                mostrarErro('O arquivo ' + foto.name + ' não é uma imagem válida.', fotos, 3);
+            };
+
+            imagem.src = url;
+        }
+
         function montarListaFotos() {
-            listaFotos.textContent = '';
-            let numero = 0;
+            esvaziarListaFotos();
+            const selecionadas = [];
             // fora das aulas: for...of percorre fotos.files, a lista de arquivos do input (ela não tem forEach)
             for (const foto of fotos.files) {
-                numero++;
+                selecionadas.push(foto);
+            }
+
+            selecionadas.forEach(function (foto, posicao) {
+                const numero = posicao + 1;
                 const item = document.createElement('li');
                 const miniatura = document.createElement('span');
                 const texto = document.createElement('div');
@@ -849,20 +930,22 @@ document.addEventListener('DOMContentLoaded', function () {
                 const detalhe = document.createElement('p');
 
                 miniatura.className = 'miniatura';
-                miniatura.setAttribute('aria-hidden', 'true');
-                // O ícone é fixo no código; só o nome e o tamanho vêm do arquivo (textContent).
-                miniatura.innerHTML = '<svg class="ico" viewBox="0 0 24 24"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg>';
+                // O ícone é fixo no código e vale até a prévia ficar pronta; só o nome e o tamanho vêm do arquivo (textContent).
+                miniatura.innerHTML = '<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg>';
                 nome.textContent = foto.name;
                 detalhe.className = 'pequeno';
-                detalhe.textContent = formatarTamanho(foto.size) + ' · foto ' + numero + ' de ' + fotos.files.length;
+                detalhe.textContent = formatarTamanho(foto.size) + ' · foto ' + numero + ' de ' + selecionadas.length;
 
                 texto.appendChild(nome);
                 texto.appendChild(detalhe);
                 item.appendChild(miniatura);
                 item.appendChild(texto);
                 listaFotos.appendChild(item);
-            }
-            caixaFotos.classList.toggle('oculto', fotos.files.length === 0);
+
+                fotosPendentes++;
+                reduzirFoto(foto, numero, miniatura);
+            });
+            caixaFotos.classList.toggle('oculto', selecionadas.length === 0);
         }
 
         fotos.addEventListener('change', function () {
@@ -963,13 +1046,6 @@ document.addEventListener('DOMContentLoaded', function () {
 
                 protocolo = gerarProtocolo(ocorrencias);
 
-                // Só os nomes das fotos ficam guardados.
-                const nomesFotos = [];
-                // fora das aulas: for...of percorre fotos.files, a lista de arquivos do input (ela não tem forEach)
-                for (const foto of fotos.files) {
-                    nomesFotos.push(foto.name);
-                }
-
                 novaOcorrencia = {
                     protocolo: protocolo,
                     campus: formulario.querySelector('[name="campus"]:checked').value,
@@ -979,14 +1055,20 @@ document.addEventListener('DOMContentLoaded', function () {
                     descricao: descricao.value.trim(),
                     data: new Date().toISOString(),
                     status: 'Aberto',
-                    fotos: nomesFotos
+                    // Cada foto guarda o nome e a imagem reduzida (data URL); com back-end, o upload entraria no lugar.
+                    fotos: fotosProntas
                 };
 
                 ocorrencias.push(novaOcorrencia);
                 // JSON transforma a lista em texto para guardar no sessionStorage.
                 sessionStorage.setItem('ocorrencias', JSON.stringify(ocorrencias));
             } catch (erro) {
-                window.alert('Não foi possível salvar a ocorrência neste navegador. Seus campos foram mantidos. Tente novamente.');
+                // fora das aulas: o nome QuotaExceededError diz que o sessionStorage encheu (as fotos ocupam espaço)
+                if (erro.name === 'QuotaExceededError') {
+                    window.alert('Não foi possível guardar as fotos: o espaço do navegador acabou. Remova algumas fotos e tente de novo.');
+                } else {
+                    window.alert('Não foi possível salvar a ocorrência neste navegador. Seus campos foram mantidos. Tente novamente.');
+                }
                 return;
             }
 
@@ -1008,6 +1090,11 @@ document.addEventListener('DOMContentLoaded', function () {
         formulario.addEventListener('submit', function (evento) {
             evento.preventDefault();
             if (validarLocal() && validarProblema() && validarFotos()) {
+                // As fotos são reduzidas aos poucos: só registra quando todas terminarem.
+                if (fotosPendentes > 0) {
+                    mostrarErro('Aguarde as fotos terminarem de carregar.', fotos, 3);
+                    return;
+                }
                 salvarOcorrencia();
             }
         });

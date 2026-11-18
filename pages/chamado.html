@@ -80,10 +80,12 @@
                     <article class="card">
                         <h2>Descrição</h2>
                         <p id="chamado-descricao"></p>
-                        <div class="caixa-foto">
+                        <!-- o JavaScript monta as miniaturas em #chamado-fotos ou mostra "Sem foto" -->
+                        <div class="caixa-foto" id="chamado-sem-foto">
                             <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg>
-                            <span id="chamado-foto"></span>
+                            <span>Sem foto</span>
                         </div>
+                        <ul class="fotos-detalhe oculto" id="chamado-fotos"></ul>
                     </article>
 
                     <article class="card">
