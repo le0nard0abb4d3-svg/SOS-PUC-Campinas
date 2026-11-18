@@ -1,12 +1,11 @@
-// fora das aulas: DOMContentLoaded roda o código só depois que a página carrega (nas aulas o script fica no fim do body)
+// fora das aulas: DOMContentLoaded roda o código só depois de a página carregar
 document.addEventListener('DOMContentLoaded', function () {
 
-    // [0] Chamados de exemplo (dados.js): só grava se o navegador ainda não tem chamados
+    // Grava os chamados de exemplo se ainda não houver nenhum
     semearOcorrencias();
 
-    // [0b] Login simulado (Aula 15): o token fixo no localStorage diz se há alguém logado.
-    // try/catch evita erro quando o navegador bloqueia o armazenamento.
-    // fora das aulas: try/catch (e throw) captura o erro do localStorage bloqueado ou com dados inválidos
+    // Login simulado (Aula 15): um token fixo no localStorage indica que há alguém logado
+    // fora das aulas: try/catch e throw tratam o localStorage bloqueado ou com dados inválidos
     let logado = false;
     let nomeUsuario = '';
     try {
@@ -16,17 +15,17 @@ document.addEventListener('DOMContentLoaded', function () {
         logado = false;
     }
 
-    // Área restrita (meus-chamados e chamado): sem token, volta para a tela Entrar.
+    // Área restrita: sem token, volta para a tela Entrar
     if (document.body.classList.contains('area-restrita') && !logado) {
         window.location.href = 'entrar.html';
         return;
     }
 
-    // Cabeçalho: as classes logado/convidado mostram um dos dois botões; o nome entra com textContent.
+    // Cabeçalho: mostra o botão de logado ou de convidado; o nome entra com textContent
     document.body.classList.toggle('logado', logado);
     document.body.classList.toggle('convidado', !logado);
     if (logado && nomeUsuario !== '') {
-        // fora das aulas: querySelectorAll pega todos os elementos do seletor (as aulas usam só querySelector)
+        // fora das aulas: querySelectorAll pega todos os elementos do seletor
         document.querySelectorAll('.usuario-nome').forEach(function (elemento) {
             elemento.textContent = nomeUsuario;
         });
@@ -35,7 +34,6 @@ document.addEventListener('DOMContentLoaded', function () {
         });
     }
 
-    // Sair apaga o token e volta para o início (o link da marca já tem o caminho certo da página).
     document.querySelectorAll('.sair').forEach(function (botao) {
         botao.addEventListener('click', function () {
             try {
@@ -44,12 +42,12 @@ document.addEventListener('DOMContentLoaded', function () {
             } catch (erro) {
                 console.log('Não foi possível encerrar a sessão.');
             }
-            // fora das aulas: getAttribute lê o valor de um atributo (as aulas usam setAttribute)
+            // fora das aulas: getAttribute lê o valor de um atributo
             window.location.href = document.querySelector('.marca').getAttribute('href');
         });
     });
 
-    // Menu do perfil: clicar no nome abre ou fecha a lista com "Sair"; clique fora ou Esc fecha.
+    // Menu do perfil: clicar no nome abre ou fecha a lista; clique fora ou Esc fecha
     const botaoPerfil = document.querySelector('.perfil-botao');
     if (botaoPerfil) {
         const menuPerfil = document.querySelector('#perfil-menu');
@@ -68,7 +66,7 @@ document.addEventListener('DOMContentLoaded', function () {
                 abrirPerfil(false);
             }
         });
-        // fora das aulas: evento keydown e evento.key: a tecla Esc fecha o menu (as aulas usam click, input, change, focus, blur e submit)
+        // fora das aulas: evento keydown e evento.key (tecla Esc)
         document.addEventListener('keydown', function (evento) {
             if (evento.key === 'Escape') {
                 abrirPerfil(false);
@@ -76,12 +74,11 @@ document.addEventListener('DOMContentLoaded', function () {
         });
     }
 
-    // Menu para dispositivos móveis
     const botaoMenu = document.querySelector('.menu-botao');
     const menu = document.querySelector('#menu');
 
     if (botaoMenu && menu) {
-        // Sem JavaScript o menu fica sempre visível; com ele, o CSS pode recolher o menu no celular.
+        // Sem JavaScript o menu fica sempre visível
         menu.classList.add('menu-recolhivel');
 
         function atualizarMenu(aberto) {
@@ -102,7 +99,7 @@ document.addEventListener('DOMContentLoaded', function () {
         document.addEventListener('keydown', function (evento) {
             if (evento.key === 'Escape' && botaoMenu.getAttribute('aria-expanded') === 'true') {
                 atualizarMenu(false);
-                // fora das aulas: focus() devolve o foco ao botão, para quem usa o teclado
+                // fora das aulas: focus() devolve o foco ao botão (teclado)
                 botaoMenu.focus();
             }
         });
@@ -110,7 +107,7 @@ document.addEventListener('DOMContentLoaded', function () {
 
     const buscaProtocolo = document.querySelector('.busca-protocolo');
 
-    // Busca pública: só executa na página Acompanhar chamado.
+    // Busca pública (só na página Acompanhar)
     if (buscaProtocolo) {
         const campoProtocolo = buscaProtocolo.querySelector('#protocolo');
         const resultado = document.querySelector('.resultado');
@@ -124,7 +121,7 @@ document.addEventListener('DOMContentLoaded', function () {
         }
 
         function exibirOcorrencia(ocorrencia) {
-            // Usa texto para impedir que os dados salvos sejam interpretados como HTML.
+            // textContent: os dados salvos nunca são lidos como HTML
             document.querySelector('#resultado-protocolo').textContent = ocorrencia.protocolo;
             document.querySelector('#resultado-categoria').textContent = nomesLegiveis[ocorrencia.categoria] || ocorrencia.categoria;
             document.querySelector('#resultado-local').textContent = juntarPartes([
@@ -141,12 +138,12 @@ document.addEventListener('DOMContentLoaded', function () {
             selo.className = 'selo ' + (classesStatus[ocorrencia.status] || 'invalido');
             document.querySelector('#resultado-status-atual').textContent = ocorrencia.status;
 
-            // fora das aulas: new Date, toLocaleString e Number.isNaN formatam a data do chamado em pt-BR e conferem se ela é válida
+            // fora das aulas: new Date, toLocaleString e Number.isNaN (data em pt-BR e validação)
             const data = new Date(ocorrencia.data);
             const dataResultado = document.querySelector('#resultado-data');
             if (Number.isNaN(data.getTime())) {
                 dataResultado.textContent = 'Data não informada';
-                // fora das aulas: removeAttribute tira um atributo; nas aulas não há equivalente (aqui, o datetime sem data válida)
+                // fora das aulas: removeAttribute tira um atributo
                 dataResultado.removeAttribute('datetime');
             } else {
                 dataResultado.textContent = data.toLocaleString('pt-BR', {
@@ -200,8 +197,7 @@ document.addEventListener('DOMContentLoaded', function () {
             buscarProtocolo();
         });
 
-        // Os links de Meus chamados já enviam o protocolo pela URL.
-        // fora das aulas: URLSearchParams lê o ?protocolo= da URL, que liga Meus chamados ao Acompanhar
+        // fora das aulas: URLSearchParams lê o ?protocolo= da URL (link de Meus chamados)
         const parametros = new URLSearchParams(window.location.search);
         if (parametros.has('protocolo')) {
             campoProtocolo.value = parametros.get('protocolo');
@@ -211,11 +207,11 @@ document.addEventListener('DOMContentLoaded', function () {
 
     const paginaChamados = document.querySelector('.secao-chamados');
 
-    // Este bloco só é executado na página Meus chamados.
+    // Só na página Meus chamados
     if (paginaChamados) {
         const lista = paginaChamados.querySelector('.lista-chamados');
         const tabela = paginaChamados.querySelector('tbody');
-        // fora das aulas: cloneNode(true) copia o item de exemplo do HTML para usar como modelo
+        // fora das aulas: cloneNode(true) copia o item de exemplo do HTML como modelo
         const modeloCard = lista.querySelector('li').cloneNode(true);
         const modeloLinha = tabela.querySelector('tr').cloneNode(true);
         const filtros = paginaChamados.querySelectorAll('.filtro');
@@ -231,8 +227,7 @@ document.addEventListener('DOMContentLoaded', function () {
         let erroLeitura = false;
 
         function normalizar(texto) {
-            // Permite pesquisar "predio" mesmo quando o texto contém "prédio".
-            // fora das aulas: normalize("NFD") separa a letra do acento, para a busca achar "predio" em "prédio"
+            // fora das aulas: normalize("NFD") separa letra e acento, para "predio" achar "prédio"
             return String(texto || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().trim();
         }
 
@@ -263,9 +258,8 @@ document.addEventListener('DOMContentLoaded', function () {
                 'em analise': 'analise', resolvido: 'resolvido', duplicado: 'duplicado'
             };
 
-            // textContent exibe os dados como texto, sem interpretar HTML digitado.
             card.querySelector('h3').textContent = categoria;
-            // fora das aulas: :first-child e :last-child no seletor escolhem o primeiro e o último span
+            // fora das aulas: :first-child e :last-child escolhem o primeiro e o último span
             card.querySelector('.meta span:first-child').textContent = local;
             card.querySelector('.meta span:last-child').textContent = dataFormatada;
             card.querySelector('.protocolo').textContent = ocorrencia.protocolo;
@@ -318,7 +312,7 @@ document.addEventListener('DOMContentLoaded', function () {
                     exibidos.push(ocorrencia);
                 }
             });
-            lista.innerHTML = ''; // limpa a lista antes de montar (sem texto do usuário)
+            lista.innerHTML = ''; // limpa a lista
             tabela.innerHTML = '';
             exibidos.forEach(preencherChamado);
             total.textContent = 'Mostrando ' + exibidos.length + ' de ' + ocorrencias.length + ' chamados.';
@@ -356,15 +350,14 @@ document.addEventListener('DOMContentLoaded', function () {
             evento.preventDefault();
             atualizarChamados();
         });
-        // Atualiza ao voltar à página pelo botão Voltar do navegador.
-        // fora das aulas: evento pageshow atualiza a lista ao voltar para a página
+        // fora das aulas: evento pageshow atualiza a lista ao voltar pelo botão Voltar do navegador
         window.addEventListener('pageshow', carregarChamados);
         carregarChamados();
     }
 
     const formularioEntrar = document.querySelector('#form-entrar');
 
-    // Este bloco só é executado na página Entrar.
+    // Só na página Entrar
     if (formularioEntrar) {
         const formularioCriar = document.querySelector('#form-criar');
         const mensagemEntrar = document.querySelector('#mensagem-entrar');
@@ -373,7 +366,7 @@ document.addEventListener('DOMContentLoaded', function () {
         formularioEntrar.noValidate = true;
         formularioCriar.noValidate = true;
 
-        // Login simulado: qualquer RA de 8 números entra como "Ana"; e-mail usa o primeiro nome do e-mail.
+        // Login simulado: RA de 8 números entra como "Ana"; e-mail usa o primeiro nome
         const formatoRA = /^\d{8}$/;
         const formatoEmail = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
@@ -392,12 +385,11 @@ document.addEventListener('DOMContentLoaded', function () {
             }
         }
 
-        // RA ou e-mail: ignora espaços e maiúsculas.
         function limpar(texto) {
             return texto.trim().toLowerCase();
         }
 
-        // [1] Alterna entre Entrar e Criar conta com a classe oculto (Aula 12, classList).
+        // Alterna entre Entrar e Criar conta (Aula 12, classList)
         function mostrarFormulario(criar) {
             formularioEntrar.classList.toggle('oculto', criar);
             formularioCriar.classList.toggle('oculto', !criar);
@@ -413,7 +405,7 @@ document.addEventListener('DOMContentLoaded', function () {
             mostrarFormulario(false);
         });
 
-        // [2] Criar conta: valida, evita login repetido e guarda o usuário na lista "usuarios".
+        // Criar conta: valida, evita login repetido e guarda o usuário em "usuarios"
         formularioCriar.addEventListener('submit', function (evento) {
             evento.preventDefault();
             const nome = formularioCriar.querySelector('#criar-nome').value.trim();
@@ -449,7 +441,7 @@ document.addEventListener('DOMContentLoaded', function () {
             mensagemEntrar.textContent = 'Conta criada! Entre com seu RA ou e-mail e a senha.';
         });
 
-        // [3] Entrar: conta criada confere a senha; sem conta, aceita RA de 8 números ou e-mail válido.
+        // Entrar: com conta criada confere a senha; senão aceita RA de 8 números ou e-mail
         formularioEntrar.addEventListener('submit', function (evento) {
             evento.preventDefault();
             const login = limpar(formularioEntrar.querySelector('#entrar-login').value);
@@ -494,7 +486,7 @@ document.addEventListener('DOMContentLoaded', function () {
 
     const paginaDetalhe = document.querySelector('#chamado-detalhe');
 
-    // Este bloco só é executado na página de detalhe do chamado.
+    // Só na página de detalhe do chamado
     if (paginaDetalhe) {
         const erroDetalhe = document.querySelector('#chamado-erro');
         const etapas = ['Aberto', 'Em análise', 'Em manutenção', 'Resolvido'];
@@ -509,7 +501,7 @@ document.addEventListener('DOMContentLoaded', function () {
             erroDetalhe.classList.remove('oculto');
         }
 
-        // [1] Procura o protocolo da URL (?protocolo=...) na lista "ocorrencias".
+        // Procura o protocolo da URL na lista "ocorrencias"
         function buscarOcorrencia(protocolo) {
             try {
                 const lista = JSON.parse(sessionStorage.getItem('ocorrencias')) || [];
@@ -525,16 +517,16 @@ document.addEventListener('DOMContentLoaded', function () {
             }
         }
 
-        // [2] Andamento: do mais novo para o mais antigo, só com as etapas que o status já alcançou.
-        // Os chamados não guardam histórico com datas, então só "Aberto" mostra a data de registro.
+        // Andamento: do mais novo ao mais antigo, só com as etapas já alcançadas
+        // Não há histórico com datas: só "Aberto" mostra a data de registro
         function montarAndamento(ocorrencia, dataFormatada) {
             const indice = etapas.indexOf(ocorrencia.status);
             const passos = indice >= 0 ? etapas.slice(0, indice + 1) : ['Aberto', ocorrencia.status];
             const lista = document.querySelector('#chamado-andamento');
-            lista.innerHTML = ''; // limpa a lista antes de montar (sem texto do usuário)
+            lista.innerHTML = ''; // limpa a lista
 
             passos.forEach(function (passo, posicao) {
-                const i = passos.length - 1 - posicao; // do mais novo para o mais antigo
+                const i = passos.length - 1 - posicao;
                 const item = document.createElement('li');
                 const titulo = document.createElement('strong');
                 const detalhe = document.createElement('span');
@@ -556,7 +548,6 @@ document.addEventListener('DOMContentLoaded', function () {
         if (!ocorrencia) {
             mostrarErroDetalhe('Chamado não encontrado. Confira o protocolo ou volte para a lista.');
         } else {
-            // [3] Preenche a tela: tudo entra com textContent.
             const data = new Date(ocorrencia.data);
             const dataValida = !Number.isNaN(data.getTime());
             const dataFormatada = dataValida ? data.toLocaleString('pt-BR', {
@@ -575,8 +566,8 @@ document.addEventListener('DOMContentLoaded', function () {
                 day: '2-digit', month: 'short', year: 'numeric'
             }) : 'data não informada';
             document.querySelector('#chamado-descricao').textContent = ocorrencia.descricao;
-            // Fotos: cada item é { nome, dados }; chamados antigos podem ter só o nome (texto) ou nem ter o campo.
-            // fora das aulas: Array.isArray confere o tipo do que veio do armazenamento
+            // Fotos: { nome, dados }; chamados antigos podem ter só o nome ou nenhum campo
+            // fora das aulas: Array.isArray confere o tipo do dado salvo
             const fotosChamado = Array.isArray(ocorrencia.fotos) ? ocorrencia.fotos : [];
             const listaFotosChamado = document.querySelector('#chamado-fotos');
             listaFotosChamado.textContent = '';
@@ -585,7 +576,7 @@ document.addEventListener('DOMContentLoaded', function () {
                 const legenda = document.createElement('span');
                 const nomeFoto = typeof foto === 'string' ? foto : String(foto && foto.nome);
 
-                // Só mostra a imagem quando existe o data URL guardado; senão, só o nome.
+                // Só mostra a imagem se houver data URL; senão, só o nome
                 if (foto && typeof foto.dados === 'string') {
                     const imagemFoto = document.createElement('img');
                     imagemFoto.src = foto.dados;
@@ -613,7 +604,7 @@ document.addEventListener('DOMContentLoaded', function () {
 
     const formulario = document.querySelector('#formulario-ocorrencia');
 
-    // Este arquivo também é usado em páginas que não têm o formulário.
+    // Só na página Registrar ocorrência
     if (formulario) {
         const predio = formulario.querySelector('#predio');
         const complemento = formulario.querySelector('#complemento');
@@ -623,17 +614,16 @@ document.addEventListener('DOMContentLoaded', function () {
         const caixaFotos = formulario.querySelector('#fotos-escolhidas');
         const listaFotos = formulario.querySelector('#lista-fotos');
         const paineis = formulario.querySelectorAll('.painel');
-        // fora das aulas: atributos data-* (data-etapa) guardam o número da etapa no HTML; o JavaScript lê com dataset
+        // fora das aulas: atributos data-* (data-etapa) guardam o número da etapa; o JavaScript lê com dataset
         const indicadores = document.querySelectorAll('.etapas [data-etapa], .pontos [data-etapa], .barra-etapas [data-etapa]');
         const textosEtapa = document.querySelectorAll('.e1, .e2, .e3');
         let etapaAtual = 1;
 
-        // As mensagens abaixo substituem a validação automática do navegador.
-        // Assim podemos abrir a etapa do campo antes de colocar o foco nele.
+        // Mensagens próprias no lugar da validação automática do navegador,
+        // para abrir a etapa do campo antes de dar o foco
         formulario.noValidate = true;
 
-        // [1] Prédios do campus escolhido: mesmo padrão do "select dependente" da Aula 13.
-        // Os dados vêm de prediosPorCampus (dados.js).
+        // Prédios do campus escolhido ("select dependente" da Aula 13), vindos de prediosPorCampus
         function carregarPredios(campus) {
             predio.innerHTML = '';
             predio.disabled = !campus;
@@ -656,15 +646,13 @@ document.addEventListener('DOMContentLoaded', function () {
             });
         }
 
-        // [2] Quando o campus muda (change), a lista de prédios é refeita.
         formulario.querySelectorAll('[name="campus"]').forEach(function (opcao) {
             opcao.addEventListener('change', function () {
                 carregarPredios(opcao.value);
             });
         });
 
-        // [3] Aviso de duplicata: lista os chamados ativos já abertos no prédio escolhido.
-        // Cada item é montado com createElement e textContent, como na Aula 13.
+        // Aviso de duplicata: lista os chamados ativos já abertos no prédio escolhido
         const aviso = formulario.querySelector('.aviso-duplicata');
         const tituloAviso = aviso.querySelector('.aviso-titulo');
         const listaAviso = aviso.querySelector('ul');
@@ -702,7 +690,7 @@ document.addEventListener('DOMContentLoaded', function () {
             let ativos = 0;
             listaAviso.innerHTML = '';
 
-            // try/catch evita erro quando o navegador bloqueia o armazenamento
+            // fora das aulas: try/catch (o armazenamento pode estar bloqueado)
             try {
                 ocorrencias = JSON.parse(sessionStorage.getItem('ocorrencias')) || [];
             } catch (erro) {
@@ -725,7 +713,7 @@ document.addEventListener('DOMContentLoaded', function () {
 
         predio.addEventListener('change', mostrarDuplicatas);
 
-        // Mostra só o painel da etapa e marca as etapas anteriores como feitas.
+        // Mostra só o painel da etapa e marca as anteriores como feitas
         function irParaEtapa(numero) {
             etapaAtual = numero;
 
@@ -744,14 +732,13 @@ document.addEventListener('DOMContentLoaded', function () {
                 }
             });
 
-            // Textos "Etapa 2 de 3" do celular: as classes e1, e2 e e3 dizem a qual etapa pertencem.
+            // Textos "Etapa 2 de 3" do celular: as classes e1, e2 e e3 indicam a etapa
             textosEtapa.forEach(function (texto) {
                 texto.classList.toggle('ativo', texto.classList.contains('e' + numero));
             });
         }
 
-        // [4] Erros na tela (Aula 13, Exemplo 3): a mensagem vai para o elemento de erro do campo
-        // e o campo recebe aria-invalid, que o CSS usa para a borda vermelha.
+        // Erros na tela (Aula 13, Exemplo 3): a mensagem vai ao elemento do campo, que recebe aria-invalid
         function limparErros() {
             formulario.querySelectorAll('.erro-campo').forEach(function (erro) {
                 erro.textContent = '';
@@ -770,11 +757,9 @@ document.addEventListener('DOMContentLoaded', function () {
             return false;
         }
 
-        // O erro some assim que a pessoa mexe em algum campo.
         formulario.addEventListener('input', limparErros);
 
-        // [5] Opção marcada e opção com foco: o JavaScript liga as classes "marcada" e "com-foco"
-        // no label (Aula 12, classList). O input é filho direto do label, então parentElement chega nele.
+        // Opção marcada e com foco: classes "marcada" e "com-foco" no label (Aula 12, classList)
         function atualizarOpcoes() {
             formulario.querySelectorAll('.opcao input').forEach(function (input) {
                 input.parentElement.classList.toggle('marcada', input.checked);
@@ -823,16 +808,16 @@ document.addEventListener('DOMContentLoaded', function () {
         }
 
         function validarFotos() {
-            // As fotos são opcionais: uma seleção vazia também é válida.
+            // Fotos são opcionais: seleção vazia é válida
             if (fotos.files.length > 3) {
                 return mostrarErro('Selecione no máximo três fotos.', fotos, 3);
             }
-            // fora das aulas: for...of percorre fotos.files, a lista de arquivos do input (ela não tem forEach)
+            // fora das aulas: for...of percorre fotos.files (a lista de arquivos não tem forEach)
             for (const foto of fotos.files) {
                 const extensaoValida = /\.(jpe?g|png)$/i.test(foto.name);
                 const tipoValido = foto.type === 'image/jpeg' || foto.type === 'image/png';
 
-                // Alguns dispositivos não informam o tipo; nesse caso usamos a extensão.
+                // Alguns dispositivos não informam o tipo: usa a extensão
                 if (!extensaoValida || (foto.type !== '' && !tipoValido)) {
                     return mostrarErro('Use apenas fotos nos formatos JPG ou PNG.', fotos, 3);
                 }
@@ -843,7 +828,6 @@ document.addEventListener('DOMContentLoaded', function () {
         descricao.addEventListener('input', atualizarContador);
         atualizarContador();
 
-        // Escreve o tamanho em KB ou MB com uma casa decimal.
         function formatarTamanho(bytes) {
             if (bytes >= 1024 * 1024) {
                 return (bytes / (1024 * 1024)).toFixed(1).replace('.', ',') + ' MB';
@@ -851,7 +835,7 @@ document.addEventListener('DOMContentLoaded', function () {
             return (bytes / 1024).toFixed(1).replace('.', ',') + ' KB';
         }
 
-        // Fotos já reduzidas (nome + data URL). Cada seleção nova ganha um número, para ignorar respostas de seleções antigas.
+        // Fotos já reduzidas (nome + data URL); cada seleção ganha um número para ignorar respostas antigas
         let fotosProntas = [];
         let fotosPendentes = 0;
         let numeroSelecao = 0;
@@ -864,7 +848,7 @@ document.addEventListener('DOMContentLoaded', function () {
             caixaFotos.classList.add('oculto');
         }
 
-        // fora das aulas: Image, canvas e URL.createObjectURL leem o arquivo e reduzem a foto (lado maior de 1000 px, JPEG 75%),
+        // fora das aulas: Image, canvas e URL.createObjectURL reduzem a foto (lado maior de 1000 px, JPEG 75%),
         // porque o sessionStorage guarda só uns 5 MB e uma foto de celular tem vários MB
         function reduzirFoto(foto, numero, miniatura) {
             const selecao = numeroSelecao;
@@ -877,13 +861,13 @@ document.addEventListener('DOMContentLoaded', function () {
                     return;
                 }
                 const maior = Math.max(imagem.naturalWidth, imagem.naturalHeight);
-                // Foto pequena não é ampliada.
+                // Foto pequena não é ampliada
                 const escala = maior > 1000 ? 1000 / maior : 1;
                 const tela = document.createElement('canvas');
                 tela.width = Math.round(imagem.naturalWidth * escala);
                 tela.height = Math.round(imagem.naturalHeight * escala);
                 const contexto = tela.getContext('2d');
-                // Fundo branco: o JPEG não tem transparência (PNG).
+                // Fundo branco: JPEG não tem transparência
                 contexto.fillStyle = '#ffffff';
                 contexto.fillRect(0, 0, tela.width, tela.height);
                 contexto.drawImage(imagem, 0, 0, tela.width, tela.height);
@@ -892,7 +876,6 @@ document.addEventListener('DOMContentLoaded', function () {
                 fotosProntas[numero - 1] = { nome: foto.name, dados: dados };
                 fotosPendentes--;
 
-                // Troca o ícone da câmera pela prévia.
                 const previa = document.createElement('img');
                 previa.src = dados;
                 previa.alt = 'Prévia da foto ' + numero;
@@ -916,7 +899,7 @@ document.addEventListener('DOMContentLoaded', function () {
         function montarListaFotos() {
             esvaziarListaFotos();
             const selecionadas = [];
-            // fora das aulas: for...of percorre fotos.files, a lista de arquivos do input (ela não tem forEach)
+            // fora das aulas: for...of percorre fotos.files (a lista de arquivos não tem forEach)
             for (const foto of fotos.files) {
                 selecionadas.push(foto);
             }
@@ -930,7 +913,7 @@ document.addEventListener('DOMContentLoaded', function () {
                 const detalhe = document.createElement('p');
 
                 miniatura.className = 'miniatura';
-                // O ícone é fixo no código e vale até a prévia ficar pronta; só o nome e o tamanho vêm do arquivo (textContent).
+                // Ícone fixo até a prévia ficar pronta; só nome e tamanho vêm do arquivo (textContent)
                 miniatura.innerHTML = '<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg>';
                 nome.textContent = foto.name;
                 detalhe.className = 'pequeno';
@@ -952,25 +935,23 @@ document.addEventListener('DOMContentLoaded', function () {
             if (validarFotos()) {
                 montarListaFotos();
             } else {
-                // Descarta a seleção incorreta para permitir escolher novamente.
                 fotos.value = '';
                 esvaziarListaFotos();
             }
         });
 
-        // Não dá para tirar um arquivo só da seleção: o botão apaga todas.
+        // Não dá para tirar uma foto só: o botão apaga todas
         formulario.querySelector('#remover-fotos').addEventListener('click', function () {
             fotos.value = '';
             esvaziarListaFotos();
             limparErros();
         });
 
-        // Inclui os botões Próximo e Voltar, os pontos e a navegação lateral.
         document.querySelectorAll('button[data-etapa]').forEach(function (botao) {
             botao.addEventListener('click', function () {
                 const proximaEtapa = Number(botao.dataset.etapa);
 
-                // Voltar continua livre; avançar exige preencher as etapas anteriores.
+                // Voltar é livre; avançar exige as etapas anteriores preenchidas
                 if (proximaEtapa > etapaAtual) {
                     if (!validarLocal() || (proximaEtapa === 3 && !validarProblema())) {
                         return;
@@ -985,7 +966,7 @@ document.addEventListener('DOMContentLoaded', function () {
         function gerarProtocolo(ocorrencias) {
             let maiorNumero = 0;
 
-            // Usa o maior número já salvo para continuar a sequência após recarregar.
+            // Continua a sequência a partir do maior número salvo
             ocorrencias.forEach(function (ocorrencia) {
                 const partes = /^SOS-2026-(\d{4,})$/.exec(ocorrencia.protocolo);
                 if (partes) {
@@ -1000,7 +981,6 @@ document.addEventListener('DOMContentLoaded', function () {
             return 'SOS-2026-' + String(maiorNumero + 1).padStart(4, '0');
         }
 
-        // Janela de confirmação: o texto entra com textContent e a janela aparece ao remover a classe oculto.
         const confirmacao = document.querySelector('#confirmacao');
 
         function mostrarConfirmacao(ocorrencia) {
@@ -1034,12 +1014,12 @@ document.addEventListener('DOMContentLoaded', function () {
             let protocolo;
             let novaOcorrencia;
 
-            // Ler e gravar pode falhar se o armazenamento estiver bloqueado ou cheio.
+            // Ler e gravar pode falhar se o armazenamento estiver bloqueado ou cheio
             try {
                 const dadosSalvos = sessionStorage.getItem('ocorrencias');
                 const ocorrencias = dadosSalvos === null ? [] : JSON.parse(dadosSalvos);
 
-                // Não substitui dados existentes caso estejam em um formato inesperado.
+                // Não substitui dados existentes em formato inesperado
                 if (!ocorrenciasValidas(ocorrencias)) {
                     throw new Error('Dados de ocorrências inválidos.');
                 }
@@ -1055,15 +1035,14 @@ document.addEventListener('DOMContentLoaded', function () {
                     descricao: descricao.value.trim(),
                     data: new Date().toISOString(),
                     status: 'Aberto',
-                    // Cada foto guarda o nome e a imagem reduzida (data URL); com back-end, o upload entraria no lugar.
+                    // Cada foto guarda nome e imagem reduzida; com back-end, o upload entraria aqui
                     fotos: fotosProntas
                 };
 
                 ocorrencias.push(novaOcorrencia);
-                // JSON transforma a lista em texto para guardar no sessionStorage.
                 sessionStorage.setItem('ocorrencias', JSON.stringify(ocorrencias));
             } catch (erro) {
-                // fora das aulas: o nome QuotaExceededError diz que o sessionStorage encheu (as fotos ocupam espaço)
+                // fora das aulas: QuotaExceededError indica que o sessionStorage encheu (as fotos ocupam espaço)
                 if (erro.name === 'QuotaExceededError') {
                     window.alert('Não foi possível guardar as fotos: o espaço do navegador acabou. Remova algumas fotos e tente de novo.');
                 } else {
@@ -1090,7 +1069,7 @@ document.addEventListener('DOMContentLoaded', function () {
         formulario.addEventListener('submit', function (evento) {
             evento.preventDefault();
             if (validarLocal() && validarProblema() && validarFotos()) {
-                // As fotos são reduzidas aos poucos: só registra quando todas terminarem.
+                // As fotos são reduzidas aos poucos: só registra quando todas terminarem
                 if (fotosPendentes > 0) {
                     mostrarErro('Aguarde as fotos terminarem de carregar.', fotos, 3);
                     return;

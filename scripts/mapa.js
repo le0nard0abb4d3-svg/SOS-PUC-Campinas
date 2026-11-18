@@ -1,8 +1,6 @@
-// Mapa dos campus (pages/mapa.html): mostra os chamados guardados no navegador sobre o mapa real, por prédio e status.
-// Depende do dados.js (nomesLegiveis). Tudo é montado com createElement e textContent (Aula 13).
-// L.map, L.tileLayer, L.marker e L.divIcon são os recursos específicos da biblioteca Leaflet.
-// fora das aulas: a biblioteca Leaflet inteira (mapa interativo com OpenStreetMap), carregada por script externo em pages/mapa.html
-// fora das aulas: DOMContentLoaded roda o código só depois que a página carrega (nas aulas o script fica no fim do body)
+// Mapa dos campus (mapa.html): mostra os chamados salvos, por prédio e status. Usa nomesLegiveis do dados.js.
+// fora das aulas: biblioteca Leaflet (L.map, L.tileLayer, L.marker, L.divIcon), carregada por script externo
+// fora das aulas: DOMContentLoaded roda o código só depois de a página carregar
 document.addEventListener('DOMContentLoaded', function () {
 
     const mensagem = document.querySelector('#mensagem-mapa');
@@ -10,11 +8,11 @@ document.addEventListener('DOMContentLoaded', function () {
     const tituloLista = document.querySelector('#lista-titulo');
     const listaChamados = document.querySelector('#lista-chamados');
 
-    // [1] Estado da tela: o que está escolhido agora
+    // Estado: o que está escolhido agora
     let campusAtual = 'campus-i';
     let filtroAtual = 'ativos';
 
-    // [2] Cada filtro reúne os status que ele mostra; classesStatus dá a cor do selo
+    // Cada filtro reúne os status que mostra; classesStatus define a cor do selo
     const gruposStatus = {
         ativos: { 'Aberto': true, 'Em análise': true, 'Em manutenção': true },
         analise: { 'Em análise': true },
@@ -23,9 +21,9 @@ document.addEventListener('DOMContentLoaded', function () {
     };
     const classesStatus = { 'Aberto': 'aberto', 'Em análise': 'analise', 'Em manutenção': 'manutencao', 'Resolvido': 'resolvido' };
 
-    // [3] Centro de cada campus e posição (latitude, longitude) dos prédios, tiradas do OpenStreetMap.
-    // A Biblioteca I não está no OpenStreetMap: a posição dela é aproximada, ao norte dos prédios H11 e H13.
-    // Chamados de prédios sem posição ficam no marcador "Outros locais" (no Campus I, junto ao Complexo CCHSA).
+    // Centro de cada campus e posição (latitude, longitude) dos prédios, do OpenStreetMap
+    // A Biblioteca I não está no OpenStreetMap: posição aproximada, ao norte de H11 e H13
+    // Prédios sem posição vão para "Outros locais" (no Campus I, junto ao Complexo CCHSA)
     const campus = {
         'campus-i': {
             centro: [-22.8336, -47.0495],
@@ -53,12 +51,11 @@ document.addEventListener('DOMContentLoaded', function () {
         }
     };
 
-    // [4] Lê os chamados salvos e devolve só os do campus e do filtro escolhidos
+    // Lê os chamados salvos e devolve os do campus e do filtro escolhidos
     function lerChamados() {
         let ocorrencias = [];
 
-        // try/catch evita erro quando o navegador bloqueia o armazenamento
-        // fora das aulas: try/catch (aceito: o armazenamento pode estar bloqueado)
+        // fora das aulas: try/catch (o armazenamento pode estar bloqueado)
         try {
             ocorrencias = JSON.parse(sessionStorage.getItem('ocorrencias')) || [];
         } catch (erro) {
@@ -78,7 +75,6 @@ document.addEventListener('DOMContentLoaded', function () {
         return quantidade === 1 ? '1 chamado' : quantidade + ' chamados';
     }
 
-    // toLocaleDateString formata a data como dia/mês
     // fora das aulas: new Date, toLocaleDateString (data em pt-BR) e Number.isNaN (data inválida)
     function formatarDia(texto) {
         const data = new Date(texto);
@@ -97,20 +93,19 @@ document.addEventListener('DOMContentLoaded', function () {
         return campus[campusAtual].predios[predio] ? predio : 'outros';
     }
 
-    // [5] Mapa real com Leaflet. Se a biblioteca não carregar, os filtros e a lista continuam funcionando.
+    // Mapa com Leaflet; se a biblioteca não carregar, filtros e lista continuam funcionando
     let mapa = null;
     let camada = null;
     let marcadores = {};
 
-    // fora das aulas: typeof confere se a biblioteca Leaflet (variável L) carregou
+    // fora das aulas: typeof confere se o Leaflet (L) carregou
     if (typeof L === 'undefined') {
         mensagem.textContent = 'Não foi possível carregar o mapa. Verifique sua conexão. Os chamados continuam disponíveis na lista.';
         centralizar.disabled = true;
         document.querySelector('#mapa-geografico').classList.add('oculto');
     } else {
         mapa = L.map('mapa-geografico', { scrollWheelZoom: false });
-        // Imagens do OpenStreetMap França: gratuitas, sem chave e funcionam mesmo abrindo o arquivo direto
-        // da pasta. O servidor principal (tile.openstreetmap.org) bloqueia páginas abertas como arquivo (file://).
+        // Imagens do OpenStreetMap França: gratuitas, sem chave e funcionam abrindo o arquivo direto (o servidor principal bloqueia file://)
         const imagens = L.tileLayer('https://{s}.tile.openstreetmap.fr/osmfr/{z}/{x}/{y}.png', {
             maxZoom: 19,
             attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors, imagens <a href="https://www.openstreetmap.fr">OpenStreetMap France</a>'
@@ -122,7 +117,7 @@ document.addEventListener('DOMContentLoaded', function () {
         camada = L.featureGroup().addTo(mapa);
     }
 
-    // [6] Marcador de um prédio: bolinha com o número de chamados e o nome embaixo
+    // Marcador do prédio: bolinha com o número de chamados e o nome
     function criarIcone(nome, total) {
         const caixa = document.createElement('span');
         const numero = document.createElement('span');
@@ -136,7 +131,7 @@ document.addEventListener('DOMContentLoaded', function () {
         return L.divIcon({ className: 'icone-predio', html: caixa, iconSize: null, iconAnchor: [16, 16] });
     }
 
-    // [7] Janela do marcador: nome do prédio e a lista dos chamados dele
+    // Janela do marcador: nome do prédio e lista dos chamados
     function criarJanela(nome, chamadosPredio) {
         const janela = document.createElement('div');
         janela.className = 'janela-predio';
@@ -163,7 +158,7 @@ document.addEventListener('DOMContentLoaded', function () {
         return janela;
     }
 
-    // [8] Um item da lista lateral: clicar nele abre o prédio no mapa
+    // Item da lista lateral: clicar abre o prédio no mapa
     function criarItemLista(ocorrencia) {
         const item = document.createElement('li');
         item.className = 'item-mapa';
@@ -194,7 +189,7 @@ document.addEventListener('DOMContentLoaded', function () {
         return item;
     }
 
-    // [9] Redesenha marcadores e lista a partir dos dados e do estado
+    // Redesenha marcadores e lista conforme os dados e o estado
     function atualizar() {
         const chamados = lerChamados();
 
@@ -214,7 +209,7 @@ document.addEventListener('DOMContentLoaded', function () {
             return;
         }
 
-        // Agrupa os chamados por prédio (ou "outros") e cria um marcador para cada grupo
+        // Agrupa os chamados por prédio (ou "outros") e cria um marcador por grupo
         const grupos = {};
         const chaves = [];
         chamados.forEach(function (ocorrencia) {
@@ -237,7 +232,7 @@ document.addEventListener('DOMContentLoaded', function () {
         });
     }
 
-    // Enquadra os marcadores do campus; sem chamados, mostra o centro do campus
+    // Enquadra os marcadores; sem chamados, mostra o centro do campus
     function centralizarCampus() {
         if (mapa !== null) {
             if (camada.getLayers().length > 0) {
@@ -249,7 +244,7 @@ document.addEventListener('DOMContentLoaded', function () {
         }
     }
 
-    // [10] Abas de campus: marcam a aba escolhida (classList e aria-pressed) e levam o mapa até o campus
+    // Abas de campus: marcam a escolhida (classList e aria-pressed) e levam o mapa até o campus
     const abas = { 'campus-i': document.querySelector('#aba-campus-i'), 'campus-ii': document.querySelector('#aba-campus-ii') };
 
     function ligarAba(valor) {
@@ -266,7 +261,7 @@ document.addEventListener('DOMContentLoaded', function () {
     ligarAba('campus-i');
     ligarAba('campus-ii');
 
-    // [11] Filtros de status: um botão por grupo, só um fica ativo
+    // Filtros de status: um botão por grupo, só um ativo
     const filtros = {
         ativos: document.querySelector('#filtro-ativos'),
         analise: document.querySelector('#filtro-analise'),
