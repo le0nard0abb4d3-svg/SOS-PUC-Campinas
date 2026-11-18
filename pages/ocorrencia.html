@@ -215,15 +215,11 @@
                         </div>
                         <p class="erro-campo" id="erro-fotos" aria-live="polite"></p>
 
-                        <!-- desktop: exemplo de foto já escolhida (fixo até existir o JavaScript) -->
-                        <figure class="foto-exemplo so-desktop">
-                            <span class="miniatura" aria-hidden="true"><svg class="ico" viewBox="0 0 24 24"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg></span>
-                            <figcaption>
-                                <strong>foto-banheiro-h15.jpg</strong>
-                                <p class="pequeno">1,2 MB · foto 1 de 3</p>
-                            </figcaption>
-                            <a class="pequeno texto-2" href="ocorrencia.html">✕ Remover</a>
-                        </figure>
+                        <!-- fotos escolhidas: o JavaScript monta os itens e mostra a caixa quando há fotos -->
+                        <div class="fotos-escolhidas oculto" id="fotos-escolhidas">
+                            <ul class="lista-fotos" id="lista-fotos"></ul>
+                            <button type="button" class="botao sem-fundo" id="remover-fotos">✕ Remover fotos</button>
+                        </div>
 
                         <div class="passo-nav">
                             <button type="button" class="botao sem-fundo" data-etapa="2"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg> Voltar</button>
