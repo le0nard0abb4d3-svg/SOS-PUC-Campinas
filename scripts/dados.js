@@ -1,8 +1,6 @@
-// Dados do front-end (sem back-end): prédios por campus, nomes legíveis e chamados de exemplo.
-// Carregar antes do script.js: as constantes abaixo ficam visíveis para os dois arquivos.
+// Prédios por campus, nomes legíveis e chamados de exemplo. Carregar antes do script.js.
 
-// [1] Prédios de cada campus (mesmo modelo do exemplo "cidadesPorUF" da Aula 13)
-// Fonte: mapas oficiais da PUC-Campinas de 2026.
+// Prédios de cada campus, como o "cidadesPorUF" da Aula 13 (fonte: mapas oficiais da PUC-Campinas)
 const prediosPorCampus = {
     'campus-i': [
         { valor: 'H00', nome: 'H00 (H-Zero)' },
@@ -79,7 +77,7 @@ const prediosPorCampus = {
     ]
 };
 
-// [2] Nome para mostrar na tela de cada valor guardado no chamado
+// Nome mostrado na tela para cada valor guardado no chamado
 const nomesLegiveis = {
     'campus-i': 'Campus I', 'campus-ii': 'Campus II',
     iluminacao: 'Iluminação', vazamento: 'Vazamento', equipamento: 'Equipamento',
@@ -91,7 +89,7 @@ function registrarNome(predio) {
 prediosPorCampus['campus-i'].forEach(registrarNome);
 prediosPorCampus['campus-ii'].forEach(registrarNome);
 
-// Junta só as partes preenchidas com " · " (ex.: campus, prédio e complemento do local)
+// Junta só as partes preenchidas com " · " (campus, prédio e complemento)
 function juntarPartes(partes) {
     let texto = '';
     partes.forEach(function (parte) {
@@ -104,7 +102,7 @@ function juntarPartes(partes) {
 
 // Confere se o que está salvo é uma lista de chamados com protocolo (texto)
 function ocorrenciasValidas(lista) {
-    // fora das aulas: Array.isArray e typeof conferem o tipo do que veio do armazenamento
+    // fora das aulas: Array.isArray e typeof conferem o tipo do dado salvo
     let valido = Array.isArray(lista);
     if (valido) {
         lista.forEach(function (item) {
@@ -116,7 +114,7 @@ function ocorrenciasValidas(lista) {
     return valido;
 }
 
-// [3] Chamados de exemplo: aparecem na primeira visita, para as telas não ficarem vazias
+// Chamados de exemplo da primeira visita
 const ocorrenciasExemplo = [
     { protocolo: 'SOS-2026-0098', campus: 'campus-i', predio: 'biblioteca-i', complemento: '2º piso, sala de estudos', categoria: 'internet', descricao: 'O Wi-Fi cai toda hora no 2º piso.', data: '2026-10-02T09:15:00', status: 'Resolvido' },
     { protocolo: 'SOS-2026-0120', campus: 'campus-ii', predio: 'areas-externas', complemento: 'Estacionamento', categoria: 'iluminacao', descricao: 'Postes apagados no estacionamento.', data: '2026-10-09T18:40:00', status: 'Em manutenção' },
@@ -133,12 +131,10 @@ const ocorrenciasExemplo = [
     { protocolo: 'SOS-2026-0156', campus: 'campus-i', predio: 'H03', complemento: 'Banheiro feminino do térreo', categoria: 'vazamento', descricao: 'A descarga não para de correr água.', data: '2026-10-26T08:10:00', status: 'Em análise' }
 ];
 
-// [4] Grava os exemplos só se ainda não existe nada salvo nesta visita.
-// Os chamados ficam no sessionStorage: valem enquanto a aba do site está aberta e voltam aos exemplos quando ela é fechada.
+// Grava os exemplos se não houver nada salvo. O sessionStorage vale até fechar a aba.
 function semearOcorrencias() {
-    // try/catch evita erro quando o navegador bloqueia o armazenamento
-    // fora das aulas: try/catch (aceito: o armazenamento pode estar bloqueado)
-    // fora das aulas: sessionStorage funciona igual ao localStorage da Aula 15, mas apaga os dados ao fechar a aba
+    // fora das aulas: try/catch (o armazenamento pode estar bloqueado)
+    // fora das aulas: sessionStorage é como o localStorage da Aula 15, mas apaga ao fechar a aba
     try {
         if (sessionStorage.getItem('ocorrencias') === null) {
             sessionStorage.setItem('ocorrencias', JSON.stringify(ocorrenciasExemplo));
