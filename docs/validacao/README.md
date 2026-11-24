@@ -1,6 +1,6 @@
 # Validação com Google Forms
 
-Formulário para estudantes, professores e funcionários testarem o SOS PUC-Campinas e darem a opinião. Ele sustenta as evidências 4 e 5 do relatório de curricularização.
+Formulário para estudantes, professores e funcionários testarem o SOS PUC-Campinas e darem a opinião. Ele sustenta as evidências 9 e 10 do relatório de curricularização e comprova as horas de validação.
 
 ## Criar o formulário (uma vez, por um integrante)
 
@@ -22,8 +22,17 @@ Mande o link de envio em grupos de turma, nos grupos dos cursos e para colegas d
 
 1. No formulário, abra a aba **Respostas > Resumo** e tire prints dos gráficos. Não inclua respostas abertas com dados pessoais.
 2. Salve os prints em `docs/prints/` com nomes como `validacao-resumo-1.png`.
-3. No relatório de cada integrante, preencha a **Evidência 4** (link do formulário e data de envio) e a **Evidência 5** (prints e data).
+3. No relatório de cada integrante, preencha a **Evidência 9** (link do formulário e data de envio) e a **Evidência 10** (prints e data).
 4. Atualize os campos que citam os testes:
    - número de participantes (seção 3);
    - impactos percebidos (9.2).
 5. Use as sugestões e os erros relatados para melhorar o aplicativo e cite o que foi mudado.
+
+## Comprovar as outras horas
+
+As evidências 7 e 8 do relatório ainda estão com campos `[entre colchetes]`. Cada integrante deve anexar registros reais, sem dados pessoais de terceiros:
+
+- **Evidência 7 (Jira):** link do quadro ou prints do backlog e das sprints, com datas.
+- **Evidência 8 (reuniões):** prints do Meet, do calendário ou do grupo de mensagens, com data e pauta (por exemplo, "alinhar o documento oficial").
+
+As horas da tabela devem bater com esses registros.
