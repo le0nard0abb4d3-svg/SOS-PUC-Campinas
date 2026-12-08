@@ -19,7 +19,7 @@ O SOS PUC-Campinas centraliza essas solicitações. O usuário registra o proble
 
 **Público-alvo:** alunos, professores e funcionários dos Campus I e II, além da equipe de manutenção, que passa a receber pedidos completos e organizados.
 
-**Objetivos de Desenvolvimento Sustentável:** ODS 9 (Indústria, Inovação e Infraestrutura) e ODS 11 (Cidades e Comunidades Sustentáveis).
+**Objetivo de Desenvolvimento Sustentável:** ODS 4 (Educação de Qualidade), meta 4.a: instalações de ensino adequadas e seguras.
 
 ## Funcionalidades
 
@@ -98,7 +98,7 @@ O protótipo foi feito no Figma antes do código, nas versões desktop (1440 px)
 
 ## Testes e validação
 
-- 26 testes funcionais, de validação de dados, de responsividade e de acessibilidade, feitos no Chrome e no Edge.
+- 32 testes funcionais, de validação de dados, de responsividade e de acessibilidade, nas 7 páginas e em 4 larguras de tela, no Chrome e no Edge: 31 aprovados e 1 parcial (leitor de tela real).
 - Navegação completa por teclado e conferência da árvore de acessibilidade.
 - Validação com usuários de fora do grupo por um formulário do Google, cujo script está em [`docs/validacao`](docs/validacao/README.md). As evidências estão na [documentação do projeto](https://drive.google.com/drive/folders/1kl3b9azbfG36Gg0KoZ7yet2n-9bv6mTe).
 
